@@ -29,6 +29,7 @@ npm run e2e                       # после npm run build
 ## Документы
 
 - Отчёты: [этап A](docs/STAGE-A-REPORT.md) · [этап B](docs/STAGE-B-REPORT.md)
+- Этап C (на согласовании): [план](docs/STAGE-C-PLAN.md) · [проекты обращений в ГСЦ МВД](docs/requests/README.md)
 - [Требования](docs/PRODUCT-REQUIREMENTS.md) · [Архитектура](docs/ARCHITECTURE.md) · [Модель данных](docs/DATA-MODEL.md) · [UI/UX](docs/UI-UX-ARCHITECTURE-AUDIT.md)
 - [Политика качества контента](docs/CONTENT-QUALITY-POLICY.md) · [Дорожная карта](docs/ROADMAP.md) · [План реализации](docs/IMPLEMENTATION-PLAN.md)
 - [Система изображений](docs/IMAGE-PIPELINE-AUDIT.md)
