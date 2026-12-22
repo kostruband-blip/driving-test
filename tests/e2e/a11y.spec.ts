@@ -15,6 +15,8 @@ const PAGES = [
   "/uk/ua/b/learn/topics/pdr-16",
   "/uk/ua/b/learn/signs",
   "/uk/ua/b/practice",
+  "/uk/ua/b/practice/topics",
+  "/uk/ua/b/practice/topics/pdr-16",
   "/uk/ua/b/exam",
   "/uk/ua/b/results",
   "/uk/ua/b/progress",

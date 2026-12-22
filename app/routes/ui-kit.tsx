@@ -126,13 +126,13 @@ export default function UiKit() {
           optionsLabel="Варіанти відповіді"
           footer={<Button disabled={!answer}>Далі</Button>}
         >
-          {["Варіант 1", "Варіант 2"].map((label) => (
-            <AnswerOption key={label} name="demo" value={label} label={label} state={answer === label ? "selected" : "idle"} onSelect={setAnswer} />
+          {["Варіант 1", "Варіант 2"].map((label, index) => (
+            <AnswerOption key={label} number={index + 1} label={label} state={answer === label ? "selected" : "idle"} onSelect={() => setAnswer(label)} />
           ))}
         </QuestionCard>
         <QuestionCard counter="Навчальний режим (приклад)" text="Так виглядає перевірена відповідь" optionsLabel="Варіанти відповіді">
-          <AnswerOption name="graded" value="1" label="Вибраний варіант" state="incorrect" stateLabel="Неправильно" disabled />
-          <AnswerOption name="graded-ok" value="2" label="Інший варіант" state="correct" stateLabel="Правильно" disabled />
+          <AnswerOption number={1} label="Вибраний варіант" state="incorrect" stateLabel="Неправильно" locked />
+          <AnswerOption number={2} label="Інший варіант" state="correct" stateLabel="Правильно" locked />
         </QuestionCard>
       </section>
 
@@ -183,8 +183,8 @@ export default function UiKit() {
           <Crossroads />
         </Card>
         <QuestionCard counter="Ситуація (приклад)" text="Хто проїжджає перехрестя першим?" optionsLabel="Варіанти дій">
-          {["Автомобіль А", "Автомобіль Б", "Одночасно"].map((label) => (
-            <AnswerOption key={label} name="situation" value={label} label={label} state={situation === label ? "selected" : "idle"} onSelect={setSituation} />
+          {["Автомобіль А", "Автомобіль Б", "Одночасно"].map((label, index) => (
+            <AnswerOption key={label} number={index + 1} label={label} state={situation === label ? "selected" : "idle"} onSelect={() => setSituation(label)} />
           ))}
         </QuestionCard>
         <p className="muted">Після відповіді тут буде докладне пояснення з посиланням на пункт правил.</p>

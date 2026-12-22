@@ -686,5 +686,57 @@
       "ru": "Первая доврачебная помощь"
     },
     "order": 103
+  },
+  {
+    "id": "ua:t:law",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "exam_block",
+    "title": {
+      "uk": "Основи права в області дорожнього руху",
+      "ru": "Основы права в области дорожного движения"
+    },
+    "order": 104
+  },
+  {
+    "id": "ua:t:ethics",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "exam_block",
+    "title": {
+      "uk": "Етика водіння, культура та відпочинок водія",
+      "ru": "Этика вождения, культура и отдых водителя"
+    },
+    "order": 105
+  },
+  {
+    "id": "ua:t:europrotocol",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "exam_block",
+    "title": {
+      "uk": "Європротокол",
+      "ru": "Европротокол"
+    },
+    "order": 106
+  },
+  {
+    "id": "ua:t:category-b",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "exam_block",
+    "title": {
+      "uk": "Додаткові питання категорії B",
+      "ru": "Дополнительные вопросы категории B"
+    },
+    "order": 107
   }
 ]

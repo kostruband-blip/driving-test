@@ -53,12 +53,12 @@ test("an unfinished exam asks before the country changes", async ({ page }) => {
 test("progress is kept apart for each country and can be erased", async ({ page }) => {
   await visit(page, "/uk/ua/b/learn/topics/pdr-1");
   await openSection(page, "Мій прогрес");
-  await expect(page.getByRole("main").getByText("1 з 37")).toBeVisible();
+  await expect(page.getByRole("main").getByText("1 з 41")).toBeVisible();
 
   await chooseCountry(page, "Україна", "Бразилія");
   await expect(page.getByRole("heading", { name: "Ви ще не відкривали тем" })).toBeVisible();
   await chooseCountry(page, "Бразилія", "Україна");
-  await expect(page.getByRole("main").getByText("1 з 37")).toBeVisible();
+  await expect(page.getByRole("main").getByText("1 з 41")).toBeVisible();
 
   await openSection(page, "Налаштування");
   await page.getByRole("button", { name: "Стерти локальні дані" }).click();
@@ -72,11 +72,11 @@ test("the navigation shows real progress and follows it", async ({ page }) => {
   test.skip(isPhone(page), "the phone shows it inside More");
   await visit(page, "/uk/ua/b");
   const progress = page.getByRole("navigation", { name: "Основна навігація" }).getByRole("link", { name: /^Мій прогрес/ });
-  await expect(progress).toHaveAccessibleName("Мій прогрес . Відкрито тем: 0 з 37");
+  await expect(progress).toHaveAccessibleName("Мій прогрес . Відкрито тем: 0 з 41");
   await openSection(page, "Навчання");
   await page.getByRole("main").getByRole("link", { name: /^Теми/ }).click();
   await page.getByRole("main").getByRole("link", { name: /Загальні положення/ }).click();
-  await expect(progress).toHaveAccessibleName("Мій прогрес . Відкрито тем: 1 з 37");
+  await expect(progress).toHaveAccessibleName("Мій прогрес . Відкрито тем: 1 з 41");
 });
 
 test("the current section is marked", async ({ page }) => {

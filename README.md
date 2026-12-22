@@ -2,7 +2,7 @@
 
 **Global Driving Test** (рабочее название) — тренажёр для подготовки к теоретическому экзамену по ПДД. Первый рынок — Украина, категория B.
 
-Статус: выполнен этап B — интерфейс приложения на украинском и русском. Вопросов, тренировок и экзамена ещё нет: это этапы C и D.
+Статус: интерфейс на украинском и русском; 1762 официальных вопроса ГСЦ МВД для категории B с картинками и ответами, практика по темам. Пояснений, пробного экзамена и сохранения ответов ещё нет.
 
 ## Запуск
 
@@ -29,7 +29,7 @@ npm run e2e                       # после npm run build
 ## Документы
 
 - Отчёты: [этап A](docs/STAGE-A-REPORT.md) · [этап B](docs/STAGE-B-REPORT.md)
-- Этап C (на согласовании): [план](docs/STAGE-C-PLAN.md) · [проекты обращений в ГСЦ МВД](docs/requests/README.md)
+- Вопросы: [импорт официального банка](docs/BANK-IMPORT.md) · [прежний план этапа C](docs/STAGE-C-PLAN.md) · [проекты обращений в ГСЦ МВД](docs/requests/README.md)
 - [Требования](docs/PRODUCT-REQUIREMENTS.md) · [Архитектура](docs/ARCHITECTURE.md) · [Модель данных](docs/DATA-MODEL.md) · [UI/UX](docs/UI-UX-ARCHITECTURE-AUDIT.md)
 - [Политика качества контента](docs/CONTENT-QUALITY-POLICY.md) · [Дорожная карта](docs/ROADMAP.md) · [План реализации](docs/IMPLEMENTATION-PLAN.md)
 - [Система изображений](docs/IMAGE-PIPELINE-AUDIT.md)

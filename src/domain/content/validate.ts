@@ -43,6 +43,24 @@ export function validateBundle(jurisdiction: Jurisdiction, bundle: ContentBundle
       problems.push(`${group.id}: unknown source ${group.officialRef.sourceId}`);
     }
   }
+  const topicById = new Map(bundle.topics.map((t) => [t.id, t]));
+  const sets = new Set<string>();
+  for (const set of bundle.questionSets) {
+    const name = `questions of ${set.topicId}`;
+    if (set.jurisdictionId !== jur) problems.push(`${name}: wrong jurisdictionId ${set.jurisdictionId}`);
+    if (!topicById.get(set.topicId)?.categoryIds.includes(set.categoryId)) {
+      problems.push(`${name}: no such topic in category ${set.categoryId}`);
+    }
+    if (!sourceIds.has(set.sourceId)) problems.push(`${name}: unknown source ${set.sourceId}`);
+    const key = `${set.categoryId} ${set.topicId}`;
+    if (sets.has(key)) problems.push(`${name}: more than one set for ${set.categoryId}`);
+    sets.add(key);
+    for (const question of set.questions) {
+      if (!question.id.startsWith(`${prefix}q:`)) problems.push(`${question.id}: id must start with "${prefix}q:"`);
+      if (seen.has(question.id)) problems.push(`${question.id}: duplicate id`);
+      seen.add(question.id);
+    }
+  }
   for (const profile of bundle.examProfiles) {
     if (!categoryIds.has(profile.categoryId)) problems.push(`${profile.id}: unknown category ${profile.categoryId}`);
     for (const id of profile.sourceIds) {

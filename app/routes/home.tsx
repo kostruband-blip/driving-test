@@ -30,7 +30,7 @@ export default function Home() {
   // Each shortcut states the status of the feature it opens, so none of them promises too much.
   const quick = [
     { id: "topics", icon: ListChecks, section: "learn/topics", feature: "lessons" },
-    { id: "practice", icon: Target, section: "practice", feature: "random" },
+    { id: "practice", icon: Target, section: "practice/topics", feature: "byTopic" },
     { id: "exam", icon: ClipboardCheck, section: "exam", feature: "fullExam" },
     { id: "errors", icon: RotateCcw, section: "errors", feature: "myMistakes" },
     { id: "signs", icon: Signpost, section: "learn/signs", feature: "signs" },

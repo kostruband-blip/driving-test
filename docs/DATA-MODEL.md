@@ -4,7 +4,7 @@
 
 ## 1. Соглашения
 
-- ID начинаются с юрисдикции: `ua:t:pdr-16` (тема), `ua:q:hsc-33-206` (вопрос официального банка), `ua:q:own-0001` (собственный), `ua:src:mvs-515` (источник). ID никогда не переиспользуется.
+- ID начинаются с юрисдикции: `ua:t:pdr-16` (тема), `ua:q:33-206` (вопрос официального банка: раздел и номер), `ua:q:own-0001` (собственный), `ua:src:mvs-515` (источник). ID никогда не переиспользуется.
 - Даты — ISO 8601 (`2026-12-22`).
 - Изменение смысла контента = новая `version`; старая версия остаётся в истории git.
 - Названия тем, направлений и групп — `Localized { uk, ru }`; тексты вопросов — только на языке материалов.
@@ -40,6 +40,18 @@ interface Direction { id: string; jurisdictionId: string; order: number; title: 
 interface ElementGroup { id: string; jurisdictionId: string; kind: "sign" | "marking"; code: string;
   title: Localized; order: number; officialRef: OfficialRef }
 ```
+
+### Реализовано: вопросы официального банка
+
+```ts
+/** content/ua/questions/<тема>.json, пишет tools/ua-bank/import_bank.py. */
+interface QuestionSet { jurisdictionId: string; categoryId: "ua:B"; topicId: string; sourceId: string;
+  questions: { id: string; section: string /* "16.1" */; number: number; text: string;
+    images: { src: string; width: number; height: number }[];
+    options: string[] /* 2–5, порядок не меняется */; answer: number /* с 1 */ }[] }
+```
+
+Статусов, пояснений и версий у них нет: это перенос официального файла ([BANK-IMPORT.md](BANK-IMPORT.md)). Модель `Question` ниже — для вопросов с пояснениями и проверкой.
 
 ### Проект для этапов C–G
 

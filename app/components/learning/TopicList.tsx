@@ -9,14 +9,25 @@ import { useScopeLinks } from "~/state/scope-context";
 import styles from "./TopicList.module.css";
 
 /** Topics as rows; opened ones are marked with an icon and a word. */
-export function TopicList({ topics, opened, note }: { topics: Topic[]; opened?: ReadonlySet<string>; note?: (topic: Topic) => ReactNode }) {
+export function TopicList({
+  topics,
+  opened,
+  note,
+  section = "learn/topics",
+}: {
+  topics: Topic[];
+  opened?: ReadonlySet<string>;
+  note?: (topic: Topic) => ReactNode;
+  /** Where a row leads: the topic itself or its questions. */
+  section?: "learn/topics" | "practice/topics";
+}) {
   const { locale, t } = useI18n();
   const { to } = useScopeLinks();
   return (
     <ol className={styles.list}>
       {topics.map((topic) => (
         <li key={topic.id}>
-          <Link to={to(`learn/topics/${slugOf(topic.id)}`)} className={styles.row}>
+          <Link to={to(`${section}/${slugOf(topic.id)}`)} className={styles.row}>
             <span className={styles.number} aria-hidden={topic.number === undefined || undefined}>
               {topic.number ?? "•"}
             </span>

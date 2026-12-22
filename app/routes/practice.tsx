@@ -31,7 +31,7 @@ export default function Practice() {
                 icon={featureById(id).icon}
                 title={t.features[id].title}
                 description={t.features[id].description}
-                badge={<StatusBadge status="planned" />}
+                badge={<StatusBadge status={featureById(id).status} />}
                 highlighted={isTarget(id)}
                 to={id === "byTopic" || id === "repeatErrors" ? pages[id] : undefined}
               />

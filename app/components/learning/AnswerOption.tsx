@@ -4,41 +4,50 @@ import styles from "./learning.module.css";
 
 export type AnswerState = "idle" | "selected" | "correct" | "incorrect";
 
+/**
+ * One answer of a question. A button, not a radio: arrow keys move through a
+ * radio group by selecting, which would answer the question by accident.
+ */
 export function AnswerOption({
-  name,
-  value,
+  number,
   label,
+  lang,
   state = "idle",
   stateLabel,
-  disabled,
+  locked,
   onSelect,
 }: {
-  name: string;
-  value: string;
+  /** Printed with the text: some answers refer to others by number. */
+  number: number;
   label: string;
+  /** Language of the label when it differs from the interface. */
+  lang?: string;
   state?: AnswerState;
   /** Words that accompany the colour and icon of a graded answer. */
   stateLabel?: string;
-  disabled?: boolean;
-  onSelect?: (value: string) => void;
+  /** Already graded: stays focusable and readable, but no longer reacts. */
+  locked?: boolean;
+  onSelect?: () => void;
 }) {
   return (
-    <label className={`${styles.option} ${styles[state]}`}>
-      <input
-        type="radio"
-        name={name}
-        value={value}
-        checked={state !== "idle"}
-        disabled={disabled}
-        onChange={() => onSelect?.(value)}
-      />
-      <span className={styles.optionLabel}>{label}</span>
-      {state === "correct" || state === "incorrect" ? (
-        <span className={styles.verdict}>
-          {state === "correct" ? <Check size={16} aria-hidden /> : <X size={16} aria-hidden />}
-          {stateLabel}
-        </span>
-      ) : null}
-    </label>
+    <button
+      type="button"
+      className={`${styles.option} ${styles[state]}`}
+      aria-pressed={state === "selected" || undefined}
+      aria-disabled={locked || undefined}
+      onClick={() => (locked ? undefined : onSelect?.())}
+    >
+      <span className={styles.optionNumber}>{number}</span>
+      <span className={styles.optionBody}>
+        <span lang={lang}>{label}</span>
+        {stateLabel ? (
+          <span className={styles.verdict}>
+            {state === "correct" ? <Check size={16} aria-hidden /> : null}
+            {state === "incorrect" ? <X size={16} aria-hidden /> : null}
+            {stateLabel}
+          </span>
+        ) : null}
+      </span>
+    </button>
   );
 }

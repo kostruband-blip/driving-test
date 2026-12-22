@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 
 import { UI_LOCALES, slugOf } from "../src/domain/content/common.ts";
 import { CONTEXT_SECTIONS, GLOBAL_SECTIONS } from "../src/domain/navigation/sections.ts";
@@ -18,6 +18,14 @@ const readJson = <T>(path: string, fallback: T): T => {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") return fallback;
     throw error;
   }
+};
+
+/** The topic and category of every question file of a jurisdiction. */
+const questionSets = (jurisdictionId: string): { categoryId: string; topicId: string }[] => {
+  const dir = new URL(`${jurisdictionId}/questions/`, contentDir);
+  return existsSync(dir)
+    ? readdirSync(dir).map((file) => readJson(`${jurisdictionId}/questions/${file}`, { categoryId: "", topicId: "" }))
+    : [];
 };
 
 /** Every page that exists, so that each one is written to static HTML. */
@@ -45,6 +53,9 @@ export function prerenderPaths(): string[] {
           topics.filter((t) => t.categoryIds?.includes(`${jurisdiction.id}:${category.code}`)).map((t) => t.id),
         );
         for (const id of inCategory) paths.push(`${base}/learn/topics/${slugOf(id)}`);
+        for (const set of questionSets(jurisdiction.id)) {
+          if (set.categoryId === `${jurisdiction.id}:${category.code}`) paths.push(`${base}/practice/topics/${slugOf(set.topicId)}`);
+        }
         for (const direction of directions) {
           if (direction.topicIds.some((id) => inCategory.has(id))) paths.push(`${base}/learn/directions/${slugOf(direction.id)}`);
         }

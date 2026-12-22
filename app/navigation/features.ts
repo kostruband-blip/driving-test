@@ -56,7 +56,7 @@ export const FEATURES: readonly Feature[] = [
   { id: "illustrated", group: "learning", status: "planned", icon: Map, section: "scenarios" },
 
   { id: "random", group: "practice", status: "planned", icon: Shuffle, section: "practice", anchor: "random" },
-  { id: "byTopic", group: "practice", status: "planned", icon: ListChecks, section: "practice/topics" },
+  { id: "byTopic", group: "practice", status: "ready", icon: ListChecks, section: "practice/topics" },
   { id: "bySigns", group: "practice", status: "planned", icon: Signpost, section: "practice", anchor: "bySigns" },
   { id: "hard", group: "practice", status: "planned", icon: Flame, section: "practice", anchor: "hard" },
   { id: "intensive", group: "practice", status: "planned", icon: Target, section: "practice", anchor: "intensive" },

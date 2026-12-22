@@ -52,5 +52,17 @@
     "publisher": "Головний сервісний центр МВС",
     "retrievedAt": "2026-12-22",
     "reliability": "verified"
+  },
+  {
+    "id": "ua:src:hsc-order-225",
+    "jurisdictionId": "ua",
+    "type": "official_body",
+    "title": "Тестові питання до екзаменаційних білетів і правильні відповіді (наказ ГСЦ МВС від 29.10.2025 № 225)",
+    "url": "https://hsc.gov.ua/index/poslugi/vidacha-posvidchennya-vodiya/pitannya-ta-ispit-z-pdr/",
+    "publisher": "Головний сервісний центр МВС",
+    "publishedAt": "2025-10-29",
+    "retrievedAt": "2026-12-22",
+    "reliability": "unverified",
+    "notes": "PDF білетів і скан таблиці відповідей передав власник проєкту як офіційні; із сайтом ГСЦ їх не звіряли."
   }
 ]

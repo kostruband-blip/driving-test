@@ -18,7 +18,9 @@
       "ua:t:pdr-8",
       "ua:t:pdr-24",
       "ua:t:pdr-30",
-      "ua:t:pdr-32"
+      "ua:t:pdr-32",
+      "ua:t:law",
+      "ua:t:category-b"
     ]
   },
   {
@@ -149,7 +151,8 @@
       "ua:t:pdr-19",
       "ua:t:pdr-31",
       "ua:t:vehicle",
-      "ua:t:first-aid"
+      "ua:t:first-aid",
+      "ua:t:ethics"
     ]
   },
   {
@@ -183,7 +186,8 @@
       "ua:t:pdr-26",
       "ua:t:pdr-27",
       "ua:t:pdr-28",
-      "ua:t:pdr-29"
+      "ua:t:pdr-29",
+      "ua:t:europrotocol"
     ]
   }
 ]

@@ -8,11 +8,22 @@
   border-radius: var(--r-l);
   background: var(--c-surface);
   box-shadow: var(--shadow-1);
+  scroll-margin-top: calc(var(--header-h) + var(--s-3));
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s-1) var(--s-4);
 }
 .counter {
   color: var(--c-text-muted);
   font-size: var(--fs-s);
   font-weight: 600;
+}
+.meta {
+  color: var(--c-text-muted);
+  font-size: var(--fs-s);
 }
 .text {
   font-size: var(--fs-l);
@@ -21,6 +32,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--s-2);
+  min-width: 0;
   margin: 0;
   padding: 0;
   border: 0;
@@ -29,26 +41,43 @@
   display: flex;
   align-items: center;
   gap: var(--s-3);
+  width: 100%;
   min-height: 52px;
   padding: var(--s-3) var(--s-4);
   border: 2px solid var(--c-border);
   border-radius: var(--r-m);
+  background: var(--c-surface);
+  line-height: 1.4;
+  text-align: left;
   cursor: pointer;
 }
-.option:focus-within {
-  outline: 3px solid var(--c-focus);
-  outline-offset: 2px;
+.option[aria-disabled] {
+  cursor: default;
 }
-.option input {
-  width: 1.125rem;
-  height: 1.125rem;
-  accent-color: var(--c-primary);
+.optionNumber {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-pill);
+  background: var(--c-surface-2);
+  font-size: var(--fs-s);
+  font-weight: 700;
 }
-.optionLabel {
+.optionBody {
+  display: flex;
   flex: 1;
+  flex-direction: column;
+  gap: var(--s-1);
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
-.idle:hover {
-  border-color: var(--c-border-strong);
+/* Not on touch screens, where a lingering hover looks like a chosen answer. */
+@media (hover: hover) {
+  .idle:not([aria-disabled]):hover {
+    border-color: var(--c-border-strong);
+  }
 }
 .selected {
   border-color: var(--c-primary);

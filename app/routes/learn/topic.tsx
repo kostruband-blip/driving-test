@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Target } from "lucide-react";
+import { ArrowLeft, ArrowRight, ListChecks, Target } from "lucide-react";
 import { useEffect } from "react";
 import { useParams } from "react-router";
 
@@ -31,6 +31,8 @@ export default function TopicPage() {
   }, [jurisdictionId, categoryCode, topicId, recordTopicOpened]);
 
   if (!topic) return <NotFound />;
+
+  const questions = content.questions[topic.id];
 
   const relatedIds = new Set(
     content.directions.filter((d) => d.topicIds.includes(topic.id)).flatMap((d) => d.topicIds),
@@ -77,7 +79,18 @@ export default function TopicPage() {
         </Card>
         <Card>
           <h2 className={styles.heading}>{t.topic.questionsTitle}</h2>
-          <p className="muted">{t.topic.questionsEmpty}</p>
+          {questions ? (
+            <div className="stack-s">
+              <p>{t.topic.questionsCount(questions.count)}</p>
+              <div className="actions">
+                <ButtonLink to={to(`practice/topics/${slugOf(topic.id)}`)} icon={<ListChecks size={18} aria-hidden />}>
+                  {t.topic.solve}
+                </ButtonLink>
+              </div>
+            </div>
+          ) : (
+            <p className="muted">{t.topic.questionsEmpty}</p>
+          )}
         </Card>
       </div>
 

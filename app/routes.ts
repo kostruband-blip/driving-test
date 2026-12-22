@@ -34,6 +34,7 @@ export default [
         route("scenarios", "routes/scenarios.tsx"),
         route("practice", "routes/practice.tsx"),
         route("practice/topics", "routes/practice-topics.tsx"),
+        route("practice/topics/:topic", "routes/practice-topic.tsx"),
         route("exam", "routes/exam.tsx"),
         route("results", "routes/results.tsx"),
         route("errors", "routes/errors.tsx"),

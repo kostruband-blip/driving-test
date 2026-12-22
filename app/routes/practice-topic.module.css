@@ -1,0 +1,9 @@
+.source {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-1);
+  max-width: 44rem;
+  color: var(--c-text-muted);
+  font-size: var(--fs-s);
+}

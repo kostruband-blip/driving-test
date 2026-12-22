@@ -1,18 +1,26 @@
-import type { ReactNode } from "react";
+import type { ReactNode, Ref } from "react";
 
 import styles from "./learning.module.css";
 
-/** Presentation of one question; behaviour arrives with the learning engine (stage C). */
+/** Presentation of one question; what an answer does is up to the caller. */
 export function QuestionCard({
   counter,
+  meta,
   text,
+  textLang,
+  textRef,
   optionsLabel,
   media,
   children,
   footer,
 }: {
   counter: string;
+  /** A second, quieter line next to the counter: where the question comes from. */
+  meta?: string;
   text: string;
+  textLang?: string;
+  /** Lets the caller move the focus to a new question. */
+  textRef?: Ref<HTMLHeadingElement>;
   optionsLabel: string;
   media?: ReactNode;
   children: ReactNode;
@@ -20,8 +28,13 @@ export function QuestionCard({
 }) {
   return (
     <article className={styles.question}>
-      <p className={styles.counter}>{counter}</p>
-      <h2 className={styles.text}>{text}</h2>
+      <div className={styles.head}>
+        <p className={styles.counter}>{counter}</p>
+        {meta ? <p className={styles.meta}>{meta}</p> : null}
+      </div>
+      <h2 className={styles.text} lang={textLang} ref={textRef} tabIndex={-1}>
+        {text}
+      </h2>
       {media}
       <fieldset className={styles.options}>
         <legend className="visually-hidden">{optionsLabel}</legend>

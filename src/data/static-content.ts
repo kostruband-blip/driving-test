@@ -12,8 +12,15 @@ const files = import.meta.glob<unknown>("../../content/*/{sources,topics,directi
   import: "default",
 });
 
+const questionFiles = import.meta.glob<unknown>("../../content/*/questions/*.json", { eager: true, import: "default" });
+
 const read = (jurisdictionId: string, name: string): unknown =>
   files[`../../content/${jurisdictionId}/${name}.json`] ?? [];
+
+const readQuestionSets = (jurisdictionId: string): unknown[] =>
+  Object.entries(questionFiles)
+    .filter(([path]) => path.startsWith(`../../content/${jurisdictionId}/`))
+    .map(([, set]) => set);
 
 export function loadBundles(): ContentBundle[] {
   return JURISDICTIONS.map((jurisdiction) => {
@@ -25,6 +32,7 @@ export function loadBundles(): ContentBundle[] {
       directions: read(id, "directions"),
       groups: read(id, "groups"),
       examProfiles: read(id, "exam-profiles"),
+      questionSets: readQuestionSets(id),
     });
     const problems = validateBundle(jurisdiction, bundle);
     if (problems.length > 0) throw new Error(`Invalid content for "${id}":\n${problems.join("\n")}`);

@@ -1,9 +1,12 @@
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+
 import { Waypoints } from "lucide-react";
 import { describe, expect, it } from "vitest";
 
 import { findJurisdiction, JURISDICTIONS } from "@/data/registry";
 import { loadBundles, staticContent } from "@/data/static-content";
 import { slugOf } from "@/domain/content/common";
+import { questionSchema } from "@/domain/content/schema";
 import { validateBundle } from "@/domain/content/validate";
 import { examProfileSchema } from "@/domain/exam/profile";
 import { directionIcon } from "~/navigation/directions";
@@ -32,9 +35,34 @@ describe("repository content", () => {
     for (const direction of directions) expect(directionIcon(direction), direction.id).not.toBe(Waypoints);
   });
 
+  it("holds every category B question of the official bank, each with its pictures", async () => {
+    const manifest = JSON.parse(readFileSync("tools/ua-bank/manifest.json", "utf8")) as {
+      questions: number;
+      sections: Record<string, number>;
+    };
+    const { questions, topics } = await staticContent.getScopeContent(UA_B);
+    const all = [];
+    for (const topic of topics) {
+      const set = await staticContent.getQuestions(UA_B, topic.id);
+      expect(set?.questions.length ?? 0, topic.id).toBe(questions[topic.id]?.count ?? 0);
+      all.push(...(set?.questions ?? []));
+    }
+    expect(all).toHaveLength(manifest.questions);
+    const perSection: Record<string, number[]> = {};
+    for (const question of all) (perSection[question.section] ??= []).push(question.number);
+    // Numbered 1..n inside every section: nothing lost, nothing twice.
+    for (const [section, count] of Object.entries(manifest.sections)) {
+      expect(perSection[section]?.sort((a, b) => a - b), section).toEqual(Array.from({ length: count }, (_, i) => i + 1));
+    }
+    const pictures = new Set(all.flatMap((question) => question.images.map((image) => image.src)));
+    expect([...pictures].filter((src) => !existsSync(`public/${src}`))).toEqual([]);
+    expect(readdirSync("public/media/ua/q")).toHaveLength(pictures.size);
+  });
+
   it("never gives Brazil content that belongs to Ukraine", async () => {
     const brazil = await staticContent.getScopeContent({ jurisdictionId: "br", categoryCode: "B" });
     expect(brazil.topics).toEqual([]);
+    expect(brazil.questions).toEqual({});
     expect(brazil.signGroups).toEqual([]);
     expect(brazil.examProfile).toBeNull();
     expect(brazil.sources.every((s) => s.jurisdictionId === "br")).toBe(true);
@@ -70,6 +98,24 @@ describe("content validation", () => {
     expect(problems).toContain("unknown source br:src:ctb");
     expect(problems).toContain("unknown category ua:Z");
     expect(problems).toContain('br:sg:copy: id must start with "ua:"');
+  });
+
+  it("reports questions of a missing topic and repeated questions", () => {
+    const broken = bundle();
+    const [first, second] = broken.questionSets;
+    first!.topicId = "ua:t:missing";
+    second!.questions.push(second!.questions[0]!);
+    second!.sourceId = "ua:src:missing";
+    const problems = validateBundle(ua, broken).join("\n");
+    expect(problems).toContain("questions of ua:t:missing: no such topic");
+    expect(problems).toContain(`${second!.questions[0]!.id}: duplicate id`);
+    expect(problems).toContain("unknown source ua:src:missing");
+  });
+
+  it("rejects an answer that is not one of the options", () => {
+    const question = bundle().questionSets[0]!.questions[0]!;
+    expect(questionSchema.safeParse(question).success).toBe(true);
+    expect(questionSchema.safeParse({ ...question, answer: question.options.length + 1 }).success).toBe(false);
   });
 
   it("rejects an exam composition that does not add up", () => {

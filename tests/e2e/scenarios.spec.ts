@@ -38,7 +38,7 @@ test("C: from a topic to practice and to the mistakes", async ({ page }) => {
   await page.getByRole("main").getByRole("link", { name: /^Теми/ }).click();
   await page.getByRole("main").getByRole("link", { name: /Проїзд перехресть/ }).click();
   await expect(h1(page)).toHaveText("Проїзд перехресть");
-  await expect(page.getByText("Опублікованих питань поки немає.")).toBeVisible();
+  await expect(page.getByText("Офіційних питань: 143")).toBeVisible();
   await page.getByRole("link", { name: "Перейти до практики" }).click();
   await expect(h1(page)).toHaveText("Практика");
   await page.getByRole("main").getByRole("link", { name: /Повторення помилок/ }).click();
