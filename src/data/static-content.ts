@@ -1,5 +1,7 @@
 import { type ContentBundle, contentBundleSchema } from "../domain/content/schema.ts";
+import { learningMaterialSetSchema } from "../domain/content/learning-material.ts";
 import { validateBundle } from "../domain/content/validate.ts";
+import { validateReviewLayers } from "../domain/content/validate-review-layers.ts";
 import { createContentRepository } from "./content-repository.ts";
 import { JURISDICTIONS } from "./registry.ts";
 
@@ -13,6 +15,11 @@ const files = import.meta.glob<unknown>("../../content/*/{sources,topics,directi
 });
 
 const questionFiles = import.meta.glob<unknown>("../../content/*/questions/*.json", { eager: true, import: "default" });
+const learningMaterialFiles = import.meta.glob<unknown>("../../content/*/lessons.json", { eager: true, import: "default" });
+const reviewLayerFiles = import.meta.glob<unknown>("../../content/*/{review-status,question-corrections,question-languages}.json", {
+  eager: true,
+  import: "default",
+});
 
 const read = (jurisdictionId: string, name: string): unknown =>
   files[`../../content/${jurisdictionId}/${name}.json`] ?? [];
@@ -35,6 +42,33 @@ export function loadBundles(): ContentBundle[] {
       questionSets: readQuestionSets(id),
     });
     const problems = validateBundle(jurisdiction, bundle);
+    if (id === "ua") {
+      const lessons = learningMaterialSetSchema.safeParse(learningMaterialFiles[`../../content/${id}/lessons.json`]);
+      if (!lessons.success) {
+        problems.push(...lessons.error.issues.map((issue) => `learning materials.${issue.path.join(".")}: ${issue.message}`));
+      } else {
+        const topicIds = new Set(bundle.topics.map((topic) => topic.id));
+        const sourceIds = new Set(bundle.sources.map((source) => source.id));
+        for (const lesson of lessons.data.lessons) {
+          if (!topicIds.has(lesson.topicId)) problems.push(`${lesson.id}: unknown topic ${lesson.topicId}`);
+          for (const claim of lesson.claims) for (const ref of claim.refs) {
+            if (!sourceIds.has(ref.sourceId)) problems.push(`${lesson.id}: unknown source ${ref.sourceId}`);
+          }
+        }
+      }
+      const questions = bundle.questionSets.flatMap((set) => set.questions);
+      const ids = new Set(questions.map((question) => question.id));
+      const optionCounts = new Map(questions.map((question) => [question.id, question.options.length]));
+      const sourceIds = new Set(bundle.sources.map((source) => source.id));
+      problems.push(...validateReviewLayers({
+        reviewStatus: reviewLayerFiles[`../../content/${id}/review-status.json`],
+        corrections: reviewLayerFiles[`../../content/${id}/question-corrections.json`],
+        languages: reviewLayerFiles[`../../content/${id}/question-languages.json`],
+        questionIds: ids,
+        optionCounts,
+        sourceIds,
+      }));
+    }
     if (problems.length > 0) throw new Error(`Invalid content for "${id}":\n${problems.join("\n")}`);
     return bundle;
   });

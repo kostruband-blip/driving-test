@@ -7,3 +7,6 @@ blob-report/
 coverage/
 *.log
 .env*
+__pycache__/
+reference/raw-pdfs/
+tools/audit/pages.pkl
