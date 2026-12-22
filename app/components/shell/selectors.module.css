@@ -1,0 +1,44 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+.field label,
+.staticLabel {
+  font-size: var(--fs-s);
+  font-weight: 600;
+}
+.field select {
+  min-height: var(--tap);
+  padding: 0 var(--s-3);
+  border: 1px solid var(--c-border-strong);
+  border-radius: var(--r-m);
+  background: var(--c-surface);
+}
+.note,
+.menuNote {
+  color: var(--c-text-muted);
+  font-size: var(--fs-xs);
+}
+.menuNote {
+  max-width: 16rem;
+  padding: var(--s-2) var(--s-3) var(--s-1);
+}
+.staticField {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+.staticLabel {
+  width: 100%;
+  margin-bottom: calc(-1 * var(--s-1));
+}
+.staticChip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  color: var(--c-text-muted);
+  font-size: var(--fs-s);
+  white-space: nowrap;
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "ua:exam:B",
+    "version": 1,
+    "jurisdictionId": "ua",
+    "categoryId": "ua:B",
+    "questionCount": 20,
+    "timeLimitSec": 1200,
+    "pass": {
+      "kind": "maxMistakes",
+      "max": 2,
+      "unansweredAtTimeout": "fail"
+    },
+    "composition": {
+      "mappingStatus": "unverified",
+      "groups": [
+        {
+          "group": "rules",
+          "count": 10
+        },
+        {
+          "group": "safety",
+          "count": 4
+        },
+        {
+          "group": "vehicle",
+          "count": 4
+        },
+        {
+          "group": "firstAid",
+          "count": 2
+        }
+      ]
+    },
+    "options": {
+      "min": 2,
+      "max": 5,
+      "correct": 1,
+      "shuffle": true
+    },
+    "retakeAfterDays": 10,
+    "sourceIds": [
+      "ua:src:mvs-515",
+      "ua:src:hsc-2025-09-12",
+      "ua:src:kmu-2023-01-29"
+    ],
+    "verifiedAt": "2026-12-22",
+    "status": "human_review_pending"
+  }
+]

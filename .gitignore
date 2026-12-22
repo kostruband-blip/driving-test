@@ -1,0 +1,9 @@
+node_modules/
+build/
+.react-router/
+test-results/
+playwright-report/
+blob-report/
+coverage/
+*.log
+.env*

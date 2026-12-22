@@ -1,0 +1,62 @@
+/* Design tokens. Colours carry meaning; meaning is never conveyed by colour alone. */
+:root {
+  --c-primary: #2346d6;
+  --c-primary-strong: #1a36a8;
+  --c-primary-soft: #e9eefd;
+  --c-secondary: #0b6e66;
+  --c-secondary-soft: #e2f3f0;
+  --c-accent: #f2a900;
+  --c-accent-soft: #fff4d6;
+
+  --c-bg: #f4f6fb;
+  --c-surface: #ffffff;
+  --c-surface-2: #eef1f8;
+  --c-border: #dce2ee;
+  --c-border-strong: #aab4c8;
+
+  --c-text: #121a2c;
+  --c-text-muted: #485266;
+
+  --c-success: #166a2d;
+  --c-success-soft: #e4f4e8;
+  --c-error: #ae2219;
+  --c-error-soft: #fcebea;
+  --c-warning: #7f4b00;
+  --c-warning-soft: #fdf0d5;
+  --c-disabled-bg: #e9ecf2;
+  --c-disabled-text: #586074;
+
+  --c-exam: #14213d;
+  --c-focus: #2346d6;
+
+  --font: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --fs-xs: 0.75rem;
+  --fs-s: 0.875rem;
+  --fs-m: 1rem;
+  --fs-l: 1.125rem;
+  --fs-xl: clamp(1.25rem, 1.1rem + 0.7vw, 1.5rem);
+  --fs-2xl: clamp(1.5rem, 1.2rem + 1.4vw, 2.125rem);
+
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+
+  --r-s: 8px;
+  --r-m: 12px;
+  --r-l: 18px;
+  --r-pill: 999px;
+
+  --shadow-1: 0 1px 2px rgb(18 26 44 / 6%), 0 1px 3px rgb(18 26 44 / 8%);
+  --shadow-2: 0 16px 40px rgb(18 26 44 / 18%);
+
+  --header-h: 64px;
+  --sidebar-w: 256px;
+  --rail-w: 92px;
+  --bottom-h: 64px;
+  --content-max: 1120px;
+  --tap: 44px;
+}

@@ -1,0 +1,13 @@
+.heading {
+  margin-bottom: var(--s-3);
+  font-size: var(--fs-l);
+}
+.fields {
+  display: grid;
+  gap: var(--s-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  align-items: start;
+}
+.danger {
+  margin-top: var(--s-4);
+}

@@ -1,0 +1,189 @@
+[
+  {
+    "id": "ua:dir:basics",
+    "jurisdictionId": "ua",
+    "order": 1,
+    "title": {
+      "uk": "Основи ПДР",
+      "ru": "Основы ПДД"
+    },
+    "icon": "book",
+    "topicIds": [
+      "ua:t:pdr-1",
+      "ua:t:pdr-2",
+      "ua:t:pdr-4",
+      "ua:t:pdr-5",
+      "ua:t:pdr-6",
+      "ua:t:pdr-7",
+      "ua:t:pdr-8",
+      "ua:t:pdr-24",
+      "ua:t:pdr-30",
+      "ua:t:pdr-32"
+    ]
+  },
+  {
+    "id": "ua:dir:signs",
+    "jurisdictionId": "ua",
+    "order": 2,
+    "title": {
+      "uk": "Дорожні знаки",
+      "ru": "Дорожные знаки"
+    },
+    "icon": "signpost",
+    "topicIds": [
+      "ua:t:pdr-33"
+    ],
+    "section": "signs"
+  },
+  {
+    "id": "ua:dir:markings",
+    "jurisdictionId": "ua",
+    "order": 3,
+    "title": {
+      "uk": "Дорожня розмітка",
+      "ru": "Дорожная разметка"
+    },
+    "icon": "markings",
+    "topicIds": [
+      "ua:t:pdr-34"
+    ],
+    "section": "markings"
+  },
+  {
+    "id": "ua:dir:intersections",
+    "jurisdictionId": "ua",
+    "order": 4,
+    "title": {
+      "uk": "Перехрестя",
+      "ru": "Перекрёстки"
+    },
+    "icon": "intersection",
+    "topicIds": [
+      "ua:t:pdr-16",
+      "ua:t:pdr-8"
+    ]
+  },
+  {
+    "id": "ua:dir:priority",
+    "jurisdictionId": "ua",
+    "order": 5,
+    "title": {
+      "uk": "Пріоритет руху",
+      "ru": "Приоритет движения"
+    },
+    "icon": "priority",
+    "topicIds": [
+      "ua:t:pdr-16",
+      "ua:t:pdr-17",
+      "ua:t:pdr-18",
+      "ua:t:pdr-3"
+    ]
+  },
+  {
+    "id": "ua:dir:manoeuvres",
+    "jurisdictionId": "ua",
+    "order": 6,
+    "title": {
+      "uk": "Маневри",
+      "ru": "Манёвры"
+    },
+    "icon": "manoeuvre",
+    "topicIds": [
+      "ua:t:pdr-9",
+      "ua:t:pdr-10",
+      "ua:t:pdr-11"
+    ]
+  },
+  {
+    "id": "ua:dir:overtaking",
+    "jurisdictionId": "ua",
+    "order": 7,
+    "title": {
+      "uk": "Обгін",
+      "ru": "Обгон"
+    },
+    "icon": "overtaking",
+    "topicIds": [
+      "ua:t:pdr-14",
+      "ua:t:pdr-13"
+    ]
+  },
+  {
+    "id": "ua:dir:stopping",
+    "jurisdictionId": "ua",
+    "order": 8,
+    "title": {
+      "uk": "Зупинка і стоянка",
+      "ru": "Остановка и стоянка"
+    },
+    "icon": "parking",
+    "topicIds": [
+      "ua:t:pdr-15"
+    ]
+  },
+  {
+    "id": "ua:dir:speed",
+    "jurisdictionId": "ua",
+    "order": 9,
+    "title": {
+      "uk": "Швидкість і дистанція",
+      "ru": "Скорость и дистанция"
+    },
+    "icon": "speed",
+    "topicIds": [
+      "ua:t:pdr-12",
+      "ua:t:pdr-13"
+    ]
+  },
+  {
+    "id": "ua:dir:safety",
+    "jurisdictionId": "ua",
+    "order": 10,
+    "title": {
+      "uk": "Безпека руху",
+      "ru": "Безопасность движения"
+    },
+    "icon": "shield",
+    "topicIds": [
+      "ua:t:safety",
+      "ua:t:pdr-19",
+      "ua:t:pdr-31",
+      "ua:t:vehicle",
+      "ua:t:first-aid"
+    ]
+  },
+  {
+    "id": "ua:dir:passengers",
+    "jurisdictionId": "ua",
+    "order": 11,
+    "title": {
+      "uk": "Перевезення пасажирів",
+      "ru": "Перевозка пассажиров"
+    },
+    "icon": "passengers",
+    "topicIds": [
+      "ua:t:pdr-21",
+      "ua:t:pdr-5"
+    ]
+  },
+  {
+    "id": "ua:dir:special",
+    "jurisdictionId": "ua",
+    "order": 12,
+    "title": {
+      "uk": "Особливі дорожні ситуації",
+      "ru": "Особые дорожные ситуации"
+    },
+    "icon": "special",
+    "topicIds": [
+      "ua:t:pdr-20",
+      "ua:t:pdr-22",
+      "ua:t:pdr-23",
+      "ua:t:pdr-25",
+      "ua:t:pdr-26",
+      "ua:t:pdr-27",
+      "ua:t:pdr-28",
+      "ua:t:pdr-29"
+    ]
+  }
+]

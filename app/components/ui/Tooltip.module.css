@@ -1,0 +1,30 @@
+.wrap {
+  position: relative;
+  display: inline-flex;
+  border-radius: var(--r-s);
+}
+.tip {
+  position: absolute;
+  z-index: 50;
+  top: calc(100% + 6px);
+  left: 50%;
+  width: max-content;
+  max-width: 16rem;
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-s);
+  background: var(--c-text);
+  color: #fff;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: normal;
+  text-align: center;
+  transform: translateX(-50%);
+  visibility: hidden;
+  opacity: 0;
+}
+.wrap:hover .tip,
+.wrap:focus-within .tip {
+  visibility: visible;
+  opacity: 1;
+}

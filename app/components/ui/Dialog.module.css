@@ -1,0 +1,62 @@
+.modal,
+.drawer {
+  padding: 0;
+  border: 0;
+  background: var(--c-surface);
+  color: var(--c-text);
+  box-shadow: var(--shadow-2);
+}
+.modal::backdrop,
+.drawer::backdrop {
+  background: rgb(13 20 38 / 55%);
+}
+
+.modal {
+  width: min(28rem, calc(100vw - 2rem));
+  border-radius: var(--r-l);
+}
+
+/* A bottom sheet on phones, a side panel on wider screens. */
+.drawer {
+  width: 100%;
+  max-width: 100%;
+  max-height: 85dvh;
+  margin: auto 0 0;
+  border-radius: var(--r-l) var(--r-l) 0 0;
+}
+@media (min-width: 768px) {
+  .drawer {
+    width: 24rem;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0 0 0 auto;
+    border-radius: 0;
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+  padding: var(--s-4) var(--s-5) calc(var(--s-5) + env(safe-area-inset-bottom));
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-bottom: var(--s-3);
+}
+.title {
+  font-size: var(--fs-l);
+}
+.body {
+  overflow-y: auto;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--s-3);
+  margin-top: var(--s-5);
+}

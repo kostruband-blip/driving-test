@@ -1,0 +1,27 @@
+{
+  "id": "ua",
+  "countryCode": "UA",
+  "type": "national",
+  "order": 1,
+  "countryName": {
+    "uk": "Україна",
+    "ru": "Украина"
+  },
+  "regionName": {
+    "uk": "Вся країна",
+    "ru": "Вся страна"
+  },
+  "contentLanguage": "uk",
+  "drivingSide": "right",
+  "status": "active",
+  "categories": [
+    {
+      "code": "B",
+      "name": {
+        "uk": "Легкові автомобілі",
+        "ru": "Легковые автомобили"
+      },
+      "status": "active"
+    }
+  ]
+}

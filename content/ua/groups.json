@@ -1,0 +1,146 @@
+[
+  {
+    "id": "ua:sg:warning",
+    "jurisdictionId": "ua",
+    "kind": "sign",
+    "code": "1",
+    "title": {
+      "uk": "Попереджувальні знаки",
+      "ru": "Предупреждающие знаки"
+    },
+    "order": 1,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "33",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n930"
+    }
+  },
+  {
+    "id": "ua:sg:priority",
+    "jurisdictionId": "ua",
+    "kind": "sign",
+    "code": "2",
+    "title": {
+      "uk": "Знаки пріоритету",
+      "ru": "Знаки приоритета"
+    },
+    "order": 2,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "33",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n930"
+    }
+  },
+  {
+    "id": "ua:sg:prohibitory",
+    "jurisdictionId": "ua",
+    "kind": "sign",
+    "code": "3",
+    "title": {
+      "uk": "Заборонні знаки",
+      "ru": "Запрещающие знаки"
+    },
+    "order": 3,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "33",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n930"
+    }
+  },
+  {
+    "id": "ua:sg:mandatory",
+    "jurisdictionId": "ua",
+    "kind": "sign",
+    "code": "4",
+    "title": {
+      "uk": "Наказові знаки",
+      "ru": "Предписывающие знаки"
+    },
+    "order": 4,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "33",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n930"
+    }
+  },
+  {
+    "id": "ua:sg:information",
+    "jurisdictionId": "ua",
+    "kind": "sign",
+    "code": "5",
+    "title": {
+      "uk": "Інформаційно-вказівні знаки",
+      "ru": "Информационно-указательные знаки"
+    },
+    "order": 5,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "33",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n930"
+    }
+  },
+  {
+    "id": "ua:sg:service",
+    "jurisdictionId": "ua",
+    "kind": "sign",
+    "code": "6",
+    "title": {
+      "uk": "Знаки сервісу",
+      "ru": "Знаки сервиса"
+    },
+    "order": 6,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "33",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n930"
+    }
+  },
+  {
+    "id": "ua:sg:plates",
+    "jurisdictionId": "ua",
+    "kind": "sign",
+    "code": "7",
+    "title": {
+      "uk": "Таблички до дорожніх знаків",
+      "ru": "Таблички к дорожным знакам"
+    },
+    "order": 7,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "33",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n930"
+    }
+  },
+  {
+    "id": "ua:mg:horizontal",
+    "jurisdictionId": "ua",
+    "kind": "marking",
+    "code": "1",
+    "title": {
+      "uk": "Горизонтальна розмітка",
+      "ru": "Горизонтальная разметка"
+    },
+    "order": 101,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "34",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
+    }
+  },
+  {
+    "id": "ua:mg:vertical",
+    "jurisdictionId": "ua",
+    "kind": "marking",
+    "code": "2",
+    "title": {
+      "uk": "Вертикальна розмітка",
+      "ru": "Вертикальная разметка"
+    },
+    "order": 102,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "34",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
+    }
+  }
+]

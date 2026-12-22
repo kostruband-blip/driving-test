@@ -1,0 +1,31 @@
+.nav {
+  font-size: var(--fs-s);
+}
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1);
+  list-style: none;
+}
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  color: var(--c-text-muted);
+}
+.item a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--c-text-muted);
+}
+.item a:hover {
+  color: var(--c-primary);
+}
+
+@media (max-width: 767px) {
+  .nav {
+    display: none;
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "br",
+  "countryCode": "BR",
+  "type": "national",
+  "order": 2,
+  "countryName": {
+    "uk": "Бразилія",
+    "ru": "Бразилия"
+  },
+  "regionName": {
+    "uk": "Вся країна",
+    "ru": "Вся страна"
+  },
+  "contentLanguage": "pt-BR",
+  "drivingSide": "right",
+  "status": "planned",
+  "categories": [
+    {
+      "code": "B",
+      "name": {
+        "uk": "Легкові автомобілі",
+        "ru": "Легковые автомобили"
+      },
+      "status": "planned"
+    }
+  ]
+}

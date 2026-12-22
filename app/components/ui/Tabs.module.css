@@ -1,0 +1,23 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.tab {
+  min-height: var(--tap);
+  padding: 0 var(--s-4);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-pill);
+  background: var(--c-surface);
+  font-size: var(--fs-s);
+  font-weight: 600;
+  cursor: pointer;
+}
+.tab:hover {
+  background: var(--c-surface-2);
+}
+.tab[aria-selected="true"] {
+  border-color: var(--c-primary);
+  background: var(--c-primary);
+  color: #fff;
+}

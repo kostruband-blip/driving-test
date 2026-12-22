@@ -1,0 +1,28 @@
+.columns {
+  display: grid;
+  gap: var(--s-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+.heading {
+  margin-bottom: var(--s-2);
+  font-size: var(--fs-l);
+}
+.pager {
+  display: grid;
+  gap: var(--s-3);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+.pager a {
+  justify-content: flex-start;
+  text-align: left;
+}
+.pager a[rel="next"] {
+  justify-content: flex-end;
+  text-align: right;
+}
+.pagerLabel {
+  display: block;
+  color: var(--c-text-muted);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}

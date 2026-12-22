@@ -1,0 +1,32 @@
+/**
+ * The address space of the app, shared by the router, the navigation and the
+ * pre-renderer. Addresses are /:locale/:jurisdiction/:category/<section>.
+ */
+
+/** Pages that do not depend on the study country. */
+export const GLOBAL_SECTIONS = ["profile", "settings", "help", "about", "sources", "privacy", "terms"] as const;
+export type GlobalSection = (typeof GLOBAL_SECTIONS)[number];
+
+/** Component library for developers; never part of a production build. */
+export const DEV_SECTION = "ui-kit";
+
+/** Pages of one jurisdiction and category that have no further parameters. */
+export const CONTEXT_SECTIONS = [
+  "",
+  "tools",
+  "learn",
+  "learn/rules",
+  "learn/topics",
+  "learn/signs",
+  "learn/markings",
+  "learn/cards",
+  "scenarios",
+  "practice",
+  "practice/topics",
+  "exam",
+  "results",
+  "errors",
+  "progress",
+  "favorites",
+] as const;
+export type ContextSection = (typeof CONTEXT_SECTIONS)[number];
