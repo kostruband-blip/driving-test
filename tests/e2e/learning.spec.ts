@@ -94,9 +94,11 @@ test("a starred question appears in the favourites and can be trained", async ({
   await expect(page.getByRole("heading", { name: "В обраному порожньо" })).toBeVisible();
 });
 
-test("the published files carry notes for learners but no draft", async ({ page, request }) => {
+test("the published files carry notes and explanations for learners but no draft", async ({ page, request }) => {
   const { explanations, notes } = (await (await request.get("/bank/ua-b.json")).json()) as Record<string, Record<string, { state: string }>>;
-  expect(Object.values(explanations!).filter((item) => item.state !== "approved")).toEqual([]);
+  expect(Object.keys(explanations!)).toHaveLength(40);
+  expect(explanations).not.toHaveProperty("ua:q:18-2");
+  expect(Object.values(explanations!).filter((item) => item.state !== "published")).toEqual([]);
   expect(Object.keys(notes!).sort()).toEqual(["ua:q:36-8", "ua:q:4-8", "ua:q:46-2", "ua:q:46-3", "ua:q:46-4"]);
   expect(Object.values(notes!).filter((item) => item.state !== "published")).toEqual([]);
   // A note gives the key away, so it appears only after the answer.
@@ -106,6 +108,19 @@ test("the published files carry notes for learners but no draft", async ({ page,
   await options(page).first().click();
   await expect(page.getByRole("heading", { name: "Закон змінився" })).toBeVisible();
   await expect(page.getByText("Чернетка.")).toHaveCount(0);
+  await expectAccessible(page);
+});
+
+test("a published explanation follows the answer and says that no specialist checked it", async ({ page }) => {
+  await visit(page, "/uk/ua/b/practice/topics/pdr-23#q-7");
+  await expect(options(page).first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Пояснення відповіді" })).toHaveCount(0);
+  await options(page).first().click();
+  const explanation = page.getByRole("region", { name: "Пояснення відповіді" });
+  await expect(explanation).toContainText("Спеціаліст цей текст ще не перевірив.");
+  await expect(explanation).toContainText("В ожеледицю буксирувати на гнучкому зчепленні заборонено.");
+  await expect(explanation).toContainText("Ваш варіант (1): Швидкість не знімає заборони");
+  await expect(explanation).not.toContainText("Чернетка.");
   await expectAccessible(page);
 });
 

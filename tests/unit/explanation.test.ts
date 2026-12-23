@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { createContentRepository } from "../../src/data/content-repository.ts";
 import { questionExplanationSetSchema } from "../../src/domain/content/explanation.ts";
 import { validateQuestionExplanations } from "../../src/domain/content/validate-explanations.ts";
 import type { Question } from "../../src/domain/content/schema.ts";
@@ -100,5 +101,20 @@ describe("sourced answer explanations", () => {
     expect(questionExplanationSetSchema.safeParse({ schemaVersion: 1, jurisdictionId: "ua", explanations: [draft] }).success).toBe(true);
     const unreviewed = { ...explanation, state: "approved", visualEvidence: { ...explanation.visualEvidence, comparison: "agent_matched", checker: "agent" } };
     expect(questionExplanationSetSchema.safeParse({ schemaVersion: 1, jurisdictionId: "ua", explanations: [unreviewed] }).success).toBe(false);
+  });
+
+  it("may be published without a reviewer's name, with a date and a matched picture", async () => {
+    const { reviewedBy: _by, reviewedAt: _at, humanChecks: _checks, ...unreviewed } = explanation;
+    const evidence = { ...explanation.visualEvidence, comparison: "agent_matched", checker: "agent", rightsStatus: "unresolved" };
+    const published = { ...unreviewed, state: "published", publishedAt: "2026-12-23", visualEvidence: evidence };
+    const set = (value: unknown) => ({ schemaVersion: 1, jurisdictionId: "ua", explanations: [value] });
+    expect(validate(set(published))).toEqual([]);
+    expect(questionExplanationSetSchema.safeParse(set({ ...published, publishedAt: undefined })).success).toBe(false);
+    expect(questionExplanationSetSchema.safeParse(set({ ...published, visualEvidence: { ...evidence, comparison: "uncertain" } })).success).toBe(false);
+    const read = (state: string) =>
+      createContentRepository([], { ua: questionExplanationSetSchema.parse(set({ ...published, state })).explanations })
+        .getQuestionExplanations({ jurisdictionId: "ua", categoryCode: "B" }, [question.id]);
+    expect(Object.keys(await read("published"))).toEqual([question.id]);
+    expect(await read("human_review_pending")).toEqual({});
   });
 });

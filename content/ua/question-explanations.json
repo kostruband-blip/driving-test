@@ -163,9 +163,10 @@
     },
     {
       "questionId": "ua:q:34-6",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-22",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "Розмітка 1.31 дублює знак 3.29 і задає максимальну швидкість на ділянці.",
@@ -332,9 +333,10 @@
     },
     {
       "questionId": "ua:q:34-7",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-22",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "Розмітка 2.2.1 позначає нижній край прогону, якщо відстань від нього до поверхні дорожнього покриття — 5 м або менше.",
@@ -491,9 +493,10 @@
     },
     {
       "questionId": "ua:q:34-19",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-22",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "Трикутник 1.20 попереджає про наближення до розмітки 1.13 «Дати дорогу».",
@@ -695,9 +698,10 @@
     },
     {
       "questionId": "ua:q:34-32",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-22",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "Напис STOP на проїзній частині — це розмітка 1.21, що попереджає про стоп-лінію 1.12.",
@@ -716,7 +720,7 @@
         "ru": "После надписи внимательно ищите поперечную линию и останавливайтесь, если этого требует знак или сигнал."
       },
       "commonMistake": {
-        "uk": "Зупинятися саме на слові STOP, не дочекавшись стоп-лінії, або вважати, що напис завжди є самостійним знаком обов’язкової зупинки.",
+        "uk": "Зупинятися саме на слові STOP, не доїхавши до стоп-лінії, або вважати, що напис завжди є самостійним знаком обов’язкової зупинки.",
         "ru": "Останавливаться прямо на слове STOP, не доехав до стоп-линии, или считать, что надпись сама по себе всегда является знаком обязательной остановки."
       },
       "optionReasons": [
@@ -897,9 +901,10 @@
     },
     {
       "questionId": "ua:q:4-4",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "Краєм проїзної частини пішохід іде лише тоді, коли немає ні тротуару чи пішохідної доріжки, ні придатного узбіччя.",
@@ -1142,9 +1147,10 @@
     },
     {
       "questionId": "ua:q:4-5",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "Пішохід має право вимагати безпечних умов дорожнього руху.",
@@ -1278,9 +1284,10 @@
     },
     {
       "questionId": "ua:q:4-6",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "На регульованому переході перевагу дає дозвільний сигнал, а не сама «зебра».",
@@ -1414,9 +1421,10 @@
     },
     {
       "questionId": "ua:q:4-7",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "Затримуватися на проїзній частині можна заради безпеки руху або якщо сигнал змінився посеред переходу.",
@@ -1714,9 +1722,10 @@
     },
     {
       "questionId": "ua:q:4-9",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "Навіть на переході не можна виходити, не впевнившись у безпеці, і не можна вибігати раптово.",
@@ -1868,9 +1877,10 @@
     },
     {
       "questionId": "ua:q:4-10",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "Чекати транспорт треба на тротуарі чи посадковому майданчику, а якщо їх немає, то на узбіччі.",
@@ -2040,9 +2050,10 @@
     },
     {
       "questionId": "ua:q:4-11",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "Червоний загорівся на півдорозі: чекайте на розділювальній смузі до дозвільного сигналу.",
@@ -2176,9 +2187,10 @@
     },
     {
       "questionId": "ua:q:4-12",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "Якщо не встигли перейти, чекайте на острівці чи розділювальній лінії, а без них посередині дороги.",
@@ -2330,9 +2342,10 @@
     },
     {
       "questionId": "ua:q:4-13",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "Поза переходом і перехрестям дорогу переходять, якщо їх не видно поблизу, а смуг не більше трьох.",
@@ -2529,9 +2542,10 @@
     },
     {
       "questionId": "ua:q:4-15",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "Без тротуарів групу дітей ведуть узбіччям за напрямком руху, вдень і з дорослими.",
@@ -2665,9 +2679,10 @@
     },
     {
       "questionId": "ua:q:4-16",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "Організовані групи дітей проїзною частиною водити не можна.",
@@ -2864,9 +2879,10 @@
     },
     {
       "questionId": "ua:q:4-17",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "Група йде за напрямком руху, до чотирьох у ряд, не ширше половини свого напрямку, із супровідниками попереду й позаду.",
@@ -3054,9 +3070,10 @@
     },
     {
       "questionId": "ua:q:4-18",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "Організована група йде за напрямком руху транспорту, не більше чотирьох людей у ряд.",
@@ -3208,9 +3225,10 @@
     },
     {
       "questionId": "ua:q:4-19",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "У темряві на дорозі чи узбіччі пішохід повинен мати світлоповертальні елементи.",
@@ -3407,9 +3425,10 @@
     },
     {
       "questionId": "ua:q:4-20",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "Хто веде велосипед, мопед чи мотоцикл або їде в кріслі колісному без двигуна, рухається за напрямком руху.",
@@ -3561,9 +3580,10 @@
     },
     {
       "questionId": "ua:q:4-21",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "Причетний до ДТП пішохід допомагає потерпілим, записує очевидців, повідомляє поліцію й чекає її на місці.",
@@ -3751,9 +3771,10 @@
     },
     {
       "questionId": "ua:q:4-22",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "Якщо переходу немає, дорогу переходять на перехресті по лініях тротуарів або узбіч.",
@@ -3887,9 +3908,10 @@
     },
     {
       "questionId": "ua:q:4-26",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "Велодоріжкою пішохід може йти, якщо немає тротуару чи пішохідної доріжки або ними неможливо скористатися.",
@@ -4023,9 +4045,10 @@
     },
     {
       "questionId": "ua:q:23-1",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "З несправними гальмами буксирують, лише якщо буксирований автомобіль не важчий за половину тягача.",
@@ -4199,9 +4222,10 @@
     },
     {
       "questionId": "ua:q:23-3",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "У буксированому легковому автомобілі на зчепленні пасажирам бути дозволено.",
@@ -4335,9 +4359,10 @@
     },
     {
       "questionId": "ua:q:23-4",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "За часткового навантаження пасажири можуть бути тільки в кабіні тягача.",
@@ -4507,9 +4532,10 @@
     },
     {
       "questionId": "ua:q:23-5",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "Пасажири можуть лишатися тільки в легковому автомобілі, який буксирують на жорсткому або гнучкому зчепленні.",
@@ -4679,9 +4705,10 @@
     },
     {
       "questionId": "ua:q:23-6",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "Буксирування — це жорстке чи гнучке зчеплення або часткове навантаження. Повне навантаження сюди не входить.",
@@ -4924,9 +4951,10 @@
     },
     {
       "questionId": "ua:q:23-7",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "В ожеледицю буксирувати на гнучкому зчепленні заборонено.",
@@ -5096,9 +5124,10 @@
     },
     {
       "questionId": "ua:q:23-8",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "В ожеледицю лишаються два способи: жорстке зчеплення і часткове навантаження.",
@@ -5318,9 +5347,10 @@
     },
     {
       "questionId": "ua:q:23-9",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "Більше одного транспортного засобу буксирують лише за погодженням із поліцією.",
@@ -5490,9 +5520,10 @@
     },
     {
       "questionId": "ua:q:23-10",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "Якщо кермо не діє, транспорт буксирують тільки частковим навантаженням.",
@@ -5762,9 +5793,10 @@
     },
     {
       "questionId": "ua:q:23-11",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "Транспорт без двигуна буксирують лише на жорсткому зчепленні.",
@@ -5916,9 +5948,10 @@
     },
     {
       "questionId": "ua:q:23-12",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "Зчіпні пристрої мають бути справними в обох транспортних засобів.",
@@ -6070,9 +6103,10 @@
     },
     {
       "questionId": "ua:q:23-13",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "Гнучке зчеплення тримає відстань від 4 до 6 м.",
@@ -6260,9 +6294,10 @@
     },
     {
       "questionId": "ua:q:23-14",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "Трос позначають щитками чи прапорцями через кожен метр або беруть трос зі світлоповертальним покриттям.",
@@ -6459,9 +6494,10 @@
     },
     {
       "questionId": "ua:q:23-15",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "На тросі буксирована машина повинна мати і справні гальма, і справне кермо.",
@@ -6613,9 +6649,10 @@
     },
     {
       "questionId": "ua:q:23-17",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "На жорсткому зчепленні кермо буксированої машини має бути справним завжди.",
@@ -6885,9 +6922,10 @@
     },
     {
       "questionId": "ua:q:23-18",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "Із несправним кермом на жорсткому чи гнучкому зчепленні буксирувати не можна.",
@@ -7061,9 +7099,10 @@
     },
     {
       "questionId": "ua:q:23-19",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "Без водія за кермом можна, лише коли жорстка зчіпка сама веде машину точно слідом за тягачем.",
@@ -7233,9 +7272,10 @@
     },
     {
       "questionId": "ua:q:23-20",
-      "state": "human_review_pending",
+      "state": "published",
       "version": 1,
       "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
       "sourceEdition": "2026-11-19",
       "shortConclusion": {
         "uk": "Транспортний засіб з одним причепом буксирувати дозволено.",

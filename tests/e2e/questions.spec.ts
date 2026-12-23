@@ -31,7 +31,7 @@ test("a question is graded at once and the next one follows", async ({ page }) =
   await wrong.click();
   await expect(wrong).toContainText("Ваша відповідь неправильна");
   await expect(right).toContainText("Правильна відповідь");
-  await expect(page.getByText("Перевірене пояснення до цього питання ще не підготовлено.")).toBeVisible();
+  await expect(page.getByText("Пояснення до цього питання ще не підготовлено.")).toBeVisible();
   await expect(page.getByRole("status").filter({ hasText: "Неправильно" })).toHaveText(
     `Неправильно. Правильна відповідь — варіант ${first!.answer}.`,
   );
