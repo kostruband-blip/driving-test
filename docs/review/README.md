@@ -10,6 +10,8 @@
 |---|---|
 | [Задание на рецензию, Word](https://github.com/kostruband-blip/driving-test/raw/arena/e90a3b13-driving-test/docs/review/zadanie-na-recenziyu.docx) | Скачать и заполнить. Все тексты и изображения внутри |
 | [Задание на рецензию, Markdown](https://github.com/kostruband-blip/driving-test/blob/arena/e90a3b13-driving-test/docs/review/zadanie-na-recenziyu.md) | Читать в браузере или через коннектор GitHub. Содержание то же |
+| [Вопросы специалистам, Word](https://github.com/kostruband-blip/driving-test/raw/arena/e90a3b13-driving-test/docs/review/voprosy-specialistam.docx) | Короткий документ по вопросам 4-8, 36-8, 46-2, 46-3 и 46-4: что установить по закону и какие примечания утвердить |
+| [Вопросы специалистам, Markdown](https://github.com/kostruband-blip/driving-test/blob/arena/e90a3b13-driving-test/docs/review/voprosy-specialistam.md) | Содержание то же |
 
 Начните с части 1, вопросов 2.1–2.8 и вопроса 36-8 из части 2Г. Заполненный файл верните владельцу проекта лично: репозиторий открыт для всех.
 
