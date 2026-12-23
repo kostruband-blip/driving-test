@@ -344,6 +344,7 @@ export const uk = {
     resultUnanswered: (n: number) => `Без відповіді: ${n}`,
     newRun: "Почати нову симуляцію",
     questionList: "Навігація питаннями",
+    monitorFrameLabel: "Екран тренувального іспиту в корпусі монітора",
     questionPalette: "Питання білета",
     questionUnanswered: "Без відповіді",
     questionAnswered: "Є відповідь",

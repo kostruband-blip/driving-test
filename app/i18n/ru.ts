@@ -345,6 +345,7 @@ export const ru: Messages = {
     resultUnanswered: (n) => `Без ответа: ${n}`,
     newRun: "Начать новую симуляцию",
     questionList: "Навигация по вопросам",
+    monitorFrameLabel: "Экран учебного экзамена в корпусе монитора",
     questionPalette: "Вопросы билета",
     questionUnanswered: "Без ответа",
     questionAnswered: "Есть ответ",

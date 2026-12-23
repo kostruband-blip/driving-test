@@ -8,7 +8,7 @@ import { Button, ButtonLink } from "~/components/ui/Button";
 import { Card } from "~/components/ui/Card";
 import { Modal } from "~/components/ui/Dialog";
 import { ExternalLink } from "~/components/ui/ExternalLink";
-import { PageHeader } from "~/components/ui/PageHeader";
+import { APP_NAME, PageHeader } from "~/components/ui/PageHeader";
 import { LoadingState } from "~/components/ui/States";
 import { AnswerOption } from "~/components/learning/AnswerOption";
 import { QuestionCard } from "~/components/learning/QuestionCard";
@@ -161,7 +161,10 @@ export default function Exam() {
           </div>
         </Card>
       ) : run?.status === "active" && currentItem && currentQuestion ? (
-        <section className={styles.examConsole} aria-label={t.exam.questionList}>
+        <div className={styles.monitorStage}>
+          <div className={styles.monitorBezel} role="group" aria-label={t.exam.monitorFrameLabel}>
+            <span className={styles.monitorCamera} aria-hidden="true" />
+            <section className={styles.examConsole} aria-label={t.exam.questionList}>
           <header className={styles.examConsoleHeader}>
             <div>
               <p className={styles.consoleEyebrow}>{t.exam.questionCounter(position + 1, run.items.length)}</p>
@@ -176,31 +179,6 @@ export default function Exam() {
             <ButtonLink variant="ghost" to={to("results")}>{t.exam.history}</ButtonLink>
           </header>
           <div className={styles.examLayout}>
-            <aside className={styles.examSidebar} aria-label={t.exam.questionPalette}>
-              <h2>{t.exam.questionPalette}</h2>
-              <nav className={styles.questionNav} aria-label={t.exam.questionList}>
-                {run.items.map((item, index) => {
-                  const state = item.markedForReview ? t.exam.marked : item.selectedOption === undefined ? t.exam.questionUnanswered : t.exam.questionAnswered;
-                  return (
-                    <button
-                      key={item.questionId}
-                      type="button"
-                      className={`${styles.questionNumber} ${index === position ? styles.current : ""} ${item.selectedOption !== undefined ? styles.numberAnswered : ""} ${item.markedForReview ? styles.numberMarked : ""}`}
-                      onClick={() => setPosition(index)}
-                      aria-current={index === position ? "step" : undefined}
-                      aria-label={`${t.exam.questionCounter(index + 1, run.items.length)} · ${state}`}
-                    >
-                      {index + 1}
-                    </button>
-                  );
-                })}
-              </nav>
-              <ul className={styles.legend}>
-                <li><span className={styles.legendUnanswered} />{t.exam.questionUnanswered}</li>
-                <li><span className={styles.legendAnswered} />{t.exam.questionAnswered}</li>
-                <li><span className={styles.legendMarked} />{t.exam.marked}</li>
-              </ul>
-            </aside>
             <section className={styles.examQuestionPanel} aria-label={t.exam.questionCounter(position + 1, run.items.length)}>
               <QuestionCard
                 counter={t.exam.questionCounter(position + 1, run.items.length)}
@@ -228,8 +206,43 @@ export default function Exam() {
                 <Button onClick={() => { void finish(); }}>{t.exam.finish}</Button>
               </footer>
             </section>
+            <div className={styles.examPaletteBottom}>
+              <h2 className={styles.paletteTitle}>{t.exam.questionPalette}</h2>
+              <nav className={styles.questionNav} aria-label={t.exam.questionList}>
+                {run.items.map((item, index) => {
+                  const state = item.markedForReview ? t.exam.marked : item.selectedOption === undefined ? t.exam.questionUnanswered : t.exam.questionAnswered;
+                  return (
+                    <button
+                      key={item.questionId}
+                      type="button"
+                      className={`${styles.questionNumber} ${index === position ? styles.current : ""} ${item.selectedOption !== undefined ? styles.numberAnswered : ""} ${item.markedForReview ? styles.numberMarked : ""}`}
+                      onClick={() => setPosition(index)}
+                      aria-current={index === position ? "step" : undefined}
+                      aria-label={`${t.exam.questionCounter(index + 1, run.items.length)} · ${state}`}
+                    >
+                      {index + 1}
+                    </button>
+                  );
+                })}
+              </nav>
+              <ul className={styles.legend}>
+                <li><span className={styles.legendUnanswered} />{t.exam.questionUnanswered}</li>
+                <li><span className={styles.legendAnswered} />{t.exam.questionAnswered}</li>
+                <li><span className={styles.legendMarked} />{t.exam.marked}</li>
+              </ul>
+            </div>
           </div>
-        </section>
+          </section>
+          <div className={styles.monitorLowerBezel} aria-hidden="true">
+            <span>{APP_NAME}</span>
+            <span className={styles.monitorPower} />
+          </div>
+        </div>
+        <div className={styles.monitorStand} aria-hidden="true">
+          <div className={styles.monitorNeck} />
+          <div className={styles.monitorFoot} />
+        </div>
+      </div>
       ) : (
         <>
           <div className={styles.columns}>

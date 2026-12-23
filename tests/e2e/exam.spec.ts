@@ -5,6 +5,14 @@ test("D4 practice-exam simulation runs a timer, records answers and shows a resu
   await expect(h1(page)).toHaveText("Пробний іспит");
   await expect(page.getByText(/офіційний розподіл питань/)).toBeVisible();
   await page.getByRole("button", { name: "Почати тренувальну симуляцію" }).click();
+  const monitor = page.getByRole("group", { name: "Екран тренувального іспиту в корпусі монітора" });
+  await expect(monitor).toBeVisible();
+  await expect(monitor.getByText("Global Driving Test", { exact: true })).toBeVisible();
+  const questionPanel = page.getByRole("region", { name: "Питання 1 з 20" });
+  const palette = page.getByRole("navigation", { name: "Навігація питаннями" });
+  const questionPanelBox = await questionPanel.boundingBox();
+  const paletteBox = await palette.boundingBox();
+  expect(questionPanelBox && paletteBox && paletteBox.y >= questionPanelBox.y + questionPanelBox.height).toBe(true);
   await expect(page.getByText("Питання 1 з 20", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("Залишилося часу")).toBeVisible();
   const optionButtons = page.getByRole("group", { name: "Варіанти відповіді" }).getByRole("button");
