@@ -46,7 +46,17 @@ test("the exam screen keeps its size and its buttons in place on every question"
   await expect(monitor).toBeVisible();
   await expect(monitor.getByText(/^(20:00|19:5\d)$/)).toBeVisible();
   const places = async () => JSON.stringify(await Promise.all([monitor, next, mark].map((item) => item.boundingBox())));
-  const first = await places();
+  // After a new window size the browser needs a moment: read until two readings agree.
+  const settled = async () => {
+    let last = "";
+    await expect(async () => {
+      const previous = last;
+      last = await places();
+      expect(last).toBe(previous);
+    }).toPass({ intervals: [100] });
+    return last;
+  };
+  const first = await settled();
 
   // The whole monitor is on the screen: not under the header, not under the bottom bar.
   const box = (await monitor.boundingBox())!;
@@ -67,8 +77,8 @@ test("the exam screen keeps its size and its buttons in place on every question"
   // The label of the marking button is the longest: it must not push the others on narrow screens.
   for (const size of isPhone(page) ? [{ width: 360, height: 640 }] : [{ width: 768, height: 1024 }, { width: 1024, height: 768 }]) {
     await page.setViewportSize(size);
-    const before = await places();
+    const before = await settled();
     await mark.click();
-    expect(await places(), `${size.width} px`).toBe(before);
+    expect(await settled(), `${size.width} px`).toBe(before);
   }
 });
