@@ -165,7 +165,8 @@ main:focus {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+    /* Not a short duration: that would start a transition on every element and every property. */
+    transition-property: none !important;
     scroll-behavior: auto !important;
   }
 }
