@@ -7446,6 +7446,966 @@
         "option": 2,
         "text": "Дозволяється."
       }
+    },
+    {
+      "questionId": "ua:q:4-8",
+      "state": "published",
+      "version": 1,
+      "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
+      "sourceEdition": "2026-11-19",
+      "shortConclusion": {
+        "uk": "На іспиті обирайте варіант 2: таку дорогу переходять пішохідними переходами, зокрема підземними й надземними.",
+        "ru": "На экзамене выбирайте вариант 2: такую дорогу переходят по пешеходным переходам, в том числе подземным и надземным."
+      },
+      "explanation": {
+        "uk": "Підпункт «г» пункту 4.14 забороняє переходити таку дорогу поза пішохідним переходом. Пункт 4.7 дозволяє перехрестя, якщо переходів немає, але підпункт «г» цього дозволу не повторює. Цим можна пояснити, чому офіційна відповідь обмежується варіантом 2.",
+        "ru": "Подпункт «г» пункта 4.14 запрещает переходить такую дорогу вне пешеходного перехода. Пункт 4.7 разрешает перекрёсток, если переходов нет, но подпункт «г» этого разрешения не повторяет. Этим можно объяснить, почему официальный ответ ограничен вариантом 2."
+      },
+      "visualAnalysis": {
+        "uk": "До цього питання зображення немає.",
+        "ru": "К этому вопросу изображения нет."
+      },
+      "practicalExample": {
+        "uk": "Дорога має чотири смуги й огородження: дійдіть до найближчого переходу, а не перелазьте через огородження.",
+        "ru": "На дороге четыре полосы и ограждение: дойдите до ближайшего перехода, а не перелезайте через ограждение."
+      },
+      "commonMistake": {
+        "uk": "Обрати варіант 4, бо пункт 4.7 згадує перехрестя. На іспиті таку відповідь не зарахують.",
+        "ru": "Выбрать вариант 4, потому что пункт 4.7 упоминает перекрёстки. На экзамене такой ответ не засчитают."
+      },
+      "optionReasons": [
+        {
+          "option": 1,
+          "assessment": "incorrect",
+          "reason": {
+            "uk": "Дозвіл пункту 4.8 діє лише там, де не більше трьох смуг. На дорогах із питання перехід поза переходом заборонено (п. 4.14 «г»).",
+            "ru": "Разрешение пункта 4.8 действует только там, где не больше трёх полос. На дорогах из вопроса переход вне перехода запрещён (п. 4.14 «г»)."
+          }
+        },
+        {
+          "option": 2,
+          "assessment": "correct",
+          "reason": {
+            "uk": "Відповідає пункту 4.14 «г»: таку дорогу не можна переходити поза пішохідним переходом.",
+            "ru": "Соответствует пункту 4.14 «г»: такую дорогу нельзя переходить вне пешеходного перехода."
+          }
+        },
+        {
+          "option": 3,
+          "assessment": "incomplete",
+          "reason": {
+            "uk": "Такий порядок є в пункті 4.7, але офіційна таблиця цей варіант не зараховує.",
+            "ru": "Такой порядок есть в пункте 4.7, но официальная таблица этот вариант не засчитывает."
+          }
+        },
+        {
+          "option": 4,
+          "assessment": "incorrect",
+          "reason": {
+            "uk": "Включає варіант 3, якого офіційна таблиця не зараховує.",
+            "ru": "Включает вариант 3, который официальная таблица не засчитывает."
+          }
+        },
+        {
+          "option": 5,
+          "assessment": "incorrect",
+          "reason": {
+            "uk": "Включає варіант 1, а він суперечить пункту 4.14 «г».",
+            "ru": "Включает вариант 1, а он противоречит пункту 4.14 «г»."
+          }
+        }
+      ],
+      "references": [
+        {
+          "sourceId": "ua:src:pdr-1306",
+          "point": "4.14",
+          "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+        },
+        {
+          "sourceId": "ua:src:pdr-1306",
+          "point": "4.7",
+          "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+        },
+        {
+          "sourceId": "ua:src:pdr-1306",
+          "point": "4.8",
+          "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+        },
+        {
+          "sourceId": "ua:src:pdr-1306",
+          "point": "1.10 (пішохідний перехід)",
+          "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+        }
+      ],
+      "claimReferences": [
+        {
+          "claimId": "shortConclusion",
+          "references": [
+            {
+              "sourceId": "ua:src:pdr-1306",
+              "point": "4.14",
+              "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+            },
+            {
+              "sourceId": "ua:src:pdr-1306",
+              "point": "4.7",
+              "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+            }
+          ]
+        },
+        {
+          "claimId": "explanation",
+          "references": [
+            {
+              "sourceId": "ua:src:pdr-1306",
+              "point": "4.14",
+              "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+            },
+            {
+              "sourceId": "ua:src:pdr-1306",
+              "point": "4.7",
+              "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+            }
+          ]
+        },
+        {
+          "claimId": "visualAnalysis",
+          "references": [
+            {
+              "sourceId": "ua:src:pdr-1306",
+              "point": "4.14",
+              "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+            },
+            {
+              "sourceId": "ua:src:pdr-1306",
+              "point": "4.7",
+              "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+            },
+            {
+              "sourceId": "ua:src:pdr-1306",
+              "point": "4.8",
+              "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+            },
+            {
+              "sourceId": "ua:src:pdr-1306",
+              "point": "1.10 (пішохідний перехід)",
+              "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+            }
+          ]
+        },
+        {
+          "claimId": "practicalExample",
+          "references": [
+            {
+              "sourceId": "ua:src:pdr-1306",
+              "point": "4.14",
+              "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+            }
+          ]
+        },
+        {
+          "claimId": "commonMistake",
+          "references": [
+            {
+              "sourceId": "ua:src:pdr-1306",
+              "point": "4.7",
+              "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+            }
+          ]
+        },
+        {
+          "claimId": "option-1",
+          "references": [
+            {
+              "sourceId": "ua:src:pdr-1306",
+              "point": "4.8",
+              "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+            },
+            {
+              "sourceId": "ua:src:pdr-1306",
+              "point": "4.14",
+              "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+            }
+          ]
+        },
+        {
+          "claimId": "option-2",
+          "references": [
+            {
+              "sourceId": "ua:src:pdr-1306",
+              "point": "4.14",
+              "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+            }
+          ]
+        },
+        {
+          "claimId": "option-3",
+          "references": [
+            {
+              "sourceId": "ua:src:pdr-1306",
+              "point": "4.7",
+              "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+            },
+            {
+              "sourceId": "ua:src:pdr-1306",
+              "point": "1.10 (пішохідний перехід)",
+              "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+            }
+          ]
+        },
+        {
+          "claimId": "option-4",
+          "references": [
+            {
+              "sourceId": "ua:src:pdr-1306",
+              "point": "4.7",
+              "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+            }
+          ]
+        },
+        {
+          "claimId": "option-5",
+          "references": [
+            {
+              "sourceId": "ua:src:pdr-1306",
+              "point": "4.14",
+              "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+            }
+          ]
+        }
+      ],
+      "visualEvidence": {
+        "sourceId": "ua:src:hsc-order-225",
+        "imageAssetSha256": [],
+        "comparison": "not_applicable",
+        "rightsStatus": "not_applicable",
+        "checker": "agent",
+        "checkedAt": "2026-12-23"
+      },
+      "answerSnapshot": {
+        "option": 2,
+        "text": "На пішохідних переходах, у тому числі підземних і надземних."
+      }
+    },
+    {
+      "questionId": "ua:q:36-8",
+      "state": "published",
+      "version": 1,
+      "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
+      "sourceEdition": "2026-11-15",
+      "shortConclusion": {
+        "uk": "На іспиті обирайте варіант 1. У чинному законі громадських робіт уже немає, але покарання за залишення місця ДТП суворе.",
+        "ru": "На экзамене выбирайте вариант 1. В действующем законе общественных работ уже нет, но наказание за оставление места ДТП строгое."
+      },
+      "explanation": {
+        "uk": "Стаття 122-4 КУпАП передбачає одне з трьох покарань: штраф у 200 неоподатковуваних мінімумів, позбавлення права керування на 1–2 роки або адміністративний арешт на 10–15 діб. Варіант 1 правильно називає штраф та арешт, тому з трьох варіантів він найближчий до закону. Про позбавлення права керування в ньому не сказано.",
+        "ru": "Статья 122-4 КУпАП предусматривает одно из трёх наказаний: штраф в 200 необлагаемых минимумов, лишение права управления на 1–2 года или административный арест на 10–15 суток. Вариант 1 верно называет штраф и арест, поэтому из трёх вариантов он ближе всего к закону. О лишении права управления в нём не сказано."
+      },
+      "visualAnalysis": {
+        "uk": "До цього питання зображення немає.",
+        "ru": "К этому вопросу изображения нет."
+      },
+      "practicalExample": {
+        "uk": "Зачепили на парковці чуже авто, а власника поруч немає: просто поїхати не можна, це теж залишення місця ДТП.",
+        "ru": "Задели на парковке чужую машину, а владельца рядом нет: просто уехать нельзя, это тоже оставление места ДТП."
+      },
+      "commonMistake": {
+        "uk": "Думати, що загрожує лише штраф. Замість нього можливі позбавлення права керування або арешт.",
+        "ru": "Думать, что грозит только штраф. Вместо него возможны лишение права управления или арест."
+      },
+      "optionReasons": [
+        {
+          "option": 1,
+          "assessment": "correct",
+          "reason": {
+            "uk": "Штраф та арешт у чинному законі є, а громадських робіт уже немає.",
+            "ru": "Штраф и арест в действующем законе есть, а общественных работ уже нет."
+          }
+        },
+        {
+          "option": 2,
+          "assessment": "incorrect",
+          "reason": {
+            "uk": "Слово «тільки» неправильне: можливі також позбавлення права керування або арешт.",
+            "ru": "Слово «только» неверно: возможны также лишение права управления или арест."
+          }
+        },
+        {
+          "option": 3,
+          "assessment": "incorrect",
+          "reason": {
+            "uk": "Суперечить статті 122-4 КУпАП: відповідальність є.",
+            "ru": "Противоречит статье 122-4 КУпАП: ответственность есть."
+          }
+        }
+      ],
+      "references": [
+        {
+          "sourceId": "ua:src:kuap",
+          "point": "ст. 122-4 КУпАП",
+          "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+        }
+      ],
+      "claimReferences": [
+        {
+          "claimId": "shortConclusion",
+          "references": [
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ст. 122-4 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            }
+          ]
+        },
+        {
+          "claimId": "explanation",
+          "references": [
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ст. 122-4 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            }
+          ]
+        },
+        {
+          "claimId": "visualAnalysis",
+          "references": [
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ст. 122-4 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            }
+          ]
+        },
+        {
+          "claimId": "practicalExample",
+          "references": [
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ст. 122-4 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            }
+          ]
+        },
+        {
+          "claimId": "commonMistake",
+          "references": [
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ст. 122-4 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            }
+          ]
+        },
+        {
+          "claimId": "option-1",
+          "references": [
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ст. 122-4 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            }
+          ]
+        },
+        {
+          "claimId": "option-2",
+          "references": [
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ст. 122-4 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            }
+          ]
+        },
+        {
+          "claimId": "option-3",
+          "references": [
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ст. 122-4 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            }
+          ]
+        }
+      ],
+      "visualEvidence": {
+        "sourceId": "ua:src:hsc-order-225",
+        "imageAssetSha256": [],
+        "comparison": "not_applicable",
+        "rightsStatus": "not_applicable",
+        "checker": "agent",
+        "checkedAt": "2026-12-23"
+      },
+      "answerSnapshot": {
+        "option": 1,
+        "text": "Накладення штрафу або громадські роботи, або адміністративний арешт."
+      }
+    },
+    {
+      "questionId": "ua:q:46-2",
+      "state": "published",
+      "version": 1,
+      "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
+      "sourceEdition": "2026-11-15",
+      "shortConclusion": {
+        "uk": "На іспиті обирайте варіант 2. За чинним законом поліцейський знімає огляд на відео, а двоє свідків потрібні, лише якщо зняти неможливо.",
+        "ru": "На экзамене выбирайте вариант 2. По действующему закону полицейский снимает осмотр на видео, а двое свидетелей нужны, только если снять невозможно."
+      },
+      "explanation": {
+        "uk": "За частиною другою статті 266 КУпАП огляд проводить поліцейський зі спеціальним технічним засобом. Він знімає огляд на відео, і цей запис обов'язково додають до протоколу. Двоє свідків замінюють відео, коли його неможливо зняти. Офіційна відповідь називає лише цей запасний порядок.",
+        "ru": "По части второй статьи 266 КУпАП осмотр проводит полицейский с помощью специального технического средства. Он снимает осмотр на видео, и эту запись обязательно прилагают к протоколу. Двое свидетелей заменяют видео, когда его невозможно снять. Официальный ответ называет только этот запасной порядок."
+      },
+      "visualAnalysis": {
+        "uk": "До цього питання зображення немає.",
+        "ru": "К этому вопросу изображения нет."
+      },
+      "practicalExample": {
+        "uk": "Поліцейський увімкнув камеру й пропонує прилад: відсутність свідків сама по собі не є порушенням.",
+        "ru": "Полицейский включил камеру и предлагает прибор: отсутствие свидетелей само по себе не нарушение."
+      },
+      "commonMistake": {
+        "uk": "Вважати, що без двох свідків огляд завжди незаконний. Якщо ведеться відеозапис, стаття 266 свідків не вимагає.",
+        "ru": "Считать, что без двух свидетелей осмотр всегда незаконен. Если ведётся видеозапись, статья 266 свидетелей не требует."
+      },
+      "optionReasons": [
+        {
+          "option": 1,
+          "assessment": "incomplete",
+          "reason": {
+            "uk": "Поліцейський справді проводить огляд, а двоє свідків потрібні без відеозапису. Але офіційна таблиця зараховує лише варіант 2.",
+            "ru": "Полицейский действительно проводит осмотр, а двое свидетелей нужны без видеозаписи. Но официальная таблица засчитывает только вариант 2."
+          }
+        },
+        {
+          "option": 2,
+          "assessment": "correct",
+          "reason": {
+            "uk": "За законом це умова на випадок, коли відеозапис неможливий.",
+            "ru": "По закону это условие на случай, когда видеозапись невозможна."
+          }
+        },
+        {
+          "option": 3,
+          "assessment": "incorrect",
+          "reason": {
+            "uk": "Стаття 266 говорить про двох свідків, а не про одного понятого.",
+            "ru": "Статья 266 говорит о двух свидетелях, а не об одном понятом."
+          }
+        },
+        {
+          "option": 4,
+          "assessment": "incorrect",
+          "reason": {
+            "uk": "Вимоги про двох поліцейських у частині другій статті 266 немає.",
+            "ru": "Требования о двух полицейских в части второй статьи 266 нет."
+          }
+        }
+      ],
+      "references": [
+        {
+          "sourceId": "ua:src:kuap",
+          "point": "ч. 2 ст. 266 КУпАП",
+          "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+        }
+      ],
+      "claimReferences": [
+        {
+          "claimId": "shortConclusion",
+          "references": [
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ч. 2 ст. 266 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            }
+          ]
+        },
+        {
+          "claimId": "explanation",
+          "references": [
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ч. 2 ст. 266 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            }
+          ]
+        },
+        {
+          "claimId": "visualAnalysis",
+          "references": [
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ч. 2 ст. 266 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            }
+          ]
+        },
+        {
+          "claimId": "practicalExample",
+          "references": [
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ч. 2 ст. 266 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            }
+          ]
+        },
+        {
+          "claimId": "commonMistake",
+          "references": [
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ч. 2 ст. 266 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            }
+          ]
+        },
+        {
+          "claimId": "option-1",
+          "references": [
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ч. 2 ст. 266 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            }
+          ]
+        },
+        {
+          "claimId": "option-2",
+          "references": [
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ч. 2 ст. 266 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            }
+          ]
+        },
+        {
+          "claimId": "option-3",
+          "references": [
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ч. 2 ст. 266 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            }
+          ]
+        },
+        {
+          "claimId": "option-4",
+          "references": [
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ч. 2 ст. 266 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            }
+          ]
+        }
+      ],
+      "visualEvidence": {
+        "sourceId": "ua:src:hsc-order-225",
+        "imageAssetSha256": [],
+        "comparison": "not_applicable",
+        "rightsStatus": "not_applicable",
+        "checker": "agent",
+        "checkedAt": "2026-12-23"
+      },
+      "answerSnapshot": {
+        "option": 2,
+        "text": "Присутність двох свідків."
+      }
+    },
+    {
+      "questionId": "ua:q:46-3",
+      "state": "published",
+      "version": 1,
+      "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
+      "sourceEdition": "2026-11-15",
+      "shortConclusion": {
+        "uk": "На іспиті обирайте варіант 3. За законом автомобіль зазвичай оглядають при власнику, а двоє понятих потрібні в невідкладних випадках без нього.",
+        "ru": "На экзамене выбирайте вариант 3. По закону автомобиль обычно осматривают при владельце, а двое понятых нужны в неотложных случаях без него."
+      },
+      "explanation": {
+        "uk": "Частина четверта статті 264 КУпАП описує два випадки. Як правило, автомобіль оглядають у присутності його власника або володільця. Якщо його немає, а випадок невідкладний, огляд проводять з участю двох понятих. Офіційна відповідь подає другий випадок як загальну умову.",
+        "ru": "Часть четвёртая статьи 264 КУпАП описывает два случая. Как правило, автомобиль осматривают в присутствии его собственника или владельца. Если его нет, а случай неотложный, осмотр проводят с участием двух понятых. Официальный ответ представляет второй случай как общее условие."
+      },
+      "visualAnalysis": {
+        "uk": "До цього питання зображення немає.",
+        "ru": "К этому вопросу изображения нет."
+      },
+      "practicalExample": {
+        "uk": "Автомобіль оглядають при вас: це звичайний порядок. Вас немає, а чекати не можна: запрошують двох понятих.",
+        "ru": "Автомобиль осматривают при вас: это обычный порядок. Вас нет, а ждать нельзя: приглашают двух понятых."
+      },
+      "commonMistake": {
+        "uk": "Плутати понятих зі свідками. У статті 264 названо саме понятих, і їх має бути двоє.",
+        "ru": "Путать понятых со свидетелями. В статье 264 названы именно понятые, и их должно быть двое."
+      },
+      "optionReasons": [
+        {
+          "option": 1,
+          "assessment": "incorrect",
+          "reason": {
+            "uk": "У статті 264 названо понятих, а не свідків, і немає вимоги про кількість поліцейських.",
+            "ru": "В статье 264 названы понятые, а не свидетели, и нет требования о количестве полицейских."
+          }
+        },
+        {
+          "option": 2,
+          "assessment": "incorrect",
+          "reason": {
+            "uk": "Понятих має бути двоє, а вимоги про двох поліцейських у цій нормі немає.",
+            "ru": "Понятых должно быть двое, а требования о двух полицейских в этой норме нет."
+          }
+        },
+        {
+          "option": 3,
+          "assessment": "correct",
+          "reason": {
+            "uk": "За законом це умова для невідкладного огляду без власника або володільця.",
+            "ru": "По закону это условие для неотложного осмотра без собственника или владельца."
+          }
+        },
+        {
+          "option": 4,
+          "assessment": "incorrect",
+          "reason": {
+            "uk": "Вимоги про кількість поліцейських у частині четвертій статті 264 немає.",
+            "ru": "Требования о количестве полицейских в части четвёртой статьи 264 нет."
+          }
+        }
+      ],
+      "references": [
+        {
+          "sourceId": "ua:src:kuap",
+          "point": "ч. 4 ст. 264 КУпАП",
+          "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+        }
+      ],
+      "claimReferences": [
+        {
+          "claimId": "shortConclusion",
+          "references": [
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ч. 4 ст. 264 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            }
+          ]
+        },
+        {
+          "claimId": "explanation",
+          "references": [
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ч. 4 ст. 264 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            }
+          ]
+        },
+        {
+          "claimId": "visualAnalysis",
+          "references": [
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ч. 4 ст. 264 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            }
+          ]
+        },
+        {
+          "claimId": "practicalExample",
+          "references": [
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ч. 4 ст. 264 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            }
+          ]
+        },
+        {
+          "claimId": "commonMistake",
+          "references": [
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ч. 4 ст. 264 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            }
+          ]
+        },
+        {
+          "claimId": "option-1",
+          "references": [
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ч. 4 ст. 264 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            }
+          ]
+        },
+        {
+          "claimId": "option-2",
+          "references": [
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ч. 4 ст. 264 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            }
+          ]
+        },
+        {
+          "claimId": "option-3",
+          "references": [
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ч. 4 ст. 264 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            }
+          ]
+        },
+        {
+          "claimId": "option-4",
+          "references": [
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ч. 4 ст. 264 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            }
+          ]
+        }
+      ],
+      "visualEvidence": {
+        "sourceId": "ua:src:hsc-order-225",
+        "imageAssetSha256": [],
+        "comparison": "not_applicable",
+        "rightsStatus": "not_applicable",
+        "checker": "agent",
+        "checkedAt": "2026-12-23"
+      },
+      "answerSnapshot": {
+        "option": 3,
+        "text": "Присутність двох понятих."
+      }
+    },
+    {
+      "questionId": "ua:q:46-4",
+      "state": "published",
+      "version": 1,
+      "draftedAt": "2026-12-23",
+      "publishedAt": "2026-12-23",
+      "sourceEdition": "2026-11-15",
+      "shortConclusion": {
+        "uk": "На іспиті обирайте варіант 1. Для особистого огляду двоє понятих потрібні, а для огляду речей вони потрібні не завжди.",
+        "ru": "На экзамене выбирайте вариант 1. Для личного осмотра двое понятых нужны, а для осмотра вещей они нужны не всегда."
+      },
+      "explanation": {
+        "uk": "Стаття 264 КУпАП розрізняє ці огляди. Особистий проводить людина тієї ж статі, що й оглядуваний, у присутності двох понятих тієї ж статі (частина друга). Речі, як правило, оглядають при власнику або володільці, а двох понятих залучають у невідкладних випадках без нього (частина четверта). Офіційна відповідь об'єднує обидва огляди в одне правило.",
+        "ru": "Статья 264 КУпАП различает эти осмотры. Личный проводит человек того же пола, что и осматриваемый, в присутствии двух понятых того же пола (часть вторая). Вещи, как правило, осматривают при собственнике или владельце, а двух понятых привлекают в неотложных случаях без него (часть четвёртая). Официальный ответ объединяет оба осмотра в одно правило."
+      },
+      "visualAnalysis": {
+        "uk": "До цього питання зображення немає.",
+        "ru": "К этому вопросу изображения нет."
+      },
+      "practicalExample": {
+        "uk": "Оглядають вашу сумку при вас: понятих може не бути. Оглядають вас самих: потрібні двоє понятих вашої статі.",
+        "ru": "Осматривают вашу сумку при вас: понятых может не быть. Осматривают вас самих: нужны двое понятых вашего пола."
+      },
+      "commonMistake": {
+        "uk": "Забути про стать понятих: під час особистого огляду вона має збігатися зі статтю людини, яку оглядають.",
+        "ru": "Забыть о поле понятых: при личном осмотре он должен совпадать с полом человека, которого осматривают."
+      },
+      "optionReasons": [
+        {
+          "option": 1,
+          "assessment": "correct",
+          "reason": {
+            "uk": "Для особистого огляду це точно, а для речей лише в невідкладних випадках без власника або володільця.",
+            "ru": "Для личного осмотра это точно, а для вещей только в неотложных случаях без собственника или владельца."
+          }
+        },
+        {
+          "option": 2,
+          "assessment": "incorrect",
+          "reason": {
+            "uk": "У статті 264 названо понятих, а не свідків.",
+            "ru": "В статье 264 названы понятые, а не свидетели."
+          }
+        },
+        {
+          "option": 3,
+          "assessment": "incorrect",
+          "reason": {
+            "uk": "Понятих має бути двоє.",
+            "ru": "Понятых должно быть двое."
+          }
+        },
+        {
+          "option": 4,
+          "assessment": "incorrect",
+          "reason": {
+            "uk": "Поліцейські не замінюють понятих: вимоги про двох поліцейських у статті 264 немає.",
+            "ru": "Полицейские не заменяют понятых: требования о двух полицейских в статье 264 нет."
+          }
+        }
+      ],
+      "references": [
+        {
+          "sourceId": "ua:src:kuap",
+          "point": "ч. 2 ст. 264 КУпАП",
+          "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+        },
+        {
+          "sourceId": "ua:src:kuap",
+          "point": "ч. 4 ст. 264 КУпАП",
+          "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+        }
+      ],
+      "claimReferences": [
+        {
+          "claimId": "shortConclusion",
+          "references": [
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ч. 2 ст. 264 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            },
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ч. 4 ст. 264 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            }
+          ]
+        },
+        {
+          "claimId": "explanation",
+          "references": [
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ч. 2 ст. 264 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            },
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ч. 4 ст. 264 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            }
+          ]
+        },
+        {
+          "claimId": "visualAnalysis",
+          "references": [
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ч. 2 ст. 264 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            },
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ч. 4 ст. 264 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            }
+          ]
+        },
+        {
+          "claimId": "practicalExample",
+          "references": [
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ч. 2 ст. 264 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            },
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ч. 4 ст. 264 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            }
+          ]
+        },
+        {
+          "claimId": "commonMistake",
+          "references": [
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ч. 2 ст. 264 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            }
+          ]
+        },
+        {
+          "claimId": "option-1",
+          "references": [
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ч. 2 ст. 264 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            },
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ч. 4 ст. 264 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            }
+          ]
+        },
+        {
+          "claimId": "option-2",
+          "references": [
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ч. 2 ст. 264 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            },
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ч. 4 ст. 264 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            }
+          ]
+        },
+        {
+          "claimId": "option-3",
+          "references": [
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ч. 2 ст. 264 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            },
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ч. 4 ст. 264 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            }
+          ]
+        },
+        {
+          "claimId": "option-4",
+          "references": [
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ч. 2 ст. 264 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            },
+            {
+              "sourceId": "ua:src:kuap",
+              "point": "ч. 4 ст. 264 КУпАП",
+              "url": "https://zakon.rada.gov.ua/laws/show/8073-10"
+            }
+          ]
+        }
+      ],
+      "visualEvidence": {
+        "sourceId": "ua:src:hsc-order-225",
+        "imageAssetSha256": [],
+        "comparison": "not_applicable",
+        "rightsStatus": "not_applicable",
+        "checker": "agent",
+        "checkedAt": "2026-12-23"
+      },
+      "answerSnapshot": {
+        "option": 1,
+        "text": "Присутність двох понятих."
+      }
     }
   ]
 }

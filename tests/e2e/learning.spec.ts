@@ -96,7 +96,7 @@ test("a starred question appears in the favourites and can be trained", async ({
 
 test("the published files carry notes and explanations for learners but no draft", async ({ page, request }) => {
   const { explanations, notes } = (await (await request.get("/bank/ua-b.json")).json()) as Record<string, Record<string, { state: string }>>;
-  expect(Object.keys(explanations!)).toHaveLength(40);
+  expect(Object.keys(explanations!)).toHaveLength(45);
   expect(explanations).not.toHaveProperty("ua:q:18-2");
   expect(Object.values(explanations!).filter((item) => item.state !== "published")).toEqual([]);
   expect(Object.keys(notes!).sort()).toEqual(["ua:q:36-8", "ua:q:4-8", "ua:q:46-2", "ua:q:46-3", "ua:q:46-4"]);
@@ -107,6 +107,10 @@ test("the published files carry notes and explanations for learners but no draft
   await expect(page.getByRole("heading", { name: "Закон змінився" })).toHaveCount(0);
   await options(page).first().click();
   await expect(page.getByRole("heading", { name: "Закон змінився" })).toBeVisible();
+  // The official key contradicts the law here, so the page does not call it correct.
+  const explanation = page.getByRole("region", { name: "Пояснення відповіді" });
+  await expect(explanation).toContainText("Відповідь для іспиту (1):");
+  await expect(explanation).not.toContainText("Правильний варіант");
   await expect(page.getByText("Чернетка.")).toHaveCount(0);
   await expectAccessible(page);
 });
