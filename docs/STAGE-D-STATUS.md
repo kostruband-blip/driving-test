@@ -41,4 +41,4 @@
 
 ## Проверка
 
-Для каждой итерации: `CHROMIUM_PATH=/tmp/chromium LD_LIBRARY_PATH=/tmp/al2023/lib npm run check`. Публикация/деплой остаются заблокированы до разрешения прав на банк/иллюстрации и завершения контент-аудита. См. также `docs/C1-AUDIT-REPORT.md` и `docs/QUESTION-REVIEW-LAYERS.md`.
+Для каждой итерации: `CHROMIUM_PATH=/tmp/chromium LD_LIBRARY_PATH=/tmp/al2023/lib npm run check`. По распоряжению владельца рабочая ветка отправлена в GitHub (код и банк доступны в ней публично); это не подтверждает права на банк/иллюстрации. Vercel deployment не выполнен: проект `driving-test` в аккаунте не найден, автоматическое создание проекта не выполнялось. См. также `docs/C1-AUDIT-REPORT.md` и `docs/QUESTION-REVIEW-LAYERS.md`.
