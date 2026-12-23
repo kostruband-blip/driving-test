@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { type Page, expect, test as base } from "@playwright/test";
 
 /** Every test fails on an uncaught error or a console error, unless it expects a 404. */
@@ -65,3 +66,9 @@ async function optionLabel(scope: ReturnType<Page["getByRole"]>, name: string) {
 }
 
 export const h1 = (page: Page) => page.getByRole("heading", { level: 1 });
+
+export async function expectAccessible(page: Page) {
+  const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+  expect(violations.map((violation) => `${violation.id}: ${violation.nodes.map((node) => node.target.join(" ")).join(", ")}`)).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+}
