@@ -31,7 +31,7 @@ export interface ContentRepository {
   getQuestions(scope: Scope, topicId: string): Promise<QuestionSet | null>;
   /** Every question of the scope, in the order of the topics. */
   getQuestionSets(scope: Scope): Promise<QuestionSet[]>;
-  /** Approved material (for notes also `published`), unless the repository was created for a build with drafts. */
+  /** Approved or published material, unless the repository was created for a build with drafts. */
   getQuestionExplanations(scope: Scope, questionIds: readonly string[]): Promise<Record<string, LearnerExplanation>>;
   getQuestionNotes(scope: Scope, questionIds: readonly string[]): Promise<Record<string, LearnerNote>>;
   getSources(jurisdictionId: string): Promise<Source[]>;
@@ -46,7 +46,7 @@ export function createContentRepository(
   /** For the private build that shows unreviewed texts with a label; never for the public site. */
   { includeDrafts = false }: { includeDrafts?: boolean } = {},
 ): ContentRepository {
-  const visible = (state: string) => state === "approved" || (includeDrafts && state !== "rejected");
+  const visible = (state: string) => state === "approved" || state === "published" || (includeDrafts && state !== "rejected");
   const bundleFor = (jurisdictionId: string) => bundles.find((b) => b.jurisdictionId === jurisdictionId);
   const setsFor = (scope: Scope) =>
     (bundleFor(scope.jurisdictionId)?.questionSets ?? []).filter((s) => s.categoryId === categoryId(scope));
@@ -92,7 +92,7 @@ export function createContentRepository(
       const requested = new Set(questionIds);
       return Object.fromEntries(
         (notesByJurisdiction[scope.jurisdictionId] ?? [])
-          .filter((note) => (note.state === "published" || visible(note.state)) && requested.has(note.questionId))
+          .filter((note) => visible(note.state) && requested.has(note.questionId))
           .map(({ questionId, kind, state, text, references }) => [questionId, { kind, state, text, references }]),
       );
     },

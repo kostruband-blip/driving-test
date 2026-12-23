@@ -57,11 +57,13 @@ describe("repository content", () => {
     const pictures = new Set(all.flatMap((question) => question.images.map((image) => image.src)));
     expect([...pictures].filter((src) => !existsSync(`public/${src}`))).toEqual([]);
     expect(await staticContent.getQuestionExplanations(UA_B, all.slice(0, 2).map((question) => question.id))).toEqual({});
-    // This example is a draft while its scenario is audited, so the learner sees no unreviewed explanation.
-    expect(await staticContent.getQuestionExplanations(UA_B, ["ua:q:18-2", "ua:q:34-6", "ua:q:34-7", "ua:q:34-19", "ua:q:34-32"])).toEqual({});
-    // The same holds for all drafts and notes, and for the reviewer data: nothing unapproved is published.
+    // Its picture does not settle the lane of the car, so this explanation stays a draft.
+    expect(await staticContent.getQuestionExplanations(UA_B, ["ua:q:18-2"])).toEqual({});
+    // No draft reaches a learner.
     const ids = all.map((question) => question.id);
-    expect(Object.values(await staticContent.getQuestionExplanations(UA_B, ids)).filter((item) => item.state !== "approved")).toEqual([]);
+    const explanations = Object.values(await staticContent.getQuestionExplanations(UA_B, ids));
+    expect(explanations).toHaveLength(40);
+    expect(explanations.filter((item) => item.state !== "approved" && item.state !== "published")).toEqual([]);
     expect(Object.values(await staticContent.getQuestionNotes(UA_B, ids)).filter((item) => item.state !== "approved" && item.state !== "published")).toEqual([]);
     expect(readdirSync("public/media/ua/q")).toHaveLength(pictures.size);
   });

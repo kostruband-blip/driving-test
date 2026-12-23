@@ -40,7 +40,8 @@ export function AnswerExplanation({ question, chosen, explanation, note, officia
         <Heading id={id}>{t.quiz.explanationTitle}</Heading>
         {explanation ? (
           <>
-            {explanation.state === "approved" ? null : draft}
+            {explanation.state === "published" ? <p className={styles.draft}>{t.quiz.publishedLabel}</p> : null}
+            {explanation.state === "published" || explanation.state === "approved" ? null : draft}
             <p><strong>{explanation.shortConclusion[locale]}</strong></p>
             {chosen !== undefined && chosen !== question.answer ? <p><strong>{t.quiz.selectedReason} ({chosen}):</strong> {reasonOf(chosen)}</p> : null}
             <p><strong>{t.quiz.correctReason} ({question.answer}):</strong> {reasonOf(question.answer)}</p>

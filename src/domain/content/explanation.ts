@@ -43,7 +43,8 @@ const claimReferenceSchema = z.object({
 
 export const questionExplanationSchema = z.object({
   questionId: z.string().regex(/^ua:q:\d+(?:\.\d+)?-\d+$/),
-  state: z.enum(["draft", "fact_check_pending", "human_review_pending", "approved", "rejected"]),
+  /** `published`: shown by a decision of the project owner; it does not claim a specialist's review. */
+  state: z.enum(["draft", "fact_check_pending", "human_review_pending", "published", "approved", "rejected"]),
   version: z.number().int().positive(),
   draftedAt: isoDateSchema,
   sourceEdition: isoDateSchema,
@@ -72,7 +73,14 @@ export const questionExplanationSchema = z.object({
   }).strict().optional(),
   reviewedBy: z.string().min(1).optional(),
   reviewedAt: isoDateSchema.optional(),
+  publishedAt: isoDateSchema.optional(),
 }).strict().superRefine((record, ctx) => {
+  if (record.state === "published" && !record.publishedAt) {
+    ctx.addIssue({ code: "custom", path: ["publishedAt"], message: "published explanation requires a date" });
+  }
+  if (record.state === "published" && (record.visualEvidence.comparison === "uncertain" || record.visualEvidence.comparison === "mismatch")) {
+    ctx.addIssue({ code: "custom", path: ["visualEvidence"], message: "published explanation requires a matched visual" });
+  }
   if (record.state === "approved" && (!record.reviewedBy || !record.reviewedAt)) {
     ctx.addIssue({ code: "custom", path: ["reviewedBy"], message: "approved explanation requires a named reviewer and date" });
   }
