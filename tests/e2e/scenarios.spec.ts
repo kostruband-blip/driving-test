@@ -53,7 +53,7 @@ test("D: the exam shows its limits, starts a timed simulation and opens results"
   await expect(page.getByRole("definition").first()).toHaveText("20");
   await expect(page.getByText(/офіційний розподіл питань за блоками/)).toBeVisible();
   await page.getByRole("button", { name: "Почати тренувальну симуляцію" }).click();
-  await expect(page.getByText("Питання 1 з 20", { exact: true })).toBeVisible();
+  await expect(page.getByText("Питання 1 з 20", { exact: true }).first()).toBeVisible();
   await page.getByRole("link", { name: "Результати та історія" }).click();
   await expect(page.getByRole("heading", { name: "Результатів ще немає" })).toBeVisible();
 });

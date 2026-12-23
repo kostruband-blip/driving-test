@@ -9,6 +9,7 @@ export const examRunItemSchema = z.object({
   optionOrder: z.array(z.number().int().positive()).min(2).max(5),
   selectedOption: z.number().int().positive().optional(),
   isCorrect: z.boolean().optional(),
+  markedForReview: z.boolean().default(false),
 }).strict().superRefine((item, ctx) => {
   if (new Set(item.optionOrder).size !== item.optionOrder.length) {
     ctx.addIssue({ code: "custom", path: ["optionOrder"], message: "option order must not contain duplicates" });
@@ -96,6 +97,12 @@ export function answerExamRun(run: ExamRun, question: Question, displayedOption:
   const items = run.items.map((candidate) => candidate.questionId === question.id
     ? { ...candidate, selectedOption: sourceOption, isCorrect: sourceOption === question.answer }
     : candidate);
+  return examRunSchema.parse({ ...run, items });
+}
+
+export function toggleExamReview(run: ExamRun, questionId: string): ExamRun {
+  if (run.status !== "active") return run;
+  const items = run.items.map((item) => item.questionId === questionId ? { ...item, markedForReview: !item.markedForReview } : item);
   return examRunSchema.parse({ ...run, items });
 }
 

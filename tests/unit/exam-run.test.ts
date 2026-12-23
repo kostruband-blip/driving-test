@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { answerExamRun, createExamRun, finishExamRun, remainingExamSeconds } from "../../src/domain/exam/run.ts";
+import { answerExamRun, createExamRun, finishExamRun, remainingExamSeconds, toggleExamReview } from "../../src/domain/exam/run.ts";
 import type { Question } from "../../src/domain/content/schema.ts";
 
 const makeQuestion = (number: number, answer = 2): Question => ({
@@ -17,6 +17,15 @@ describe("practice exam engine", () => {
     expect(new Set(run.items.map((item) => item.questionId)).size).toBe(20);
     expect(run.deadlineAt).toBe("2026-12-22T10:20:00.000Z");
     expect(remainingExamSeconds(run, new Date("2026-12-22T10:00:30Z"))).toBe(1170);
+  });
+
+  it("stores and toggles a review flag per question", () => {
+    const run = createExamRun(pool, { id: "run-review", jurisdictionId: "ua", categoryCode: "B", questionCount: 20, timeLimitSec: 1200, maxMistakes: 2, now, random: () => 0.5 });
+    const id = run.items[0]!.questionId;
+    expect(run.items[0]!.markedForReview).toBe(false);
+    const marked = toggleExamReview(run, id);
+    expect(marked.items[0]!.markedForReview).toBe(true);
+    expect(toggleExamReview(marked, id).items[0]!.markedForReview).toBe(false);
   });
 
   it("grades answers against the original key after display-order randomization", () => {

@@ -3,9 +3,10 @@ import { Clock3, Info, ShieldAlert } from "lucide-react";
 
 import { staticContent } from "@/data/static-content";
 import type { Question } from "@/domain/content/schema";
-import { answerExamRun, createExamRun, finishExamRun, remainingExamSeconds, type ExamRun, flattenQuestionSets } from "@/domain/exam/run";
+import { answerExamRun, createExamRun, finishExamRun, remainingExamSeconds, toggleExamReview, type ExamRun, flattenQuestionSets } from "@/domain/exam/run";
 import { Button, ButtonLink } from "~/components/ui/Button";
 import { Card } from "~/components/ui/Card";
+import { Modal } from "~/components/ui/Dialog";
 import { ExternalLink } from "~/components/ui/ExternalLink";
 import { PageHeader } from "~/components/ui/PageHeader";
 import { LoadingState } from "~/components/ui/States";
@@ -29,6 +30,7 @@ export default function Exam() {
   const [position, setPosition] = useState(0);
   const [remaining, setRemaining] = useState(0);
   const [saveError, setSaveError] = useState(false);
+  const [confirmFinish, setConfirmFinish] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -99,9 +101,20 @@ export default function Exam() {
     await persist(answerExamRun(run, currentQuestion, displayOption, new Date()));
   };
 
-  const finish = async () => {
+  const finish = async (ignoreUnanswered = false) => {
     if (!run) return;
+    const unanswered = run.items.filter((item) => item.selectedOption === undefined).length;
+    if (unanswered > 0 && !ignoreUnanswered) {
+      setConfirmFinish(true);
+      return;
+    }
+    setConfirmFinish(false);
     await persist(finishExamRun(run, new Date()));
+  };
+
+  const toggleReview = async () => {
+    if (!run || !currentItem) return;
+    await persist(toggleExamReview(run, currentItem.questionId));
   };
 
   if (sets === null) {
@@ -148,42 +161,75 @@ export default function Exam() {
           </div>
         </Card>
       ) : run?.status === "active" && currentItem && currentQuestion ? (
-        <div className="stack-s">
-          <Card>
-            <p><Clock3 size={16} aria-hidden /> {t.exam.timeRemaining}: {Math.floor(remaining / 60)}:{String(remaining % 60).padStart(2, "0")}</p>
-            <p>{t.exam.questionCounter(position + 1, run.items.length)} · {t.exam.unansweredCount(run.items.filter((item) => item.selectedOption === undefined).length)}</p>
-          </Card>
-          <QuestionCard
-            counter={t.exam.questionCounter(position + 1, run.items.length)}
-            meta={t.quiz.reference(currentQuestion.section, currentQuestion.number)}
-            text={currentQuestion.text}
-            textLang={jurisdiction.contentLanguage}
-            optionsLabel={t.quiz.options}
-            media={currentQuestion.images.length ? <div className={styles.pictures}>{currentQuestion.images.map((image) => <img key={image.src} src={assetUrl(image.src)} width={image.width} height={image.height} alt={t.quiz.pictureAlt} />)}</div> : null}
-            footer={<div className="actions">
-              <Button variant="secondary" disabled={position === 0} onClick={() => setPosition((value) => Math.max(0, value - 1))}>{t.exam.previous}</Button>
-              <Button variant="secondary" disabled={position === run.items.length - 1} onClick={() => setPosition((value) => Math.min(run.items.length - 1, value + 1))}>{t.exam.next}</Button>
-              <Button onClick={() => { void finish(); }}>{t.exam.finish}</Button>
-              <ButtonLink variant="ghost" to={to("results")}>{t.exam.history}</ButtonLink>
-            </div>}
-          >
-            {currentItem.optionOrder.map((sourceOption, displayIndex) => (
-              <AnswerOption
-                key={`${currentQuestion.id}-exam-${displayIndex}`}
-                number={displayIndex + 1}
-                label={currentQuestion.options[sourceOption - 1]!}
-                lang={jurisdiction.contentLanguage}
-                state={currentItem.selectedOption === sourceOption ? "selected" : "idle"}
-                onSelect={() => { void choose(displayIndex + 1); }}
-              />
-            ))}
-          </QuestionCard>
-          <nav className={styles.questionNav} aria-label={t.exam.questionList}>
-            {run.items.map((item, index) => (
-              <Button key={item.questionId} variant={index === position ? "primary" : item.selectedOption === undefined ? "secondary" : "ghost"} onClick={() => setPosition(index)} aria-current={index === position ? "step" : undefined}>{index + 1}</Button>
-            ))}
-          </nav>
-        </div>
+        <section className={styles.examConsole} aria-label={t.exam.questionList}>
+          <header className={styles.examConsoleHeader}>
+            <div>
+              <p className={styles.consoleEyebrow}>{t.exam.questionCounter(position + 1, run.items.length)}</p>
+              <p className="muted small">{t.exam.unansweredCount(run.items.filter((item) => item.selectedOption === undefined).length)}</p>
+            </div>
+            <div className={`${styles.timer} ${remaining <= 300 ? styles.timerWarning : ""}`}>
+              <Clock3 size={18} aria-hidden />
+              <span>{t.exam.timeRemaining}</span>
+              <strong aria-label={`${Math.floor(remaining / 60)} ${t.exam.minutes(1)} ${remaining % 60} ${t.exam.seconds}`}>{Math.floor(remaining / 60)}:{String(remaining % 60).padStart(2, "0")}</strong>
+              {remaining > 0 && remaining <= 300 ? <span className={styles.timerHint}>{t.exam.timeWarning}</span> : null}
+            </div>
+            <ButtonLink variant="ghost" to={to("results")}>{t.exam.history}</ButtonLink>
+          </header>
+          <div className={styles.examLayout}>
+            <aside className={styles.examSidebar} aria-label={t.exam.questionPalette}>
+              <h2>{t.exam.questionPalette}</h2>
+              <nav className={styles.questionNav} aria-label={t.exam.questionList}>
+                {run.items.map((item, index) => {
+                  const state = item.markedForReview ? t.exam.marked : item.selectedOption === undefined ? t.exam.questionUnanswered : t.exam.questionAnswered;
+                  return (
+                    <button
+                      key={item.questionId}
+                      type="button"
+                      className={`${styles.questionNumber} ${index === position ? styles.current : ""} ${item.selectedOption !== undefined ? styles.numberAnswered : ""} ${item.markedForReview ? styles.numberMarked : ""}`}
+                      onClick={() => setPosition(index)}
+                      aria-current={index === position ? "step" : undefined}
+                      aria-label={`${t.exam.questionCounter(index + 1, run.items.length)} · ${state}`}
+                    >
+                      {index + 1}
+                    </button>
+                  );
+                })}
+              </nav>
+              <ul className={styles.legend}>
+                <li><span className={styles.legendUnanswered} />{t.exam.questionUnanswered}</li>
+                <li><span className={styles.legendAnswered} />{t.exam.questionAnswered}</li>
+                <li><span className={styles.legendMarked} />{t.exam.marked}</li>
+              </ul>
+            </aside>
+            <section className={styles.examQuestionPanel} aria-label={t.exam.questionCounter(position + 1, run.items.length)}>
+              <QuestionCard
+                counter={t.exam.questionCounter(position + 1, run.items.length)}
+                meta={t.quiz.reference(currentQuestion.section, currentQuestion.number)}
+                text={currentQuestion.text}
+                textLang={jurisdiction.contentLanguage}
+                optionsLabel={t.quiz.options}
+                media={currentQuestion.images.length ? <div className={styles.pictures}>{currentQuestion.images.map((image) => <img key={image.src} src={assetUrl(image.src)} width={image.width} height={image.height} alt={t.quiz.pictureAlt} />)}</div> : null}
+              >
+                {currentItem.optionOrder.map((sourceOption, displayIndex) => (
+                  <AnswerOption
+                    key={`${currentQuestion.id}-exam-${displayIndex}`}
+                    number={displayIndex + 1}
+                    label={currentQuestion.options[sourceOption - 1]!}
+                    lang={jurisdiction.contentLanguage}
+                    state={currentItem.selectedOption === sourceOption ? "selected" : "idle"}
+                    onSelect={() => { void choose(displayIndex + 1); }}
+                  />
+                ))}
+              </QuestionCard>
+              <footer className={styles.examControls}>
+                <Button variant="secondary" disabled={position === 0} onClick={() => setPosition((value) => Math.max(0, value - 1))}>{t.exam.previous}</Button>
+                <Button variant="secondary" onClick={() => { void toggleReview(); }}>{currentItem.markedForReview ? t.exam.unmarkForReview : t.exam.markForReview}</Button>
+                <Button variant="secondary" disabled={position === run.items.length - 1} onClick={() => setPosition((value) => Math.min(run.items.length - 1, value + 1))}>{t.exam.next}</Button>
+                <Button onClick={() => { void finish(); }}>{t.exam.finish}</Button>
+              </footer>
+            </section>
+          </div>
+        </section>
       ) : (
         <>
           <div className={styles.columns}>
@@ -202,6 +248,19 @@ export default function Exam() {
           </div>
         </>
       )}
+      <Modal
+        open={confirmFinish}
+        onClose={() => setConfirmFinish(false)}
+        title={t.exam.finishConfirmTitle}
+        actions={(
+          <>
+            <Button variant="secondary" onClick={() => setConfirmFinish(false)}>{t.exam.returnToQuestions}</Button>
+            <Button variant="danger" onClick={() => { void finish(true); }}>{t.exam.finishAnyway}</Button>
+          </>
+        )}
+      >
+        <p>{t.exam.finishConfirmText(run?.status === "active" ? run.items.filter((item) => item.selectedOption === undefined).length : 0)}</p>
+      </Modal>
     </div>
   );
 }
