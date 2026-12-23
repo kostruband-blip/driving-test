@@ -58,7 +58,7 @@ describe("repository content", () => {
     expect([...pictures].filter((src) => !existsSync(`public/${src}`))).toEqual([]);
     expect(await staticContent.getQuestionExplanations(UA_B, all.slice(0, 2).map((question) => question.id))).toEqual({});
     // This example is a draft while its scenario is audited, so the learner sees no unreviewed explanation.
-    expect(await staticContent.getQuestionExplanations(UA_B, ["ua:q:18-2"])).toEqual({});
+    expect(await staticContent.getQuestionExplanations(UA_B, ["ua:q:18-2", "ua:q:34-6", "ua:q:34-7", "ua:q:34-19", "ua:q:34-32"])).toEqual({});
     expect(readdirSync("public/media/ua/q")).toHaveLength(pictures.size);
   });
 

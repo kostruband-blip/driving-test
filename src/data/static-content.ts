@@ -50,7 +50,8 @@ export function loadBundles(): ContentBundle[] {
       problems.push(...validateQuestionExplanations(
         explanationFiles[`../../content/${id}/question-explanations.json`],
         questionsById,
-        new Set(bundle.sources.map((source) => source.id)),
+        new Map(bundle.sources.map((source) => [source.id, source] as const)),
+
       ));
       const lessons = learningMaterialSetSchema.safeParse(learningMaterialFiles[`../../content/${id}/lessons.json`]);
       if (!lessons.success) {
