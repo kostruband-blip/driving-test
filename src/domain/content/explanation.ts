@@ -7,7 +7,13 @@ export const questionExplanationSchema = z.object({
   questionId: z.string().regex(/^ua:q:\d+(?:\.\d+)?-\d+$/),
   state: z.enum(["draft", "fact_check_pending", "human_review_pending", "approved", "rejected"]),
   version: z.number().int().positive(),
+  draftedAt: isoDateSchema,
+  sourceEdition: isoDateSchema,
+  shortConclusion: localizedSchema,
   explanation: localizedSchema,
+  visualAnalysis: localizedSchema,
+  practicalExample: localizedSchema,
+  commonMistake: localizedSchema,
   /** Covers the correct option and explains why each distractor is not correct. */
   optionReasons: z.array(z.object({ option: z.number().int().positive(), reason: localizedSchema }).strict()).min(2).max(5),
   references: z.array(officialRefSchema).min(1),

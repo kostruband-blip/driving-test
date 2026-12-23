@@ -34,15 +34,18 @@ export default function Progress() {
   const masteredQuestions = records.filter(isQuestionMastered).length;
   const reviewQuestions = records.filter((record) => record.incorrectAttempts > 0 && !isQuestionMastered(record)).length;
   const masteredByTopic = new Map<string, number>();
+  const reviewByTopic = new Map<string, number>();
   for (const record of records) {
     if (isQuestionMastered(record)) masteredByTopic.set(record.topicId, (masteredByTopic.get(record.topicId) ?? 0) + 1);
+    if (record.incorrectAttempts > 0 && !isQuestionMastered(record)) reviewByTopic.set(record.topicId, (reviewByTopic.get(record.topicId) ?? 0) + 1);
   }
   const masteredTopics = Object.entries(content.questions).filter(([topicId, questionSet]) =>
     masteredByTopic.get(topicId) === questionSet.count,
   ).length;
-  const weakTopics = [...new Set(records.filter((record) => record.incorrectAttempts > 0 && !isQuestionMastered(record)).map((record) => record.topicId))]
-    .map((topicId) => byId.get(topicId))
-    .filter((topic): topic is NonNullable<typeof topic> => Boolean(topic))
+  const weakTopics = [...reviewByTopic.entries()]
+    .map(([topicId, count]) => ({ topic: byId.get(topicId), count }))
+    .filter((item): item is { topic: NonNullable<typeof item.topic>; count: number } => Boolean(item.topic))
+    .sort((a, b) => b.count - a.count || a.topic.order - b.topic.order)
     .slice(0, 5);
 
   return (
@@ -97,7 +100,7 @@ export default function Progress() {
               <section aria-labelledby="weak-topics-title">
                 <h3 id="weak-topics-title">{t.progress.reviewWeakest}</h3>
                 <ul>
-                  {weakTopics.map((topic) => <li key={topic.id}>{topic.title[locale]}</li>)}
+                  {weakTopics.map(({ topic, count }) => <li key={topic.id}>{topic.title[locale]} — {t.errorsPage.reviewCount(count)}</li>)}
                 </ul>
               </section>
             ) : null}
