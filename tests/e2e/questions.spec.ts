@@ -1,0 +1,135 @@
+/** The official questions: what the learner sees must be what the data says. */
+import { readFileSync } from "node:fs";
+
+import AxeBuilder from "@axe-core/playwright";
+import type { Page } from "@playwright/test";
+
+import type { QuestionSet } from "../../src/domain/content/schema";
+import { expect, h1, test, visit } from "./fixtures";
+
+const questionsOf = (topic: string) =>
+  (JSON.parse(readFileSync(`content/ua/questions/${topic}.json`, "utf8")) as QuestionSet).questions;
+
+const options = (page: Page) => page.getByRole("group", { name: "Варіанти відповіді" }).getByRole("button");
+const next = (page: Page) => page.getByRole("button", { name: "Наступне" });
+const previous = (page: Page) => page.getByRole("button", { name: "Попереднє" });
+const question = (page: Page, text: string) => page.getByRole("heading", { level: 2, name: text, exact: true });
+
+test("a question is graded at once and the next one follows", async ({ page }) => {
+  const [first, second, ...rest] = questionsOf("pdr-12");
+  const total = rest.length + 2;
+  await visit(page, "/uk/ua/b/practice/topics");
+  await page.getByRole("main").getByRole("link", { name: /Швидкість руху/ }).click();
+  await expect(h1(page)).toHaveText("Швидкість руху");
+  await expect(page.getByText(`Питання 1 з ${total}`)).toBeVisible();
+  await expect(question(page, first!.text)).toBeVisible();
+  await expect(options(page)).toHaveText(first!.options.map((text, index) => `${index + 1}${text}`));
+  await expect(previous(page)).toBeDisabled();
+
+  const right = options(page).nth(first!.answer - 1);
+  const wrong = options(page).nth(first!.answer === 1 ? 1 : 0);
+  await wrong.click();
+  await expect(wrong).toContainText("Ваша відповідь неправильна");
+  await expect(right).toContainText("Правильна відповідь");
+  await expect(page.getByText("Перевірене пояснення до цього питання ще не підготовлено.")).toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: "Неправильно" })).toHaveText(
+    `Неправильно. Правильна відповідь — варіант ${first!.answer}.`,
+  );
+  // The first answer counts: a second click changes nothing.
+  await right.click({ force: true });
+  await expect(wrong).toContainText("Ваша відповідь неправильна");
+  await expect(page.getByText("Правильно: 0 з 1")).toBeVisible();
+
+  await next(page).click();
+  await expect(page).toHaveURL(/#q-2$/);
+  await expect(page.getByText(`Питання 2 з ${total}`)).toBeVisible();
+  await expect(question(page, second!.text)).toBeFocused();
+  // The whole head of the new question is in sight, not behind the fixed header.
+  await expect(page.getByText(`Питання 2 з ${total}`)).toBeInViewport({ ratio: 1 });
+  const hidden = await page.getByText(`Питання 2 з ${total}`).evaluate((node) => {
+    const box = node.getBoundingClientRect();
+    return !node.contains(document.elementFromPoint(box.x + 4, box.y + box.height / 2));
+  });
+  expect(hidden).toBe(false);
+
+  // A reload keeps the place; answers are not saved and the page says so.
+  await page.reload({ waitUntil: "networkidle" });
+  await expect(question(page, second!.text)).toBeVisible();
+  await expect(page.getByText("Ще немає відповідей")).toBeVisible();
+  await previous(page).click();
+  await expect(question(page, first!.text)).toBeVisible();
+});
+
+test("a whole topic can be answered, revisited from the list and started again", async ({ page }) => {
+  const set = questionsOf("europrotocol");
+  await visit(page, "/uk/ua/b/practice/topics/europrotocol");
+  for (const [index, item] of set.entries()) {
+    await expect(question(page, item.text)).toBeVisible();
+    await options(page).nth(item.answer - 1).click();
+    await expect(options(page).nth(item.answer - 1)).toContainText("Ваша відповідь правильна");
+    if (index < set.length - 1) await next(page).click();
+  }
+  await expect(next(page)).toBeDisabled();
+  await expect(page.getByText(`Тему пройдено. Правильно: ${set.length} з ${set.length}.`)).toBeVisible();
+
+  await page.getByText(`Усі питання (${set.length})`).click();
+  await page.getByRole("button", { name: "Питання 3: правильно" }).click();
+  await expect(question(page, set[2]!.text)).toBeFocused();
+  await expect(options(page).nth(set[2]!.answer - 1)).toContainText("Ваша відповідь правильна");
+  const found = (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze()).violations;
+  expect(found.map((violation) => violation.id)).toEqual([]);
+
+  await page.getByRole("button", { name: "Почати спочатку" }).click();
+  await expect(question(page, set[0]!.text)).toBeVisible();
+  await expect(page.getByText("Ще немає відповідей")).toBeVisible();
+});
+
+test("answers persist locally and the error list clears only after two correct repeats", async ({ page }) => {
+  const first = questionsOf("pdr-12")[0]!;
+  await visit(page, "/uk/ua/b/practice/topics/pdr-12");
+  const wrongIndex = first.answer === 1 ? 1 : 0;
+  await options(page).nth(wrongIndex).click();
+  await visit(page, "/uk/ua/b/errors");
+  await expect(page.getByText("Питань для повторення: 1").first()).toBeVisible();
+  await page.getByRole("link", { name: "Повторити помилки теми" }).click();
+  await expect(question(page, first.text)).toBeVisible();
+  await options(page).nth(first.answer - 1).click();
+  // One correct answer is not enough to clear a previous mistake.
+  await page.getByRole("button", { name: "Почати спочатку" }).click();
+  await expect(question(page, first.text)).toBeVisible();
+  await options(page).nth(first.answer - 1).click();
+  await expect(page.getByText("У темі немає питань, які потребують повторення.")).toBeVisible();
+  await visit(page, "/uk/ua/b/errors");
+  await expect(page.getByText("Питань для повторення немає")).toBeVisible();
+});
+
+test("pictures load and a narrow screen never scrolls sideways", async ({ page }) => {
+  // The widest pictures and the longest options of the bank.
+  const set = questionsOf("pdr-16");
+  const index = set.findIndex((item) => item.images.length > 0);
+  await page.setViewportSize({ width: 320, height: 640 });
+  await visit(page, `/uk/ua/b/practice/topics/pdr-16#q-${index + 1}`);
+  const picture = page.getByRole("img", { name: "Малюнок до питання" }).first();
+  await expect.poll(() => picture.evaluate((node: HTMLImageElement) => node.naturalWidth)).toBe(set[index]!.images[0]!.width);
+  await options(page).first().click();
+  await page.getByText(`Усі питання (${set.length})`).click();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+});
+
+test("in Russian the interface is translated and the questions stay Ukrainian", async ({ page }) => {
+  const [first] = questionsOf("europrotocol");
+  await visit(page, "/ru/ua/b/practice/topics/europrotocol");
+  await expect(h1(page)).toHaveText("Европротокол");
+  await expect(page.getByText("Вопросы приведены на украинском")).toBeVisible();
+  await expect(question(page, first!.text)).toHaveAttribute("lang", "uk");
+});
+
+test.describe("an unknown topic", () => {
+  test.use({ allowNotFound: true });
+
+  test("is not a page", async ({ page }) => {
+    const response = await page.goto("/uk/ua/b/practice/topics/no-such-topic", { waitUntil: "networkidle" });
+    expect(response!.status()).toBe(404);
+    await expect(page.getByRole("heading", { name: "Сторінку не знайдено" })).toBeVisible();
+  });
+});

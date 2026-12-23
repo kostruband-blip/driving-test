@@ -1,0 +1,11 @@
+.mark {
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+.name {
+  font-weight: 750;
+  font-size: var(--fs-s);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}

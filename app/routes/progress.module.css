@@ -1,0 +1,32 @@
+.recent {
+  overflow: hidden;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-m);
+  background: var(--c-surface);
+  list-style: none;
+}
+.recent li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: var(--s-2) var(--s-4);
+}
+.recent li + li {
+  border-top: 1px solid var(--c-border);
+}
+.recent a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+}
+.recent time {
+  flex: none;
+  color: var(--c-text-muted);
+  font-size: var(--fs-s);
+  font-variant-numeric: tabular-nums;
+}
+.heading {
+  margin-bottom: var(--s-2);
+  font-size: var(--fs-l);
+}

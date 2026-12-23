@@ -1,0 +1,59 @@
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-4);
+  max-width: 44rem;
+  min-height: 44px;
+  font-weight: 600;
+}
+.list {
+  max-width: 44rem;
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-m);
+  background: var(--c-surface);
+}
+.list summary {
+  min-height: 28px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.list ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+  list-style: none;
+}
+.list button {
+  width: 100%;
+  min-height: 44px;
+  border: 2px solid var(--c-border);
+  border-radius: var(--r-s);
+  background: var(--c-surface);
+  font-size: var(--fs-s);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.list button[aria-current] {
+  border-color: var(--c-primary);
+  font-weight: 800;
+}
+/* Colour is doubled by the border style and, for screen readers, by the label. */
+.list button.right {
+  background: var(--c-success-soft);
+  color: var(--c-success);
+}
+.list button.wrong {
+  border-style: dashed;
+  background: var(--c-error-soft);
+  color: var(--c-error);
+}
+.list button.right:not([aria-current]) {
+  border-color: var(--c-success);
+}
+.list button.wrong:not([aria-current]) {
+  border-color: var(--c-error);
+}

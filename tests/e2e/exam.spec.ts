@@ -1,0 +1,38 @@
+import { expect, h1, test, visit } from "./fixtures";
+
+test("D4 practice-exam simulation runs a timer, records answers and shows a result", async ({ page }) => {
+  await visit(page, "/uk/ua/b/exam");
+  await expect(h1(page)).toHaveText("Пробний іспит");
+  await expect(page.getByText(/офіційний розподіл питань/)).toBeVisible();
+  await page.getByRole("button", { name: "Почати тренувальну симуляцію" }).click();
+  const monitor = page.getByRole("group", { name: "Екран тренувального іспиту в корпусі монітора" });
+  await expect(monitor).toBeVisible();
+  await expect(monitor.getByText("Global Driving Test", { exact: true })).toBeVisible();
+  const questionPanel = page.getByRole("region", { name: "Питання 1 з 20" });
+  const palette = page.getByRole("navigation", { name: "Навігація питаннями" });
+  const questionPanelBox = await questionPanel.boundingBox();
+  const paletteBox = await palette.boundingBox();
+  expect(questionPanelBox && paletteBox && paletteBox.y >= questionPanelBox.y + questionPanelBox.height).toBe(true);
+  await expect(page.getByText("Питання 1 з 20", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("Залишилося часу")).toBeVisible();
+  const optionButtons = page.getByRole("group", { name: "Варіанти відповіді" }).getByRole("button");
+  await optionButtons.first().click();
+  await expect(optionButtons.first()).toHaveAttribute("aria-pressed", "true");
+  await expect(optionButtons.first()).not.toContainText("Правильна відповідь");
+  await page.reload({ waitUntil: "networkidle" });
+  await expect(page.getByText("Питання 2 з 20", { exact: true }).first()).toBeVisible();
+  await page.getByRole("button", { name: "Попереднє питання" }).click();
+  await expect(page.getByRole("group", { name: "Варіанти відповіді" }).getByRole("button").first()).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Наступне питання" }).click();
+  await expect(page.getByText("Питання 2 з 20", { exact: true }).first()).toBeVisible();
+  await page.getByRole("button", { name: "Позначити для перегляду" }).click();
+  await expect(page.getByRole("navigation", { name: "Навігація питаннями" }).getByRole("button", { name: /Питання 2 з 20.*Позначено для перегляду/ })).toBeVisible();
+  await page.reload({ waitUntil: "networkidle" });
+  await expect(page.getByRole("navigation", { name: "Навігація питаннями" }).getByRole("button", { name: /Питання 2 з 20.*Позначено для перегляду/ })).toBeVisible();
+  await page.getByRole("button", { name: "Завершити симуляцію" }).click();
+  await expect(page.getByRole("dialog", { name: "Завершити симуляцію?" })).toBeVisible();
+  await page.getByRole("button", { name: "Завершити попри пропущені питання" }).click();
+  await expect(page.getByRole("heading", { name: /Тренувальну спробу не складено|Тренувальну спробу складено/ })).toBeVisible();
+  await visit(page, "/uk/ua/b/results");
+  await expect(page.getByRole("heading", { name: /Складено|Не складено/ })).toBeVisible();
+});

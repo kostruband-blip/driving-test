@@ -1,0 +1,21 @@
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4);
+}
+.notice > svg {
+  color: var(--c-primary);
+}
+.notice > div {
+  flex: 1 1 16rem;
+}
+.title {
+  font-size: var(--fs-l);
+}
+.signIn {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  flex: 0 1 auto !important;
+}

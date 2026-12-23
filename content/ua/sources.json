@@ -1,0 +1,92 @@
+[
+  {
+    "id": "ua:src:pdr-1306",
+    "jurisdictionId": "ua",
+    "type": "law",
+    "title": "Правила дорожнього руху (постанова КМУ від 10.10.2001 № 1306)",
+    "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF",
+    "publisher": "Верховна Рада України, zakon.rada.gov.ua",
+    "edition": "2026-11-19",
+    "retrievedAt": "2026-12-22",
+    "reliability": "verified"
+  },
+  {
+    "id": "ua:src:mvs-515",
+    "jurisdictionId": "ua",
+    "type": "law",
+    "title": "Інструкція про порядок приймання іспитів для отримання права керування транспортними засобами та видачі посвідчень водія (наказ МВС № 515)",
+    "url": "https://zakon.rada.gov.ua/laws/show/z0074-10",
+    "publisher": "Верховна Рада України, zakon.rada.gov.ua",
+    "edition": "2026-09-30",
+    "retrievedAt": "2026-12-22",
+    "reliability": "verified"
+  },
+  {
+    "id": "ua:src:kmu-2023-01-29",
+    "jurisdictionId": "ua",
+    "type": "official_body",
+    "title": "Сервісні центри МВС оновили перший розділ тестових питань до екзаменаційних білетів для теоретичного іспиту",
+    "url": "https://www.kmu.gov.ua/news/servisni-tsentry-mvs-onovyly-pershyi-rozdil-testovykh-pytan-do-ekzamenatsiinykh-biletiv-dlia-teoretychnoho-ispytu",
+    "publisher": "Кабінет Міністрів України",
+    "publishedAt": "2023-01-29",
+    "retrievedAt": "2026-12-22",
+    "reliability": "verified"
+  },
+  {
+    "id": "ua:src:hsc-2025-09-12",
+    "jurisdictionId": "ua",
+    "type": "official_body",
+    "title": "Внесено зміни до екзаменаційних білетів для складання теоретичного іспиту",
+    "url": "https://hsc.gov.ua/2025/09/12/vneseno-zmini-do-ekzamenatsijnih-biletiv-dlya-skladannya-teoretichnogo-ispitu-2/",
+    "publisher": "Головний сервісний центр МВС",
+    "publishedAt": "2025-09-12",
+    "retrievedAt": "2026-12-22",
+    "reliability": "verified"
+  },
+  {
+    "id": "ua:src:hsc-bank",
+    "jurisdictionId": "ua",
+    "type": "official_body",
+    "title": "Питання та іспит з ПДР",
+    "url": "https://hsc.gov.ua/index/poslugi/vidacha-posvidchennya-vodiya/pitannya-ta-ispit-z-pdr/",
+    "publisher": "Головний сервісний центр МВС",
+    "retrievedAt": "2026-12-22",
+    "reliability": "verified"
+  },
+  {
+    "id": "ua:src:hsc-order-225",
+    "jurisdictionId": "ua",
+    "type": "official_body",
+    "title": "Тестові питання до екзаменаційних білетів і правильні відповіді (наказ ГСЦ МВС від 29.10.2025 № 225)",
+    "url": "https://hsc.gov.ua/index/poslugi/vidacha-posvidchennya-vodiya/pitannya-ta-ispit-z-pdr/",
+    "publisher": "Головний сервісний центр МВС",
+    "publishedAt": "2025-10-29",
+    "retrievedAt": "2026-12-22",
+    "reliability": "unverified",
+    "notes": "PDF білетів і скан таблиці відповідей передав власник проєкту як офіційні; із сайтом ГСЦ їх не звіряли."
+  },
+  {
+    "id": "ua:src:kuap",
+    "jurisdictionId": "ua",
+    "type": "law",
+    "title": "Кодекс України про адміністративні правопорушення",
+    "url": "https://zakon.rada.gov.ua/laws/show/8073-10",
+    "publisher": "Верховна Рада України, zakon.rada.gov.ua",
+    "edition": "2026-11-15",
+    "retrievedAt": "2026-12-22",
+    "reliability": "verified",
+    "notes": "Для аудиту адміністративно-правових питань банку; конкретні статті та редакції мають зазначатися в кожному висновку."
+  },
+  {
+    "id": "ua:src:dps-nmdg",
+    "jurisdictionId": "ua",
+    "type": "official_clarification",
+    "title": "Який розмір неоподатковуваного мінімуму доходів громадян?",
+    "url": "https://dp.tax.gov.ua/media-ark/news-ark/1016645.html",
+    "publisher": "Головне управління ДПС у Дніпропетровській області",
+    "publishedAt": "2026-06-02",
+    "retrievedAt": "2026-12-23",
+    "reliability": "verified",
+    "notes": "Для переведення штрафів КУпАП у гривні: 1 неоподатковуваний мінімум = 17 грн."
+  }
+]

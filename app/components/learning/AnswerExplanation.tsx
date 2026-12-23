@@ -1,0 +1,84 @@
+import { TriangleAlert } from "lucide-react";
+
+import type { LearnerNote } from "@/data/content-repository";
+import type { LearnerExplanation } from "@/domain/content/explanation";
+import type { OfficialRef, Question } from "@/domain/content/schema";
+import { ExternalLink } from "~/components/ui/ExternalLink";
+import { useI18n } from "~/i18n/context";
+import styles from "./learning.module.css";
+
+/**
+ * Shown only once the question is answered: a note about the law, if there is one, and the
+ * explanation of the answer, or an honest line that there is none yet.
+ */
+export function AnswerExplanation({ question, chosen, explanation, note, officialRef, heading: Heading = "h3" }: {
+  question: Question;
+  /** 1-based chosen option; nothing when the learner only looked at the answer. */
+  chosen?: number;
+  explanation?: LearnerExplanation;
+  note?: LearnerNote;
+  officialRef?: OfficialRef;
+  heading?: "h3" | "h4";
+}) {
+  const { locale, t } = useI18n();
+  const id = `explanation-${question.id}`;
+  const reasonOf = (option: number) => explanation?.optionReasons.find((item) => item.option === option)?.reason[locale];
+  const others = explanation?.optionReasons.filter((item) => item.option !== chosen && item.option !== question.answer) ?? [];
+  // The public build carries no drafts; the label is for the private build with drafts.
+  const draft = <p className={styles.draft}>{t.quiz.draftLabel}</p>;
+  return (
+    <>
+      {note ? (
+        <section className={styles.lawNote} aria-labelledby={`note-${question.id}`}>
+          <Heading id={`note-${question.id}`}><TriangleAlert size={18} aria-hidden />{t.quiz.noteTitle[note.kind]}</Heading>
+          {note.state === "approved" || note.state === "published" ? null : draft}
+          <p>{note.text[locale]}</p>
+          <References references={note.references} />
+        </section>
+      ) : null}
+      <section className={styles.explanation} aria-labelledby={id}>
+        <Heading id={id}>{t.quiz.explanationTitle}</Heading>
+        {explanation ? (
+          <>
+            {explanation.state === "approved" ? null : draft}
+            <p><strong>{explanation.shortConclusion[locale]}</strong></p>
+            {chosen !== undefined && chosen !== question.answer ? <p><strong>{t.quiz.selectedReason} ({chosen}):</strong> {reasonOf(chosen)}</p> : null}
+            <p><strong>{t.quiz.correctReason} ({question.answer}):</strong> {reasonOf(question.answer)}</p>
+            <p>{explanation.explanation[locale]}</p>
+            <p><strong>{t.quiz.commonMistake}:</strong> {explanation.commonMistake[locale]}</p>
+            <p><strong>{t.quiz.practicalExample}:</strong> {explanation.practicalExample[locale]}</p>
+            {others.length > 0 ? (
+              <details>
+                <summary>{t.quiz.otherOptions}</summary>
+                <dl>
+                  {others.map((item) => (
+                    <div key={item.option}><dt>{item.option}.</dt><dd>{item.reason[locale]}</dd></div>
+                  ))}
+                </dl>
+              </details>
+            ) : null}
+            <References references={explanation.references} />
+          </>
+        ) : (
+          <p className="muted">
+            {t.quiz.explanationPending}{" "}
+            {officialRef ? <ExternalLink href={officialRef.url}>{t.quiz.explanationSource}: {officialRef.point}</ExternalLink> : null}
+          </p>
+        )}
+      </section>
+    </>
+  );
+}
+
+function References({ references }: { references: readonly OfficialRef[] }) {
+  const { t } = useI18n();
+  return (
+    <ul>
+      {references.map((reference) => (
+        <li key={`${reference.sourceId}:${reference.point}`}>
+          <ExternalLink href={reference.url}>{t.quiz.explanationSource}: {reference.point}</ExternalLink>
+        </li>
+      ))}
+    </ul>
+  );
+}

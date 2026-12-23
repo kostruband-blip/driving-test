@@ -1,0 +1,742 @@
+[
+  {
+    "id": "ua:t:pdr-1",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "rules_chapter",
+    "number": 1,
+    "title": {
+      "uk": "Загальні положення",
+      "ru": "Общие положения"
+    },
+    "order": 1,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "1",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n17"
+    }
+  },
+  {
+    "id": "ua:t:pdr-2",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "rules_chapter",
+    "number": 2,
+    "title": {
+      "uk": "Обов'язки і права водіїв механічних транспортних засобів",
+      "ru": "Обязанности и права водителей механических транспортных средств"
+    },
+    "order": 2,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "2",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n120"
+    }
+  },
+  {
+    "id": "ua:t:pdr-3",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "rules_chapter",
+    "number": 3,
+    "title": {
+      "uk": "Рух транспортних засобів із спеціальними сигналами",
+      "ru": "Движение транспортных средств со специальными сигналами"
+    },
+    "order": 3,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "3",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n229"
+    }
+  },
+  {
+    "id": "ua:t:pdr-4",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "rules_chapter",
+    "number": 4,
+    "title": {
+      "uk": "Обов'язки і права пішоходів",
+      "ru": "Обязанности и права пешеходов"
+    },
+    "order": 4,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "4",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n240"
+    }
+  },
+  {
+    "id": "ua:t:pdr-5",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "rules_chapter",
+    "number": 5,
+    "title": {
+      "uk": "Обов'язки і права пасажирів",
+      "ru": "Обязанности и права пассажиров"
+    },
+    "order": 5,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "5",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n270"
+    }
+  },
+  {
+    "id": "ua:t:pdr-6",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "rules_chapter",
+    "number": 6,
+    "title": {
+      "uk": "Вимоги до велосипедистів",
+      "ru": "Требования к велосипедистам"
+    },
+    "order": 6,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "6",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n290"
+    }
+  },
+  {
+    "id": "ua:t:pdr-7",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "rules_chapter",
+    "number": 7,
+    "title": {
+      "uk": "Вимоги до осіб, які керують гужовим транспортом, і погоничів тварин",
+      "ru": "Требования к лицам, управляющим гужевым транспортом, и погонщикам животных"
+    },
+    "order": 7,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "7",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n308"
+    }
+  },
+  {
+    "id": "ua:t:pdr-8",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "rules_chapter",
+    "number": 8,
+    "title": {
+      "uk": "Регулювання дорожнього руху",
+      "ru": "Регулирование дорожного движения"
+    },
+    "order": 8,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "8",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n324"
+    }
+  },
+  {
+    "id": "ua:t:pdr-9",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "rules_chapter",
+    "number": 9,
+    "title": {
+      "uk": "Попереджувальні сигнали",
+      "ru": "Предупредительные сигналы"
+    },
+    "order": 9,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "9",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n413"
+    }
+  },
+  {
+    "id": "ua:t:pdr-10",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "rules_chapter",
+    "number": 10,
+    "title": {
+      "uk": "Початок руху та зміна його напрямку",
+      "ru": "Начало движения и изменение его направления"
+    },
+    "order": 10,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "10",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n458"
+    }
+  },
+  {
+    "id": "ua:t:pdr-11",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "rules_chapter",
+    "number": 11,
+    "title": {
+      "uk": "Розташування транспортних засобів на дорозі",
+      "ru": "Расположение транспортных средств на дороге"
+    },
+    "order": 11,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "11",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n481"
+    }
+  },
+  {
+    "id": "ua:t:pdr-12",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "rules_chapter",
+    "number": 12,
+    "title": {
+      "uk": "Швидкість руху",
+      "ru": "Скорость движения"
+    },
+    "order": 12,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "12",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n499"
+    }
+  },
+  {
+    "id": "ua:t:pdr-13",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "rules_chapter",
+    "number": 13,
+    "title": {
+      "uk": "Дистанція, інтервал, зустрічний роз'їзд",
+      "ru": "Дистанция, интервал, встречный разъезд"
+    },
+    "order": 13,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "13",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n537"
+    }
+  },
+  {
+    "id": "ua:t:pdr-14",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "rules_chapter",
+    "number": 14,
+    "title": {
+      "uk": "Обгін",
+      "ru": "Обгон"
+    },
+    "order": 14,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "14",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n543"
+    }
+  },
+  {
+    "id": "ua:t:pdr-15",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "rules_chapter",
+    "number": 15,
+    "title": {
+      "uk": "Зупинка і стоянка",
+      "ru": "Остановка и стоянка"
+    },
+    "order": 15,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "15",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n563"
+    }
+  },
+  {
+    "id": "ua:t:pdr-16",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "rules_chapter",
+    "number": 16,
+    "title": {
+      "uk": "Проїзд перехресть",
+      "ru": "Проезд перекрёстков"
+    },
+    "order": 16,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "16",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n601"
+    }
+  },
+  {
+    "id": "ua:t:pdr-17",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "rules_chapter",
+    "number": 17,
+    "title": {
+      "uk": "Переваги маршрутних транспортних засобів",
+      "ru": "Преимущества маршрутных транспортных средств"
+    },
+    "order": 17,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "17",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n627"
+    }
+  },
+  {
+    "id": "ua:t:pdr-18",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "rules_chapter",
+    "number": 18,
+    "title": {
+      "uk": "Проїзд пішохідних переходів і зупинок транспортних засобів",
+      "ru": "Проезд пешеходных переходов и остановок транспортных средств"
+    },
+    "order": 18,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "18",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n633"
+    }
+  },
+  {
+    "id": "ua:t:pdr-19",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "rules_chapter",
+    "number": 19,
+    "title": {
+      "uk": "Користування зовнішніми світловими приладами",
+      "ru": "Пользование внешними световыми приборами"
+    },
+    "order": 19,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "19",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n644"
+    }
+  },
+  {
+    "id": "ua:t:pdr-20",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "rules_chapter",
+    "number": 20,
+    "title": {
+      "uk": "Рух через залізничні переїзди",
+      "ru": "Движение через железнодорожные переезды"
+    },
+    "order": 20,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "20",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n662"
+    }
+  },
+  {
+    "id": "ua:t:pdr-21",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "rules_chapter",
+    "number": 21,
+    "title": {
+      "uk": "Перевезення пасажирів",
+      "ru": "Перевозка пассажиров"
+    },
+    "order": 21,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "21",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n681"
+    }
+  },
+  {
+    "id": "ua:t:pdr-22",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "rules_chapter",
+    "number": 22,
+    "title": {
+      "uk": "Перевезення вантажу",
+      "ru": "Перевозка грузов"
+    },
+    "order": 22,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "22",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n701"
+    }
+  },
+  {
+    "id": "ua:t:pdr-23",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "rules_chapter",
+    "number": 23,
+    "title": {
+      "uk": "Буксирування та експлуатація транспортних составів",
+      "ru": "Буксировка и эксплуатация транспортных составов"
+    },
+    "order": 23,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "23",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n716"
+    }
+  },
+  {
+    "id": "ua:t:pdr-24",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "rules_chapter",
+    "number": 24,
+    "title": {
+      "uk": "Навчальна їзда",
+      "ru": "Учебная езда"
+    },
+    "order": 24,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "24",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n741"
+    }
+  },
+  {
+    "id": "ua:t:pdr-25",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "rules_chapter",
+    "number": 25,
+    "title": {
+      "uk": "Рух транспортних засобів у колонах",
+      "ru": "Движение транспортных средств в колоннах"
+    },
+    "order": 25,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "25",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n755"
+    }
+  },
+  {
+    "id": "ua:t:pdr-26",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "rules_chapter",
+    "number": 26,
+    "title": {
+      "uk": "Рух у житловій та пішохідній зоні",
+      "ru": "Движение в жилой и пешеходной зонах"
+    },
+    "order": 26,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "26",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n763"
+    }
+  },
+  {
+    "id": "ua:t:pdr-27",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "rules_chapter",
+    "number": 27,
+    "title": {
+      "uk": "Рух по автомагістралях і дорогах для автомобілів",
+      "ru": "Движение по автомагистралям и дорогам для автомобилей"
+    },
+    "order": 27,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "27",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n773"
+    }
+  },
+  {
+    "id": "ua:t:pdr-28",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "rules_chapter",
+    "number": 28,
+    "title": {
+      "uk": "Рух по гірських дорогах і на крутих спусках",
+      "ru": "Движение по горным дорогам и на крутых спусках"
+    },
+    "order": 28,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "28",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n786"
+    }
+  },
+  {
+    "id": "ua:t:pdr-29",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "rules_chapter",
+    "number": 29,
+    "title": {
+      "uk": "Міжнародний рух",
+      "ru": "Международное движение"
+    },
+    "order": 29,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "29",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n796"
+    }
+  },
+  {
+    "id": "ua:t:pdr-30",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "rules_chapter",
+    "number": 30,
+    "title": {
+      "uk": "Номерні, розпізнавальні знаки, написи і позначення",
+      "ru": "Номерные, опознавательные знаки, надписи и обозначения"
+    },
+    "order": 30,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "30",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n801"
+    }
+  },
+  {
+    "id": "ua:t:pdr-31",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "rules_chapter",
+    "number": 31,
+    "title": {
+      "uk": "Технічний стан транспортних засобів та їх обладнання",
+      "ru": "Техническое состояние транспортных средств и их оборудования"
+    },
+    "order": 31,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "31",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n833"
+    }
+  },
+  {
+    "id": "ua:t:pdr-32",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "rules_chapter",
+    "number": 32,
+    "title": {
+      "uk": "Окремі питання дорожнього руху, що потребують узгодження",
+      "ru": "Отдельные вопросы дорожного движения, требующие согласования"
+    },
+    "order": 32,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "32",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n918"
+    }
+  },
+  {
+    "id": "ua:t:pdr-33",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "rules_chapter",
+    "number": 33,
+    "title": {
+      "uk": "Дорожні знаки",
+      "ru": "Дорожные знаки"
+    },
+    "order": 33,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "33",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n930"
+    }
+  },
+  {
+    "id": "ua:t:pdr-34",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "rules_chapter",
+    "number": 34,
+    "title": {
+      "uk": "Дорожня розмітка",
+      "ru": "Дорожная разметка"
+    },
+    "order": 34,
+    "officialRef": {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "34",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
+    }
+  },
+  {
+    "id": "ua:t:safety",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "exam_block",
+    "examGroup": "safety",
+    "title": {
+      "uk": "Основи безпеки руху",
+      "ru": "Основы безопасности движения"
+    },
+    "order": 101
+  },
+  {
+    "id": "ua:t:vehicle",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "exam_block",
+    "examGroup": "vehicle",
+    "title": {
+      "uk": "Будова та експлуатація транспортного засобу",
+      "ru": "Устройство и эксплуатация транспортного средства"
+    },
+    "order": 102
+  },
+  {
+    "id": "ua:t:first-aid",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "exam_block",
+    "examGroup": "firstAid",
+    "title": {
+      "uk": "Перша домедична допомога",
+      "ru": "Первая доврачебная помощь"
+    },
+    "order": 103
+  },
+  {
+    "id": "ua:t:law",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "exam_block",
+    "title": {
+      "uk": "Основи права в області дорожнього руху",
+      "ru": "Основы права в области дорожного движения"
+    },
+    "order": 104
+  },
+  {
+    "id": "ua:t:ethics",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "exam_block",
+    "title": {
+      "uk": "Етика водіння, культура та відпочинок водія",
+      "ru": "Этика вождения, культура и отдых водителя"
+    },
+    "order": 105
+  },
+  {
+    "id": "ua:t:europrotocol",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "exam_block",
+    "title": {
+      "uk": "Європротокол",
+      "ru": "Европротокол"
+    },
+    "order": 106
+  },
+  {
+    "id": "ua:t:category-b",
+    "jurisdictionId": "ua",
+    "categoryIds": [
+      "ua:B"
+    ],
+    "kind": "exam_block",
+    "title": {
+      "uk": "Додаткові питання категорії B",
+      "ru": "Дополнительные вопросы категории B"
+    },
+    "order": 107
+  }
+]

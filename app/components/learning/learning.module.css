@@ -1,0 +1,212 @@
+.question {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  max-width: 44rem;
+  padding: var(--s-5);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-l);
+  background: var(--c-surface);
+  box-shadow: var(--shadow-1);
+  scroll-margin-top: calc(var(--header-h) + var(--s-3));
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-1) var(--s-4);
+}
+.counter {
+  color: var(--c-text-muted);
+  font-size: var(--fs-s);
+  font-weight: 600;
+}
+.meta {
+  color: var(--c-text-muted);
+  font-size: var(--fs-s);
+}
+.action {
+  margin-block: calc(-1 * var(--s-2));
+  margin-inline-end: calc(-1 * var(--s-2));
+}
+.text {
+  font-size: var(--fs-l);
+}
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+  min-height: 52px;
+  padding: var(--s-3) var(--s-4);
+  border: 2px solid var(--c-border);
+  border-radius: var(--r-m);
+  background: var(--c-surface);
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+.option[aria-disabled] {
+  cursor: default;
+}
+.optionNumber {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-pill);
+  background: var(--c-surface-2);
+  font-size: var(--fs-s);
+  font-weight: 700;
+}
+.optionBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--s-1);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* Not on touch screens, where a lingering hover looks like a chosen answer. */
+@media (hover: hover) {
+  .idle:not([aria-disabled]):hover {
+    border-color: var(--c-border-strong);
+  }
+}
+.selected {
+  border-color: var(--c-primary);
+  background: var(--c-primary-soft);
+}
+.correct {
+  border-color: var(--c-success);
+  background: var(--c-success-soft);
+}
+.incorrect {
+  border-color: var(--c-error);
+  background: var(--c-error-soft);
+}
+.verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  font-size: var(--fs-s);
+  font-weight: 700;
+}
+.correct .verdict {
+  color: var(--c-success);
+}
+.incorrect .verdict {
+  color: var(--c-error);
+}
+.timer {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-4);
+  border-radius: var(--r-pill);
+  background: var(--c-surface-2);
+  font-size: var(--fs-l);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.timerWarning {
+  background: var(--c-warning-soft);
+  color: var(--c-warning);
+}
+.pictures {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-2);
+}
+.pictures img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--r-s);
+}
+.explanation,
+.lawNote {
+  max-width: 44rem;
+  padding: var(--s-4);
+  border-inline-start: 4px solid var(--c-primary);
+  border-radius: var(--r-s);
+  background: var(--c-surface);
+}
+.lawNote {
+  border-color: var(--c-warning);
+  background: var(--c-warning-soft);
+}
+:is(.explanation, .lawNote) :is(h3, h4) {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin: 0 0 var(--s-2);
+}
+.lawNote :is(h3, h4) {
+  color: var(--c-warning);
+}
+:is(.explanation, .lawNote) :is(p, details, ul) + :is(p, details, ul) {
+  margin-top: var(--s-2);
+}
+:is(.explanation, .lawNote) ul {
+  padding-left: 1.25rem;
+}
+.explanation summary {
+  padding-block: var(--s-2);
+  cursor: pointer;
+}
+.explanation dl > div {
+  display: flex;
+  gap: var(--s-2);
+  margin-top: var(--s-2);
+}
+.explanation dd {
+  margin: 0;
+}
+.draft {
+  width: fit-content;
+  padding: 0 var(--s-2);
+  border: 1px dashed var(--c-warning);
+  border-radius: var(--r-s);
+  color: var(--c-warning);
+}
+.starred {
+  color: var(--c-warning);
+}
+.starred svg {
+  fill: var(--c-accent);
+}
+.printed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  list-style: none;
+}
+.printed li {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-2) var(--s-3);
+  border-inline-start: 3px solid var(--c-border);
+  line-height: 1.4;
+}
+.printed .printedRight {
+  border-color: var(--c-success);
+  border-radius: var(--r-s);
+  background: var(--c-success-soft);
+}
+.printedRight .verdict {
+  color: var(--c-success);
+}

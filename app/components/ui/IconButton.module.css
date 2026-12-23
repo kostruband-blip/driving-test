@@ -1,0 +1,14 @@
+.button {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--tap);
+  height: var(--tap);
+  border: 1px solid transparent;
+  border-radius: var(--r-m);
+  background: transparent;
+  cursor: pointer;
+}
+.button:hover {
+  background: var(--c-surface-2);
+}

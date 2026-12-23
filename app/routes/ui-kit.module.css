@@ -1,0 +1,23 @@
+.results {
+  display: grid;
+  gap: var(--s-3);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  margin-top: var(--s-4);
+}
+.results dt {
+  color: var(--c-text-muted);
+  font-size: var(--fs-s);
+}
+.results dd {
+  margin: 0;
+  font-size: var(--fs-l);
+  font-weight: 700;
+}
+.scheme {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+  margin-top: var(--s-4);
+  border-radius: var(--r-m);
+}

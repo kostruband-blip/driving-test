@@ -1,0 +1,41 @@
+.list {
+  display: grid;
+  gap: var(--s-2);
+  list-style: none;
+}
+.row {
+  display: flex;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-m);
+  background: var(--c-surface);
+}
+.number {
+  flex: none;
+  min-width: 2ch;
+  color: var(--c-primary);
+  font-size: var(--fs-l);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.body {
+  min-width: 0;
+}
+.title {
+  font-size: var(--fs-m);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--s-4);
+  font-size: var(--fs-s);
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  min-height: 36px;
+}

@@ -1,0 +1,28 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.5;
+  /* Long wording wraps instead of sticking out of a narrow card. */
+  max-width: 100%;
+}
+.neutral {
+  background: var(--c-surface-2);
+  color: var(--c-text-muted);
+}
+.success {
+  background: var(--c-success-soft);
+  color: var(--c-success);
+}
+.warning {
+  background: var(--c-warning-soft);
+  color: var(--c-warning);
+}
+.info {
+  background: var(--c-primary-soft);
+  color: var(--c-primary-strong);
+}
