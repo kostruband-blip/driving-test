@@ -35,7 +35,16 @@ describe("notes about changes of the law", () => {
     expect(validate(approved, "human")).toEqual([]);
   });
 
-  it("reach a learner only when approved, unless the build is made for drafts", async () => {
+  it("may be published without a reviewer's name, on a recorded norm and with a date", async () => {
+    const published: QuestionNote = { ...note, state: "published", publishedAt: "2026-12-24" };
+    expect(validate(published)).toEqual([]);
+    expect(questionNoteSetSchema.safeParse(set({ ...note, state: "published" })).success).toBe(false);
+    expect(validate({ ...published, references: [{ ...note.references[0], point: "1" }] }).join()).toContain("absent from the verified-norm register");
+    const repository = createContentRepository([], {}, { ua: [published] });
+    expect(Object.keys(await repository.getQuestionNotes({ jurisdictionId: "ua", categoryCode: "B" }, [question.id]))).toEqual([question.id]);
+  });
+
+  it("reach a learner only when approved or published, unless the build is made for drafts", async () => {
     const scope = { jurisdictionId: "ua", categoryCode: "B" };
     const read = (value: QuestionNote, includeDrafts: boolean) =>
       createContentRepository([], {}, { ua: [value] }, { includeDrafts }).getQuestionNotes(scope, [question.id]);

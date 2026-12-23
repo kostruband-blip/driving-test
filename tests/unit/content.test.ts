@@ -62,7 +62,7 @@ describe("repository content", () => {
     // The same holds for all drafts and notes, and for the reviewer data: nothing unapproved is published.
     const ids = all.map((question) => question.id);
     expect(Object.values(await staticContent.getQuestionExplanations(UA_B, ids)).filter((item) => item.state !== "approved")).toEqual([]);
-    expect(Object.values(await staticContent.getQuestionNotes(UA_B, ids)).filter((item) => item.state !== "approved")).toEqual([]);
+    expect(Object.values(await staticContent.getQuestionNotes(UA_B, ids)).filter((item) => item.state !== "approved" && item.state !== "published")).toEqual([]);
     expect(readdirSync("public/media/ua/q")).toHaveLength(pictures.size);
   });
 

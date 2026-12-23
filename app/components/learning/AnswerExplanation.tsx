@@ -24,14 +24,14 @@ export function AnswerExplanation({ question, chosen, explanation, note, officia
   const id = `explanation-${question.id}`;
   const reasonOf = (option: number) => explanation?.optionReasons.find((item) => item.option === option)?.reason[locale];
   const others = explanation?.optionReasons.filter((item) => item.option !== chosen && item.option !== question.answer) ?? [];
-  // The public build carries approved texts only; the label is for the private build with drafts.
+  // The public build carries no drafts; the label is for the private build with drafts.
   const draft = <p className={styles.draft}>{t.quiz.draftLabel}</p>;
   return (
     <>
       {note ? (
         <section className={styles.lawNote} aria-labelledby={`note-${question.id}`}>
           <Heading id={`note-${question.id}`}><TriangleAlert size={18} aria-hidden />{t.quiz.noteTitle[note.kind]}</Heading>
-          {note.state === "approved" ? null : draft}
+          {note.state === "approved" || note.state === "published" ? null : draft}
           <p>{note.text[locale]}</p>
           <References references={note.references} />
         </section>

@@ -94,15 +94,19 @@ test("a starred question appears in the favourites and can be trained", async ({
   await expect(page.getByRole("heading", { name: "В обраному порожньо" })).toBeVisible();
 });
 
-test("the published files carry no unapproved explanation or note", async ({ page, request }) => {
+test("the published files carry notes for learners but no draft", async ({ page, request }) => {
   const { explanations, notes } = (await (await request.get("/bank/ua-b.json")).json()) as Record<string, Record<string, { state: string }>>;
-  expect([...Object.values(explanations!), ...Object.values(notes!)].filter((item) => item.state !== "approved")).toEqual([]);
-  // The draft note of question 36-8 stays hidden, and so does its label.
+  expect(Object.values(explanations!).filter((item) => item.state !== "approved")).toEqual([]);
+  expect(Object.keys(notes!).sort()).toEqual(["ua:q:36-8", "ua:q:4-8", "ua:q:46-2", "ua:q:46-3", "ua:q:46-4"]);
+  expect(Object.values(notes!).filter((item) => item.state !== "published")).toEqual([]);
+  // A note gives the key away, so it appears only after the answer.
   await visit(page, "/uk/ua/b/practice/topics/law#q-8");
+  await expect(options(page).first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Закон змінився" })).toHaveCount(0);
   await options(page).first().click();
-  await expect(page.getByRole("heading", { name: "Пояснення відповіді" })).toBeVisible();
-  await expect(page.getByText("Закон змінився")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Закон змінився" })).toBeVisible();
   await expect(page.getByText("Чернетка.")).toHaveCount(0);
+  await expectAccessible(page);
 });
 
 test("cards hide the answer, come back after a failure and wait after a success", async ({ page }) => {
