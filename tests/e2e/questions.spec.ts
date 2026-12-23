@@ -1,11 +1,10 @@
 /** The official questions: what the learner sees must be what the data says. */
 import { readFileSync } from "node:fs";
 
-import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 
 import type { QuestionSet } from "../../src/domain/content/schema";
-import { expect, h1, test, visit } from "./fixtures";
+import { expect, expectAccessible, h1, test, visit } from "./fixtures";
 
 const questionsOf = (topic: string) =>
   (JSON.parse(readFileSync(`content/ua/questions/${topic}.json`, "utf8")) as QuestionSet).questions;
@@ -76,8 +75,7 @@ test("a whole topic can be answered, revisited from the list and started again",
   await page.getByRole("button", { name: "Питання 3: правильно" }).click();
   await expect(question(page, set[2]!.text)).toBeFocused();
   await expect(options(page).nth(set[2]!.answer - 1)).toContainText("Ваша відповідь правильна");
-  const found = (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze()).violations;
-  expect(found.map((violation) => violation.id)).toEqual([]);
+  await expectAccessible(page);
 
   await page.getByRole("button", { name: "Почати спочатку" }).click();
   await expect(question(page, set[0]!.text)).toBeVisible();
