@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { type CSSProperties, useCallback, useEffect, useRef, useState } from "react";
 import { Clock3, Info, ShieldAlert } from "lucide-react";
 
 import type { Question } from "@/domain/content/schema";
@@ -34,6 +34,8 @@ export default function Exam() {
   const [remaining, setRemaining] = useState(0);
   const [saveError, setSaveError] = useState(false);
   const [confirmFinish, setConfirmFinish] = useState(false);
+  const monitor = useRef<HTMLDivElement>(null);
+  const palette = useRef<HTMLElement>(null);
 
   useEffect(() => {
     let active = true;
@@ -81,6 +83,19 @@ export default function Exam() {
     return () => window.clearInterval(timer);
   }, [bank, run, persist]);
 
+  // The monitor fits between the header and the bottom bar, so bring all of it into view.
+  const activeRun = bank && run?.status === "active" ? run.id : null;
+  useEffect(() => {
+    if (activeRun) monitor.current?.scrollIntoView({ block: "start" });
+  }, [activeRun]);
+
+  // On a phone the row of numbers is wider than the screen: keep the current one visible.
+  useEffect(() => {
+    const row = palette.current;
+    const current = row?.querySelector<HTMLElement>("[aria-current]");
+    if (row && current) row.scrollLeft = current.offsetLeft - row.offsetLeft - (row.clientWidth - current.offsetWidth) / 2;
+  }, [activeRun, position]);
+
   const start = async () => {
     if (!bank || !profile) return;
     const pool = flattenQuestionSets(bank.sets, scope.jurisdictionId, scope.categoryCode);
@@ -95,6 +110,7 @@ export default function Exam() {
         now: new Date(),
       });
       setPosition(0);
+      setRemaining(remainingExamSeconds(next, new Date()));
       await persist(next);
     } catch {
       setSaveError(true);
@@ -171,31 +187,30 @@ export default function Exam() {
         </Card>
       ) : run?.status === "active" && currentItem && currentQuestion ? (
         <div className={styles.monitorStage}>
-          <div className={styles.monitorBezel} role="group" aria-label={t.exam.monitorFrameLabel}>
+          <div ref={monitor} className={styles.monitorBezel} role="group" aria-label={t.exam.monitorFrameLabel}>
             <span className={styles.monitorCamera} aria-hidden="true" />
             <section className={styles.examConsole} aria-label={t.exam.questionList}>
           <header className={styles.examConsoleHeader}>
             <div>
               <p className={styles.consoleEyebrow}>{t.exam.questionCounter(position + 1, run.items.length)}</p>
-              <p className="muted small">{t.exam.unansweredCount(run.items.filter((item) => item.selectedOption === undefined).length)}</p>
+              <p className={styles.unanswered}>{t.exam.unansweredCount(run.items.filter((item) => item.selectedOption === undefined).length)}</p>
             </div>
             <div className={`${styles.timer} ${remaining <= 300 ? styles.timerWarning : ""}`}>
               <Clock3 size={18} aria-hidden />
-              <span>{t.exam.timeRemaining}</span>
+              <span>{remaining > 0 && remaining <= 300 ? t.exam.timeWarning : t.exam.timeRemaining}</span>
               <strong aria-label={`${Math.floor(remaining / 60)} ${t.exam.minutes(1)} ${remaining % 60} ${t.exam.seconds}`}>{Math.floor(remaining / 60)}:{String(remaining % 60).padStart(2, "0")}</strong>
-              {remaining > 0 && remaining <= 300 ? <span className={styles.timerHint}>{t.exam.timeWarning}</span> : null}
             </div>
-            <ButtonLink variant="ghost" to={to("results")}>{t.exam.history}</ButtonLink>
           </header>
           <div className={styles.examLayout}>
-            <section className={styles.examQuestionPanel} aria-label={t.exam.questionCounter(position + 1, run.items.length)}>
+            <section className={`${styles.examQuestionPanel} ${currentQuestion.images.length ? styles.withPicture : ""}`} aria-label={t.exam.questionCounter(position + 1, run.items.length)}>
+              {/* The key starts every question from its top, however far the last one was scrolled. */}
               <QuestionCard
-                counter={t.exam.questionCounter(position + 1, run.items.length)}
+                key={currentQuestion.id}
                 meta={t.quiz.reference(currentQuestion.section, currentQuestion.number)}
                 text={currentQuestion.text}
                 textLang={jurisdiction.contentLanguage}
                 optionsLabel={t.quiz.options}
-                media={currentQuestion.images.length ? <div className={styles.pictures}>{currentQuestion.images.map((image) => <img key={image.src} src={assetUrl(image.src)} width={image.width} height={image.height} alt={t.quiz.pictureAlt} />)}</div> : null}
+                media={currentQuestion.images.length ? <div className={styles.pictures}>{currentQuestion.images.map((image) => <img key={image.src} src={assetUrl(image.src)} width={image.width} height={image.height} style={{ "--w": `${image.width}px`, "--ratio": image.width / image.height } as CSSProperties} alt={t.quiz.pictureAlt} />)}</div> : null}
               >
                 {currentItem.optionOrder.map((sourceOption, displayIndex) => (
                   <AnswerOption
@@ -217,14 +232,14 @@ export default function Exam() {
             </section>
             <div className={styles.examPaletteBottom}>
               <h2 className={styles.paletteTitle}>{t.exam.questionPalette}</h2>
-              <nav className={styles.questionNav} aria-label={t.exam.questionList}>
+              <nav ref={palette} className={styles.questionNav} aria-label={t.exam.questionList}>
                 {run.items.map((item, index) => {
                   const state = item.markedForReview ? t.exam.marked : item.selectedOption === undefined ? t.exam.questionUnanswered : t.exam.questionAnswered;
                   return (
                     <button
                       key={item.questionId}
                       type="button"
-                      className={`${styles.questionNumber} ${index === position ? styles.current : ""} ${item.selectedOption !== undefined ? styles.numberAnswered : ""} ${item.markedForReview ? styles.numberMarked : ""}`}
+                      className={`${styles.questionNumber} ${item.selectedOption !== undefined ? styles.numberAnswered : ""} ${item.markedForReview ? styles.numberMarked : ""}`}
                       onClick={() => setPosition(index)}
                       aria-current={index === position ? "step" : undefined}
                       aria-label={`${t.exam.questionCounter(index + 1, run.items.length)} · ${state}`}
@@ -251,6 +266,7 @@ export default function Exam() {
           <div className={styles.monitorNeck} />
           <div className={styles.monitorFoot} />
         </div>
+        <ButtonLink variant="ghost" to={to("results")}>{t.exam.history}</ButtonLink>
       </div>
       ) : (
         <>

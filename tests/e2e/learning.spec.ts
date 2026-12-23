@@ -1,11 +1,10 @@
 /** Training builder, favourites, cards, the review of an exam attempt and the backup file. */
 import { readFileSync, readdirSync } from "node:fs";
 
-import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 
 import type { Question, QuestionSet } from "../../src/domain/content/schema";
-import { expect, h1, test, visit } from "./fixtures";
+import { expect, expectAccessible, h1, test, visit } from "./fixtures";
 
 const bank = new Map<string, Question>(
   readdirSync("content/ua/questions").flatMap((file) =>
@@ -18,12 +17,6 @@ const question = (page: Page, text: string) => page.getByRole("heading", { level
 const saved = <T>(page: Page, name: string) =>
   page.evaluate((key) => JSON.parse(localStorage.getItem(`gdt/v1/${key}/ua-B`)!).data as unknown, name) as Promise<T>;
 const start = (page: Page) => page.getByRole("button", { name: "Почати тренування" });
-
-async function expectAccessible(page: Page) {
-  const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
-  expect(violations.map((violation) => `${violation.id}: ${violation.nodes.map((node) => node.target.join(" ")).join(", ")}`)).toEqual([]);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
-}
 
 test("a training is built from chosen topics, survives a reload and repeats the mistakes", async ({ page }) => {
   await visit(page, "/uk/ua/b/practice");

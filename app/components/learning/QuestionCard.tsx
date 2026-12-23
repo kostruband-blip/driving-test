@@ -15,7 +15,8 @@ export function QuestionCard({
   children,
   footer,
 }: {
-  counter: string;
+  /** Left out where the page already shows the number, as the exam does. */
+  counter?: string;
   /** A second, quieter line next to the counter: where the question comes from. */
   meta?: string;
   text: string;
@@ -32,7 +33,7 @@ export function QuestionCard({
   return (
     <article className={styles.question}>
       <div className={styles.head}>
-        <p className={styles.counter}>{counter}</p>
+        {counter ? <p className={styles.counter}>{counter}</p> : null}
         {meta ? <p className={styles.meta}>{meta}</p> : null}
         {action ? <div className={styles.action}>{action}</div> : null}
       </div>
