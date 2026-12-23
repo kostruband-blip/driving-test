@@ -1,50 +1,60 @@
 {
  "note": "Written by import_bank.py. Input files, counts and corrections of the last import.",
+ "sourceId": "ua:src:hsc-order-225",
  "files": [
   {
    "name": "POLOTNO-NAKAZ_04_09_2025 (1)-страницы-1.pdf",
    "sha256": "8b763bebcc14460767a7f35f78a6945fdedc6b7595f7073f976783ef4078649a",
-   "pageCount": 77
+   "pageCount": 77,
+   "firstGlobalPage": 1
   },
   {
    "name": "POLOTNO-NAKAZ_04_09_2025 (1)-страницы-2.pdf",
    "sha256": "d05c2dc3a5d1c6e83f8f4c172bbc1aa77c677543206d09282fe5cb7e718f54e9",
-   "pageCount": 49
+   "pageCount": 49,
+   "firstGlobalPage": 78
   },
   {
    "name": "POLOTNO-NAKAZ_04_09_2025 (1)-страницы-3.pdf",
    "sha256": "c6cfb3d20ea3274a2908a83b76047568b534285f9028e6e6dca9f420657cedc5",
-   "pageCount": 70
+   "pageCount": 70,
+   "firstGlobalPage": 127
   },
   {
    "name": "POLOTNO-NAKAZ_04_09_2025 (1)-страницы-4.pdf",
    "sha256": "3350e0654c5ab006fe24557d884f2d1ba98c861ee0fef6f6ab3e61bfd6489c40",
-   "pageCount": 84
+   "pageCount": 84,
+   "firstGlobalPage": 197
   },
   {
    "name": "POLOTNO-NAKAZ_04_09_2025 (1)-страницы-5.pdf",
    "sha256": "cde0937a28efdb810c5ad28985cea7ed93f9266e26b3367080277915acfc7bfe",
-   "pageCount": 77
+   "pageCount": 77,
+   "firstGlobalPage": 281
   },
   {
    "name": "POLOTNO-NAKAZ_04_09_2025 (1)-страницы-6.pdf",
    "sha256": "40a7e1520ba519c9545c474eecfd6a291908374a1d2b150a354e5ba372145a12",
-   "pageCount": 70
+   "pageCount": 70,
+   "firstGlobalPage": 358
   },
   {
    "name": "POLOTNO-NAKAZ_04_09_2025 (1)-страницы-7.pdf",
    "sha256": "44f253a55e60aba4c4343d270f10ce4a3b7260757ba09ae1c75a1ebaa35ab216",
-   "pageCount": 70
+   "pageCount": 70,
+   "firstGlobalPage": 428
   },
   {
    "name": "POLOTNO-NAKAZ_04_09_2025 (1)-страницы-8.pdf",
    "sha256": "321f28d9f9dd629b246e26c1a4bb596eb27078d2b5eae4b09d64e7f5d41b1487",
-   "pageCount": 28
+   "pageCount": 28,
+   "firstGlobalPage": 498
   },
   {
    "name": "POLOTNO-NAKAZ_04_09_2025 (1)-страницы-9.pdf",
    "sha256": "d5427a2f24b75b415f2c82342136ef9ce45942a7cabe95fbc6534e989a23f830",
-   "pageCount": 14
+   "pageCount": 14,
+   "firstGlobalPage": 526
   }
  ],
  "questions": 1762,

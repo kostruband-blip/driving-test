@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "jurisdictionId": "ua",
+  "references": [
+    {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "18.9",
+      "edition": "2026-11-19",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n633",
+      "checkedAt": "2026-12-22",
+      "checkedExcerpt": "Під час наближення до транспортного засобу з розпізнавальним знаком «Діти», що зупинився з увімкненими проблисковими маячками оранжевого кольору та (або) аварійною сигналізацією, водії суміжної смуги зменшують швидкість і за потреби зупиняються, щоб уникнути наїзду на дітей.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "34.1.31",
+      "edition": "2026-11-19",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208",
+      "checkedAt": "2026-12-22",
+      "checkedExcerpt": "Розмітка 1.31 позначає (дублює) на покритті проїзної частини зображення дорожнього знака 3.29 «Обмеження максимальної швидкості».",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "34.2.2.1",
+      "edition": "2026-11-19",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208",
+      "checkedAt": "2026-12-22",
+      "checkedExcerpt": "Розмітка 2.2.1-2.2.2 позначає нижній край прогону штучної споруди та конструкції тунелів за відстані до поверхні покриття 5 м або менше.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "34.1.20",
+      "edition": "2026-11-19",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208",
+      "checkedAt": "2026-12-22",
+      "checkedExcerpt": "Розмітка 1.20 позначає наближення до поперечної розмітки 1.13.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "34.1.13",
+      "edition": "2026-11-19",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208",
+      "checkedAt": "2026-12-22",
+      "checkedExcerpt": "Розмітка 1.13 позначає місце, де водій має за потреби зупинитися та дати дорогу транспортним засобам, що рухаються перехрещуваною дорогою.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "34.1.21",
+      "edition": "2026-11-19",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208",
+      "checkedAt": "2026-12-22",
+      "checkedExcerpt": "Розмітка 1.21, напис STOP, позначає наближення до поперечної розмітки 1.12.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "34.1.12",
+      "edition": "2026-11-19",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208",
+      "checkedAt": "2026-12-22",
+      "checkedExcerpt": "Розмітка 1.12, стоп-лінія, позначає місце, де водій зупиняється за наявності знака 2.2 або заборонного сигналу світлофора чи регулювальника.",
+      "checkedBy": "agent"
+    }
+  ]
+}

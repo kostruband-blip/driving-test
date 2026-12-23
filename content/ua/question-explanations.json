@@ -34,21 +34,24 @@
           "reason": {
             "uk": "Неповний варіант: зменшення швидкості потрібне, але за необхідності водій має зупинитися.",
             "ru": "Неполный вариант: скорость нужно снизить, но при необходимости водитель должен остановиться."
-          }
+          },
+          "assessment": "incomplete"
         },
         {
           "option": 2,
           "reason": {
             "uk": "Надмірна вимога: зупинка потрібна не автоматично в кожному випадку, а коли це необхідно для безпеки дітей.",
             "ru": "Чрезмерное требование: остановка нужна не автоматически в каждом случае, а когда это необходимо для безопасности детей."
-          }
+          },
+          "assessment": "incorrect"
         },
         {
           "option": 3,
           "reason": {
             "uk": "Найповніший варіант, якщо ситуація підпадає під пункт 18.9: швидкість зменшують, а зупиняються за потреби.",
             "ru": "Самый полный вариант, если ситуация подпадает под пункт 18.9: скорость снижают, а останавливаются при необходимости."
-          }
+          },
+          "assessment": "correct"
         }
       ],
       "references": [
@@ -152,6 +155,10 @@
         "rightsStatus": "unresolved",
         "checker": "agent",
         "checkedAt": "2026-12-22"
+      },
+      "answerSnapshot": {
+        "option": 3,
+        "text": "Зменшити швидкість, а в разі потреби зупинитися, щоб уникнути наїзду на дітей."
       }
     },
     {
@@ -186,27 +193,30 @@
           "reason": {
             "uk": "Це номер дороги чи маршруту; такого значення для 1.31 немає.",
             "ru": "Это номер дороги или маршрута; такого значения у 1.31 нет."
-          }
+          },
+          "assessment": "incorrect"
         },
         {
           "option": 2,
           "reason": {
             "uk": "Розмітка 1.31 дублює саме знак максимальної, а не рекомендованої швидкості.",
             "ru": "Разметка 1.31 дублирует именно знак максимальной, а не рекомендуемой скорости."
-          }
+          },
+          "assessment": "incorrect"
         },
         {
           "option": 3,
           "reason": {
             "uk": "Відповідає пункту 34 ПДР: 1.31 дублює знак 3.29, який задає максимальну швидкість.",
             "ru": "Соответствует пункту 34 ПДД: 1.31 дублирует знак 3.29, задающий максимальную скорость."
-          }
+          },
+          "assessment": "correct"
         }
       ],
       "references": [
         {
           "sourceId": "ua:src:pdr-1306",
-          "point": "34, горизонтальна розмітка 1.31",
+          "point": "34.1.31",
           "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
         }
       ],
@@ -216,7 +226,7 @@
           "references": [
             {
               "sourceId": "ua:src:pdr-1306",
-              "point": "34, горизонтальна розмітка 1.31",
+              "point": "34.1.31",
               "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
             }
           ]
@@ -226,7 +236,7 @@
           "references": [
             {
               "sourceId": "ua:src:pdr-1306",
-              "point": "34, горизонтальна розмітка 1.31",
+              "point": "34.1.31",
               "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
             }
           ]
@@ -236,7 +246,7 @@
           "references": [
             {
               "sourceId": "ua:src:pdr-1306",
-              "point": "34, горизонтальна розмітка 1.31",
+              "point": "34.1.31",
               "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
             }
           ]
@@ -246,7 +256,7 @@
           "references": [
             {
               "sourceId": "ua:src:pdr-1306",
-              "point": "34, горизонтальна розмітка 1.31",
+              "point": "34.1.31",
               "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
             }
           ]
@@ -256,7 +266,7 @@
           "references": [
             {
               "sourceId": "ua:src:pdr-1306",
-              "point": "34, горизонтальна розмітка 1.31",
+              "point": "34.1.31",
               "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
             }
           ]
@@ -266,7 +276,7 @@
           "references": [
             {
               "sourceId": "ua:src:pdr-1306",
-              "point": "34, горизонтальна розмітка 1.31",
+              "point": "34.1.31",
               "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
             }
           ]
@@ -276,7 +286,7 @@
           "references": [
             {
               "sourceId": "ua:src:pdr-1306",
-              "point": "34, горизонтальна розмітка 1.31",
+              "point": "34.1.31",
               "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
             }
           ]
@@ -286,7 +296,7 @@
           "references": [
             {
               "sourceId": "ua:src:pdr-1306",
-              "point": "34, горизонтальна розмітка 1.31",
+              "point": "34.1.31",
               "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
             }
           ]
@@ -304,6 +314,10 @@
         "rightsStatus": "unresolved",
         "checker": "agent",
         "checkedAt": "2026-12-22"
+      },
+      "answerSnapshot": {
+        "option": 3,
+        "text": "Дозволену максимальну швидкість руху на цій ділянці дороги, дублюючи дорожній знак «Обмеження максимальної швидкості»."
       }
     },
     {
@@ -336,29 +350,32 @@
         {
           "option": 1,
           "reason": {
-            "uk": "2.2.1 не устанавливает запрет стоянки.",
-            "ru": "2.2.1 не устанавливает запрет стоянки."
-          }
+            "uk": "Це правильний варіант: він точно передає зміст розмітки 2.2.1 — нижній край прогону штучної споруди або конструкції тунелю за просвіту 5 м чи менше.",
+            "ru": "Это правильный вариант: он точно передаёт смысл разметки 2.2.1 — нижний край пролёта искусственного сооружения или конструкции тоннеля при просвете 5 м или меньше."
+          },
+          "assessment": "correct"
         },
         {
           "option": 2,
           "reason": {
-            "uk": "Разметка 2.2.1 описывает нижний край конструкции, а не освещение тоннеля.",
-            "ru": "Разметка 2.2.1 описывает нижний край конструкции, а не освещение тоннеля."
-          }
+            "uk": "Неправильно: значення 2.2.1 визначається висотою просвіту, а не тим, освітлений тунель чи ні.",
+            "ru": "Неверно: значение 2.2.1 определяется высотой просвета, а не тем, освещён тоннель или нет."
+          },
+          "assessment": "incorrect"
         },
         {
           "option": 3,
           "reason": {
-            "uk": "Вариант слишком широк: значение 2.2.1 прямо ограничено нижним краем прогонов при указанном просвете.",
-            "ru": "Вариант слишком широк: значение 2.2.1 прямо ограничено нижним краем пролётов при указанном просвете."
-          }
+            "uk": "Неправильно: це надто широке узагальнення. Розмітка 2.2.1 має конкретне значення для нижнього краю прогону за просвіту не більше 5 м.",
+            "ru": "Неверно: это чрезмерно широкое обобщение. Разметка 2.2.1 имеет конкретное значение для нижнего края пролёта при просвете не более 5 м."
+          },
+          "assessment": "incorrect"
         }
       ],
       "references": [
         {
           "sourceId": "ua:src:pdr-1306",
-          "point": "34, вертикальна розмітка 2.2.1",
+          "point": "34.2.2.1",
           "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
         }
       ],
@@ -368,7 +385,7 @@
           "references": [
             {
               "sourceId": "ua:src:pdr-1306",
-              "point": "34, вертикальна розмітка 2.2.1",
+              "point": "34.2.2.1",
               "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
             }
           ]
@@ -378,7 +395,7 @@
           "references": [
             {
               "sourceId": "ua:src:pdr-1306",
-              "point": "34, вертикальна розмітка 2.2.1",
+              "point": "34.2.2.1",
               "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
             }
           ]
@@ -388,7 +405,7 @@
           "references": [
             {
               "sourceId": "ua:src:pdr-1306",
-              "point": "34, вертикальна розмітка 2.2.1",
+              "point": "34.2.2.1",
               "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
             }
           ]
@@ -398,7 +415,7 @@
           "references": [
             {
               "sourceId": "ua:src:pdr-1306",
-              "point": "34, вертикальна розмітка 2.2.1",
+              "point": "34.2.2.1",
               "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
             }
           ]
@@ -408,7 +425,7 @@
           "references": [
             {
               "sourceId": "ua:src:pdr-1306",
-              "point": "34, вертикальна розмітка 2.2.1",
+              "point": "34.2.2.1",
               "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
             }
           ]
@@ -418,7 +435,7 @@
           "references": [
             {
               "sourceId": "ua:src:pdr-1306",
-              "point": "34, вертикальна розмітка 2.2.1",
+              "point": "34.2.2.1",
               "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
             }
           ]
@@ -428,7 +445,7 @@
           "references": [
             {
               "sourceId": "ua:src:pdr-1306",
-              "point": "34, вертикальна розмітка 2.2.1",
+              "point": "34.2.2.1",
               "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
             }
           ]
@@ -438,7 +455,7 @@
           "references": [
             {
               "sourceId": "ua:src:pdr-1306",
-              "point": "34, вертикальна розмітка 2.2.1",
+              "point": "34.2.2.1",
               "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
             }
           ]
@@ -456,6 +473,10 @@
         "rightsStatus": "unresolved",
         "checker": "agent",
         "checkedAt": "2026-12-22"
+      },
+      "answerSnapshot": {
+        "option": 1,
+        "text": "Нижній край прогону штучної споруди, конструкції тунелів, якщо відстань від нього до поверхні дорожнього покриття становить 5 м або менше."
       }
     },
     {
@@ -490,27 +511,35 @@
           "reason": {
             "uk": "Трикутник означає попередження, але не сам по собі «небезпечну ділянку» без уточнення.",
             "ru": "Треугольник обозначает предупреждение, но сам по себе не означает любую «опасную дорогу»."
-          }
+          },
+          "assessment": "incorrect"
         },
         {
           "option": 2,
           "reason": {
             "uk": "Це правильний зміст розмітки 1.20.",
             "ru": "Это верное значение разметки 1.20."
-          }
+          },
+          "assessment": "correct"
         },
         {
           "option": 3,
           "reason": {
             "uk": "Місце зупинки позначає поперечна 1.13 або 1.12 залежно від вимоги; трикутник 1.20 попереджає про наближення.",
             "ru": "Место остановки обозначает поперечная 1.13 или 1.12 в зависимости от требования; треугольник 1.20 предупреждает о приближении."
-          }
+          },
+          "assessment": "incorrect"
         }
       ],
       "references": [
         {
           "sourceId": "ua:src:pdr-1306",
-          "point": "34, горизонтальна розмітка 1.20; 1.13",
+          "point": "34.1.20",
+          "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
+        },
+        {
+          "sourceId": "ua:src:pdr-1306",
+          "point": "34.1.13",
           "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
         }
       ],
@@ -520,7 +549,12 @@
           "references": [
             {
               "sourceId": "ua:src:pdr-1306",
-              "point": "34, горизонтальна розмітка 1.20; 1.13",
+              "point": "34.1.20",
+              "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
+            },
+            {
+              "sourceId": "ua:src:pdr-1306",
+              "point": "34.1.13",
               "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
             }
           ]
@@ -530,7 +564,12 @@
           "references": [
             {
               "sourceId": "ua:src:pdr-1306",
-              "point": "34, горизонтальна розмітка 1.20; 1.13",
+              "point": "34.1.20",
+              "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
+            },
+            {
+              "sourceId": "ua:src:pdr-1306",
+              "point": "34.1.13",
               "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
             }
           ]
@@ -540,7 +579,12 @@
           "references": [
             {
               "sourceId": "ua:src:pdr-1306",
-              "point": "34, горизонтальна розмітка 1.20; 1.13",
+              "point": "34.1.20",
+              "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
+            },
+            {
+              "sourceId": "ua:src:pdr-1306",
+              "point": "34.1.13",
               "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
             }
           ]
@@ -550,7 +594,12 @@
           "references": [
             {
               "sourceId": "ua:src:pdr-1306",
-              "point": "34, горизонтальна розмітка 1.20; 1.13",
+              "point": "34.1.20",
+              "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
+            },
+            {
+              "sourceId": "ua:src:pdr-1306",
+              "point": "34.1.13",
               "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
             }
           ]
@@ -560,7 +609,12 @@
           "references": [
             {
               "sourceId": "ua:src:pdr-1306",
-              "point": "34, горизонтальна розмітка 1.20; 1.13",
+              "point": "34.1.20",
+              "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
+            },
+            {
+              "sourceId": "ua:src:pdr-1306",
+              "point": "34.1.13",
               "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
             }
           ]
@@ -570,7 +624,12 @@
           "references": [
             {
               "sourceId": "ua:src:pdr-1306",
-              "point": "34, горизонтальна розмітка 1.20; 1.13",
+              "point": "34.1.20",
+              "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
+            },
+            {
+              "sourceId": "ua:src:pdr-1306",
+              "point": "34.1.13",
               "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
             }
           ]
@@ -580,7 +639,12 @@
           "references": [
             {
               "sourceId": "ua:src:pdr-1306",
-              "point": "34, горизонтальна розмітка 1.20; 1.13",
+              "point": "34.1.20",
+              "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
+            },
+            {
+              "sourceId": "ua:src:pdr-1306",
+              "point": "34.1.13",
               "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
             }
           ]
@@ -590,7 +654,12 @@
           "references": [
             {
               "sourceId": "ua:src:pdr-1306",
-              "point": "34, горизонтальна розмітка 1.20; 1.13",
+              "point": "34.1.20",
+              "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
+            },
+            {
+              "sourceId": "ua:src:pdr-1306",
+              "point": "34.1.13",
               "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
             }
           ]
@@ -608,6 +677,10 @@
         "rightsStatus": "unresolved",
         "checker": "agent",
         "checkedAt": "2026-12-22"
+      },
+      "answerSnapshot": {
+        "option": 2,
+        "text": "Попереджає про наближення до дорожньої розмітки, перед якою водій повинен у разі потреби зупинитися і дати дорогу транспортним засобам, які рухаються по дорозі, що перетинається."
       }
     },
     {
@@ -625,8 +698,8 @@
         "ru": "Пункт 34 ПДД определяет надпись STOP как 1.21: она обозначает приближение к поперечной разметке 1.12. Остановиться нужно именно там, где этого требует знак, сигнал светофора или регулировщик, а не только из-за слова на покрытии."
       },
       "visualAnalysis": {
-        "uk": "До питання не додано ілюстрації. Візуального сценарію для аналізу немає; звірено лише текст варіантів у вихідному PDF.",
-        "ru": "К вопросу не приложена иллюстрация. Визуального сценария для анализа нет; в исходном PDF сопоставлен только текст вариантов."
+        "uk": "До питання не додано ілюстрації. Візуального сценарію для аналізу немає; у вихідному PDF перевірено текст питання та варіантів.",
+        "ru": "К вопросу не приложена иллюстрация. Визуального сценария для анализа нет; в исходном PDF сверены текст вопроса и варианты."
       },
       "practicalExample": {
         "uk": "Після напису уважно шукайте поперечну лінію та виконуйте вимогу зупинки, якщо її задає знак або сигнал.",
@@ -642,27 +715,35 @@
           "reason": {
             "uk": "Напис не позначає регульоване перехрестя як таке.",
             "ru": "Надпись не обозначает регулируемый перекрёсток как таковой."
-          }
+          },
+          "assessment": "incorrect"
         },
         {
           "option": 2,
           "reason": {
             "uk": "Це правильне значення розмітки 1.21.",
             "ru": "Это верное значение разметки 1.21."
-          }
+          },
+          "assessment": "correct"
         },
         {
           "option": 3,
           "reason": {
             "uk": "Наближення до знака «Дати дорогу» не є визначенням розмітки 1.21.",
             "ru": "Приближение к знаку «Уступите дорогу» не является определением разметки 1.21."
-          }
+          },
+          "assessment": "incorrect"
         }
       ],
       "references": [
         {
           "sourceId": "ua:src:pdr-1306",
-          "point": "34, горизонтальна розмітка 1.21",
+          "point": "34.1.21",
+          "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
+        },
+        {
+          "sourceId": "ua:src:pdr-1306",
+          "point": "34.1.12",
           "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
         }
       ],
@@ -672,7 +753,12 @@
           "references": [
             {
               "sourceId": "ua:src:pdr-1306",
-              "point": "34, горизонтальна розмітка 1.21",
+              "point": "34.1.21",
+              "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
+            },
+            {
+              "sourceId": "ua:src:pdr-1306",
+              "point": "34.1.12",
               "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
             }
           ]
@@ -682,7 +768,12 @@
           "references": [
             {
               "sourceId": "ua:src:pdr-1306",
-              "point": "34, горизонтальна розмітка 1.21",
+              "point": "34.1.21",
+              "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
+            },
+            {
+              "sourceId": "ua:src:pdr-1306",
+              "point": "34.1.12",
               "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
             }
           ]
@@ -692,7 +783,12 @@
           "references": [
             {
               "sourceId": "ua:src:pdr-1306",
-              "point": "34, горизонтальна розмітка 1.21",
+              "point": "34.1.21",
+              "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
+            },
+            {
+              "sourceId": "ua:src:pdr-1306",
+              "point": "34.1.12",
               "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
             }
           ]
@@ -702,7 +798,12 @@
           "references": [
             {
               "sourceId": "ua:src:pdr-1306",
-              "point": "34, горизонтальна розмітка 1.21",
+              "point": "34.1.21",
+              "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
+            },
+            {
+              "sourceId": "ua:src:pdr-1306",
+              "point": "34.1.12",
               "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
             }
           ]
@@ -712,7 +813,12 @@
           "references": [
             {
               "sourceId": "ua:src:pdr-1306",
-              "point": "34, горизонтальна розмітка 1.21",
+              "point": "34.1.21",
+              "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
+            },
+            {
+              "sourceId": "ua:src:pdr-1306",
+              "point": "34.1.12",
               "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
             }
           ]
@@ -722,7 +828,12 @@
           "references": [
             {
               "sourceId": "ua:src:pdr-1306",
-              "point": "34, горизонтальна розмітка 1.21",
+              "point": "34.1.21",
+              "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
+            },
+            {
+              "sourceId": "ua:src:pdr-1306",
+              "point": "34.1.12",
               "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
             }
           ]
@@ -732,7 +843,12 @@
           "references": [
             {
               "sourceId": "ua:src:pdr-1306",
-              "point": "34, горизонтальна розмітка 1.21",
+              "point": "34.1.21",
+              "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
+            },
+            {
+              "sourceId": "ua:src:pdr-1306",
+              "point": "34.1.12",
               "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
             }
           ]
@@ -742,7 +858,12 @@
           "references": [
             {
               "sourceId": "ua:src:pdr-1306",
-              "point": "34, горизонтальна розмітка 1.21",
+              "point": "34.1.21",
+              "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
+            },
+            {
+              "sourceId": "ua:src:pdr-1306",
+              "point": "34.1.12",
               "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
             }
           ]
@@ -758,6 +879,10 @@
         "rightsStatus": "not_applicable",
         "checker": "agent",
         "checkedAt": "2026-12-22"
+      },
+      "answerSnapshot": {
+        "option": 2,
+        "text": "Наближення до поперечної розмітки 1.12 (стоп-лінія)."
       }
     }
   ]
