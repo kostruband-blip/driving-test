@@ -19,6 +19,8 @@ export default defineConfig({
     baseURL: "http://localhost:4173",
     locale: "uk-UA",
     trace: "retain-on-failure",
+    // Colours are measured by the accessibility checks: a button caught halfway through its fade fails them.
+    contextOptions: { reducedMotion: "reduce" },
     ...(executablePath ? { launchOptions: { executablePath } } : {}),
   },
   projects: [
