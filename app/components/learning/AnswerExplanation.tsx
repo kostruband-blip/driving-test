@@ -24,6 +24,8 @@ export function AnswerExplanation({ question, chosen, explanation, note, officia
   const id = `explanation-${question.id}`;
   const reasonOf = (option: number) => explanation?.optionReasons.find((item) => item.option === option)?.reason[locale];
   const others = explanation?.optionReasons.filter((item) => item.option !== chosen && item.option !== question.answer) ?? [];
+  // A note says that the official key differs from the law or is disputed, so the key is not called correct.
+  const keyLabel = note ? t.quiz.examReason : t.quiz.correctReason;
   // The public build carries no drafts; the label is for the private build with drafts.
   const draft = <p className={styles.draft}>{t.quiz.draftLabel}</p>;
   return (
@@ -44,7 +46,7 @@ export function AnswerExplanation({ question, chosen, explanation, note, officia
             {explanation.state === "published" || explanation.state === "approved" ? null : draft}
             <p><strong>{explanation.shortConclusion[locale]}</strong></p>
             {chosen !== undefined && chosen !== question.answer ? <p><strong>{t.quiz.selectedReason} ({chosen}):</strong> {reasonOf(chosen)}</p> : null}
-            <p><strong>{t.quiz.correctReason} ({question.answer}):</strong> {reasonOf(question.answer)}</p>
+            <p><strong>{keyLabel} ({question.answer}):</strong> {reasonOf(question.answer)}</p>
             <p>{explanation.explanation[locale]}</p>
             <p><strong>{t.quiz.commonMistake}:</strong> {explanation.commonMistake[locale]}</p>
             <p><strong>{t.quiz.practicalExample}:</strong> {explanation.practicalExample[locale]}</p>

@@ -62,7 +62,7 @@ describe("repository content", () => {
     // No draft reaches a learner.
     const ids = all.map((question) => question.id);
     const explanations = Object.values(await staticContent.getQuestionExplanations(UA_B, ids));
-    expect(explanations).toHaveLength(40);
+    expect(explanations).toHaveLength(45);
     expect(explanations.filter((item) => item.state !== "approved" && item.state !== "published")).toEqual([]);
     expect(Object.values(await staticContent.getQuestionNotes(UA_B, ids)).filter((item) => item.state !== "approved" && item.state !== "published")).toEqual([]);
     expect(readdirSync("public/media/ua/q")).toHaveLength(pictures.size);
