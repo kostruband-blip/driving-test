@@ -1,35 +1,123 @@
-import { ClipboardCheck, History, Info, ShieldAlert } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { Clock3, Info, ShieldAlert } from "lucide-react";
 
+import { staticContent } from "@/data/static-content";
+import type { Question } from "@/domain/content/schema";
+import { answerExamRun, createExamRun, finishExamRun, remainingExamSeconds, type ExamRun, flattenQuestionSets } from "@/domain/exam/run";
 import { Button, ButtonLink } from "~/components/ui/Button";
 import { Card } from "~/components/ui/Card";
 import { ExternalLink } from "~/components/ui/ExternalLink";
 import { PageHeader } from "~/components/ui/PageHeader";
-import { EmptyState } from "~/components/ui/States";
+import { LoadingState } from "~/components/ui/States";
+import { AnswerOption } from "~/components/learning/AnswerOption";
+import { QuestionCard } from "~/components/learning/QuestionCard";
 import { useI18n } from "~/i18n/context";
 import { formatDate } from "~/i18n/index";
+import { repositories } from "~/state/app-state";
 import { useScope, useScopeLinks } from "~/state/scope-context";
 import styles from "./exam.module.css";
 
-/** Exam conditions come only from the sourced profile of the jurisdiction. */
+const assetUrl = (path: string) => `${import.meta.env.BASE_URL}${path}`;
+
 export default function Exam() {
   const { locale, t } = useI18n();
-  const { content, jurisdiction, category } = useScope();
+  const { scope, content, jurisdiction, category } = useScope();
   const { to, home } = useScopeLinks();
   const profile = content.examProfile;
+  const [sets, setSets] = useState<Awaited<ReturnType<typeof staticContent.getQuestionSets>> | null>(null);
+  const [run, setRun] = useState<ExamRun | null>(null);
+  const [position, setPosition] = useState(0);
+  const [remaining, setRemaining] = useState(0);
+  const [saveError, setSaveError] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    void Promise.all([staticContent.getQuestionSets(scope), repositories.examRuns.load(scope)]).then(([loadedSets, saved]) => {
+      if (!active) return;
+      setSets(loadedSets);
+      setRun(saved.value);
+      if (saved.value) {
+        setPosition(Math.max(0, saved.value.items.findIndex((item) => item.selectedOption === undefined)));
+        setRemaining(remainingExamSeconds(saved.value, new Date()));
+      }
+    });
+    return () => { active = false; };
+  }, [scope.jurisdictionId, scope.categoryCode]);
+
+  const questionById = useMemo(() => new Map((sets ?? []).flatMap((set) => set.questions.map((question) => [question.id, question] as const))), [sets]);
+  const sources = content.sources.filter((source) => profile?.sourceIds.includes(source.id));
+  const currentItem = run?.status === "active" ? run.items[position] : undefined;
+  const currentQuestion: Question | undefined = currentItem ? questionById.get(currentItem.questionId) : undefined;
+
+  useEffect(() => {
+    if (!run || run.status !== "active") return;
+    const timer = window.setInterval(() => {
+      const seconds = remainingExamSeconds(run, new Date());
+      setRemaining(seconds);
+      if (seconds === 0) {
+        const expired = finishExamRun(run, new Date(), "time");
+        setRun(expired);
+        void repositories.examRuns.save(scope, expired).catch(() => setSaveError(true));
+      }
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [run, scope]);
+
+  const persist = async (next: ExamRun) => {
+    setRun(next);
+    try {
+      await repositories.examRuns.save(scope, next);
+      setSaveError(false);
+    } catch {
+      setSaveError(true);
+    }
+  };
+
+  const start = async () => {
+    if (!sets || !profile) return;
+    const pool = flattenQuestionSets(sets, scope.jurisdictionId, scope.categoryCode);
+    try {
+      const next = createExamRun(pool, {
+        id: crypto.randomUUID(),
+        jurisdictionId: scope.jurisdictionId,
+        categoryCode: scope.categoryCode,
+        questionCount: profile.questionCount,
+        timeLimitSec: profile.timeLimitSec,
+        maxMistakes: profile.pass.kind === "maxMistakes" ? profile.pass.max : profile.questionCount - profile.pass.min,
+        now: new Date(),
+      });
+      setPosition(0);
+      await persist(next);
+    } catch {
+      setSaveError(true);
+    }
+  };
+
+  const choose = async (displayOption: number) => {
+    if (!run || !currentQuestion || !currentItem) return;
+    if (!currentItem.optionOrder[displayOption - 1]) return;
+    await persist(answerExamRun(run, currentQuestion, displayOption, new Date()));
+  };
+
+  const finish = async () => {
+    if (!run) return;
+    await persist(finishExamRun(run, new Date()));
+  };
+
+  if (sets === null) {
+    return <LoadingState label={t.exam.loading} />;
+  }
 
   const rows: [string, string][] = [];
   if (profile) {
     rows.push([t.exam.questions, String(profile.questionCount)]);
     rows.push([t.exam.time, t.exam.minutes(Math.round(profile.timeLimitSec / 60))]);
     rows.push([t.exam.options, t.exam.optionsValue(profile.options.min, profile.options.max)]);
-    if (profile.pass.kind === "maxMistakes") {
-      rows.push([t.exam.mistakes, t.exam.mistakesValue(profile.pass.max)]);
-      if (profile.pass.unansweredAtTimeout === "fail") rows.push([t.exam.unanswered, t.exam.unansweredFail]);
+    if (profile.pass.kind === "maxMistakes") rows.push([t.exam.mistakes, t.exam.mistakesValue(profile.pass.max)]);
+    if (profile.composition?.groups) {
+      rows.push(...profile.composition.groups.map(({ group, count }) => [t.exam.groups[group], String(count)] as [string, string]));
     }
-    if (profile.options.shuffle) rows.push([t.exam.order, t.exam.orderRandom]);
-    if (profile.retakeAfterDays) rows.push([t.exam.retake, t.exam.retakeValue(profile.retakeAfterDays)]);
   }
-  const sources = content.sources.filter((source) => profile?.sourceIds.includes(source.id));
 
   return (
     <div className="stack">
@@ -42,79 +130,78 @@ export default function Exam() {
         <ShieldAlert size={22} aria-hidden />
         <p>{t.exam.lead}</p>
       </div>
+      <p className="muted">{t.exam.compositionUnverified}</p>
+      {profile?.status !== "published" ? (
+        <p className={styles.verification}><Info size={18} aria-hidden />{t.exam.verified(formatDate(profile?.verifiedAt ?? "2026-12-22"))}</p>
+      ) : null}
+      {saveError ? <p role="alert" className="error-text">{t.exam.saveError}</p> : null}
 
-      {!profile ? (
-        <EmptyState icon={ClipboardCheck} title={t.exam.noProfileTitle}>
-          <p>{t.exam.noProfileText}</p>
-        </EmptyState>
+      {run?.status === "completed" ? (
+        <Card>
+          <h2>{run.result?.passed ? t.exam.passed : t.exam.failed}</h2>
+          <p>{t.exam.resultCorrect(run.result?.correct ?? 0)}</p>
+          <p>{t.exam.resultMistakes(run.result?.mistakes ?? 0)}</p>
+          <p>{t.exam.resultUnanswered(run.result?.unanswered ?? 0)}</p>
+          <div className="actions">
+            <Button onClick={() => { void start(); }}>{t.exam.newRun}</Button>
+            <ButtonLink variant="secondary" to={to("results")}>{t.exam.history}</ButtonLink>
+          </div>
+        </Card>
+      ) : run?.status === "active" && currentItem && currentQuestion ? (
+        <div className="stack-s">
+          <Card>
+            <p><Clock3 size={16} aria-hidden /> {t.exam.timeRemaining}: {Math.floor(remaining / 60)}:{String(remaining % 60).padStart(2, "0")}</p>
+            <p>{t.exam.questionCounter(position + 1, run.items.length)} · {t.exam.unansweredCount(run.items.filter((item) => item.selectedOption === undefined).length)}</p>
+          </Card>
+          <QuestionCard
+            counter={t.exam.questionCounter(position + 1, run.items.length)}
+            meta={t.quiz.reference(currentQuestion.section, currentQuestion.number)}
+            text={currentQuestion.text}
+            textLang={jurisdiction.contentLanguage}
+            optionsLabel={t.quiz.options}
+            media={currentQuestion.images.length ? <div className={styles.pictures}>{currentQuestion.images.map((image) => <img key={image.src} src={assetUrl(image.src)} width={image.width} height={image.height} alt={t.quiz.pictureAlt} />)}</div> : null}
+            footer={<div className="actions">
+              <Button variant="secondary" disabled={position === 0} onClick={() => setPosition((value) => Math.max(0, value - 1))}>{t.exam.previous}</Button>
+              <Button variant="secondary" disabled={position === run.items.length - 1} onClick={() => setPosition((value) => Math.min(run.items.length - 1, value + 1))}>{t.exam.next}</Button>
+              <Button onClick={() => { void finish(); }}>{t.exam.finish}</Button>
+              <ButtonLink variant="ghost" to={to("results")}>{t.exam.history}</ButtonLink>
+            </div>}
+          >
+            {currentItem.optionOrder.map((sourceOption, displayIndex) => (
+              <AnswerOption
+                key={`${currentQuestion.id}-exam-${displayIndex}`}
+                number={displayIndex + 1}
+                label={currentQuestion.options[sourceOption - 1]!}
+                lang={jurisdiction.contentLanguage}
+                state={currentItem.selectedOption === sourceOption ? "selected" : "idle"}
+                onSelect={() => { void choose(displayIndex + 1); }}
+              />
+            ))}
+          </QuestionCard>
+          <nav className={styles.questionNav} aria-label={t.exam.questionList}>
+            {run.items.map((item, index) => (
+              <Button key={item.questionId} variant={index === position ? "primary" : item.selectedOption === undefined ? "secondary" : "ghost"} onClick={() => setPosition(index)} aria-current={index === position ? "step" : undefined}>{index + 1}</Button>
+            ))}
+          </nav>
+        </div>
       ) : (
         <>
           <div className={styles.columns}>
             <Card>
               <h2 className={styles.heading}>{t.exam.params}</h2>
-              <dl className={styles.params}>
-                {rows.map(([name, value]) => (
-                  <div key={name}>
-                    <dt>{name}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                ))}
-              </dl>
+              <dl className={styles.params}>{rows.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
             </Card>
             <Card>
-              {profile.composition ? (
-                <>
-                  <h2 className={styles.heading}>{t.exam.composition}</h2>
-                  <ul className={styles.composition}>
-                    {profile.composition.groups.map(({ group, count }) => (
-                      <li key={group}>
-                        <span className={styles.count}>{count}</span>
-                        {t.exam.groups[group]}
-                      </li>
-                    ))}
-                  </ul>
-                  {profile.composition.mappingStatus === "unverified" ? (
-                    <p className="muted small">{t.exam.mappingNote}</p>
-                  ) : null}
-                </>
-              ) : null}
-              <h3 className={styles.sourcesTitle}>{t.exam.sources}</h3>
-              <ul className={styles.sources}>
-                {sources.map((source) => (
-                  <li key={source.id}>
-                    <ExternalLink href={source.url} lang="uk">
-                      {source.title}
-                    </ExternalLink>
-                  </li>
-                ))}
-              </ul>
+              <h2 className={styles.heading}>{t.exam.sources}</h2>
+              <ul className={styles.sources}>{sources.map((source) => <li key={source.id}><ExternalLink href={source.url} lang="uk">{source.title}</ExternalLink></li>)}</ul>
             </Card>
           </div>
-          {profile.status !== "published" ? (
-            <p className={styles.verification}>
-              <Info size={18} aria-hidden />
-              {t.exam.verified(formatDate(profile.verifiedAt))}
-            </p>
-          ) : null}
+          <div className={styles.start}>
+            {profile ? <Button size="lg" onClick={() => { void start(); }}>{t.exam.startSimulation}</Button> : null}
+            <ButtonLink variant="ghost" to={to("results")}>{t.exam.history}</ButtonLink>
+          </div>
         </>
       )}
-
-      <div className={styles.start}>
-        {profile ? (
-          <>
-            {/* The exam engine is stage D: the button is visibly unavailable and says why. */}
-            <Button size="lg" disabled aria-describedby="exam-start-note">
-              {t.exam.start}
-            </Button>
-            <p id="exam-start-note" className="muted small">
-              {t.exam.startUnavailable}
-            </p>
-          </>
-        ) : null}
-        <ButtonLink variant="ghost" to={to("results")} icon={<History size={18} aria-hidden />}>
-          {t.exam.history}
-        </ButtonLink>
-      </div>
     </div>
   );
 }

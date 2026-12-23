@@ -1,4 +1,5 @@
 import { Card } from "~/components/ui/Card";
+import { ButtonLink } from "~/components/ui/Button";
 import { ExternalLink } from "~/components/ui/ExternalLink";
 import { PageHeader } from "~/components/ui/PageHeader";
 import { EmptyState } from "~/components/ui/States";
@@ -33,6 +34,11 @@ export default function Markings() {
           ))}
         </ul>
       )}
+      {content.markingGroups.length > 0 ? (
+        <div className="actions">
+          <ButtonLink to={to("practice/topics/pdr-34")}>{t.markings.practice}</ButtonLink>
+        </div>
+      ) : null}
     </div>
   );
 }

@@ -12,7 +12,7 @@ export const reviewStateSchema = z.enum([
 ]);
 
 export const questionReviewSchema = z.object({
-  questionId: z.string().regex(/^ua:q:\d+(?:\.\d+)?:\d+$/),
+  questionId: z.string().regex(/^ua:q:\d+(?:\.\d+)?-\d+$/),
   state: reviewStateSchema,
   reviewedAt: isoDateSchema.optional(),
   reviewer: z.string().min(1).optional(),
@@ -39,7 +39,7 @@ export const reviewLayerSchema = z.object({
 
 export const correctionSchema = z.object({
   id: z.string().min(1),
-  questionId: z.string().regex(/^ua:q:\d+(?:\.\d+)?:\d+$/),
+  questionId: z.string().regex(/^ua:q:\d+(?:\.\d+)?-\d+$/),
   field: z.enum(["text", "option", "answer", "image", "explanation"]),
   /** SHA-256 of the untouched imported question snapshot to which this patch applies. */
   baseContentHash: z.string().regex(/^[a-f0-9]{64}$/),
@@ -69,7 +69,7 @@ export const correctionsLayerSchema = z.object({
 });
 
 export const languageVersionSchema = z.object({
-  questionId: z.string().regex(/^ua:q:\d+(?:\.\d+)?:\d+$/),
+  questionId: z.string().regex(/^ua:q:\d+(?:\.\d+)?-\d+$/),
   language: z.string().regex(/^[a-z]{2,3}(?:-[A-Z]{2})?$/),
   version: z.number().int().positive(),
   translatedAt: isoDateSchema,

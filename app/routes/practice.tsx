@@ -6,15 +6,19 @@ import { FeatureCard } from "~/components/ui/FeatureCard";
 import { PageHeader } from "~/components/ui/PageHeader";
 import { useI18n } from "~/i18n/context";
 import { PRACTICE_MODES, featureById } from "~/navigation/features";
-import { useScopeLinks } from "~/state/scope-context";
+import { useScope, useScopeLinks } from "~/state/scope-context";
 import { useHashTarget } from "~/state/use-hydrated";
 
 export default function Practice() {
   const { t } = useI18n();
   const { to, home } = useScopeLinks();
+  const { content } = useScope();
   const isTarget = useHashTarget();
-  // Only modes that already have their own page are links.
-  const pages = { byTopic: to("practice/topics"), repeatErrors: to("errors") } as const;
+  const pages: Partial<Record<(typeof PRACTICE_MODES)[number], string>> = {
+    byTopic: to("practice/topics"),
+    ...(content.questions["ua:t:pdr-33"] ? { bySigns: to("practice/topics/pdr-33") } : {}),
+    repeatErrors: to("errors"),
+  };
 
   return (
     <div className="stack">
@@ -33,7 +37,7 @@ export default function Practice() {
                 description={t.features[id].description}
                 badge={<StatusBadge status={featureById(id).status} />}
                 highlighted={isTarget(id)}
-                to={id === "byTopic" || id === "repeatErrors" ? pages[id] : undefined}
+                to={pages[id]}
               />
             </li>
           ))}

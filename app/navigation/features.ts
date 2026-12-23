@@ -57,10 +57,10 @@ export const FEATURES: readonly Feature[] = [
 
   { id: "random", group: "practice", status: "planned", icon: Shuffle, section: "practice", anchor: "random" },
   { id: "byTopic", group: "practice", status: "ready", icon: ListChecks, section: "practice/topics" },
-  { id: "bySigns", group: "practice", status: "planned", icon: Signpost, section: "practice", anchor: "bySigns" },
+  { id: "bySigns", group: "practice", status: "preparing", icon: Signpost, section: "practice", anchor: "bySigns" },
   { id: "hard", group: "practice", status: "planned", icon: Flame, section: "practice", anchor: "hard" },
   { id: "intensive", group: "practice", status: "planned", icon: Target, section: "practice", anchor: "intensive" },
-  { id: "repeatErrors", group: "practice", status: "planned", icon: RotateCcw, section: "errors" },
+  { id: "repeatErrors", group: "practice", status: "ready", icon: RotateCcw, section: "errors" },
 
   { id: "fullExam", group: "exam", status: "planned", icon: ClipboardCheck, section: "exam" },
   { id: "categoryExam", group: "exam", status: "planned", icon: BookOpenCheck, section: "exam" },
@@ -68,12 +68,12 @@ export const FEATURES: readonly Feature[] = [
   { id: "results", group: "exam", status: "planned", icon: ListChecks, section: "results" },
   { id: "examHistory", group: "exam", status: "planned", icon: History, section: "results" },
 
-  { id: "intersections", group: "visual", status: "planned", icon: GitFork, section: "scenarios", anchor: "intersections" },
-  { id: "priorityCases", group: "visual", status: "planned", icon: MoveUpRight, section: "scenarios", anchor: "priorityCases" },
-  { id: "overtakingCases", group: "visual", status: "planned", icon: Route, section: "scenarios", anchor: "overtakingCases" },
-  { id: "hazards", group: "visual", status: "planned", icon: TriangleAlert, section: "scenarios", anchor: "hazards" },
-  { id: "diagrams", group: "visual", status: "planned", icon: SquareParking, section: "scenarios", anchor: "diagrams" },
-  { id: "walkthroughs", group: "visual", status: "planned", icon: Waypoints, section: "scenarios", anchor: "walkthroughs" },
+  { id: "intersections", group: "visual", status: "preparing", icon: GitFork, section: "scenarios", anchor: "intersections" },
+  { id: "priorityCases", group: "visual", status: "preparing", icon: MoveUpRight, section: "scenarios", anchor: "priorityCases" },
+  { id: "overtakingCases", group: "visual", status: "preparing", icon: Route, section: "scenarios", anchor: "overtakingCases" },
+  { id: "hazards", group: "visual", status: "preparing", icon: TriangleAlert, section: "scenarios", anchor: "hazards" },
+  { id: "diagrams", group: "visual", status: "preparing", icon: SquareParking, section: "scenarios", anchor: "diagrams" },
+  { id: "walkthroughs", group: "visual", status: "preparing", icon: Waypoints, section: "scenarios", anchor: "walkthroughs" },
 
   { id: "myProfile", group: "account", status: "planned", icon: CircleUser, global: true, section: "profile" },
   { id: "myProgress", group: "account", status: "ready", icon: ChartColumn, section: "progress" },

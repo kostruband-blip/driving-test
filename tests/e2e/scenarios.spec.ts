@@ -45,15 +45,15 @@ test("C: from a topic to practice and to the mistakes", async ({ page }) => {
   await expect(h1(page)).toContainText("помил");
 });
 
-test("D: the exam shows sourced conditions, an honest disabled start and the results page", async ({ page }) => {
+test("D: the exam shows its limits, starts a timed simulation and opens results", async ({ page }) => {
   await visit(page, "/uk/ua/b");
   await openSection(page, "Іспит");
   await expect(h1(page)).toHaveText("Пробний іспит");
   await expect(page.getByText("Україна · Категорія B", { exact: true })).toBeVisible();
   await expect(page.getByRole("definition").first()).toHaveText("20");
-  const start = page.getByRole("button", { name: "Почати пробний іспит" });
-  await expect(start).toBeDisabled();
-  await expect(start).toHaveAccessibleDescription(/Стане доступно/);
+  await expect(page.getByText(/офіційний розподіл питань за блоками/)).toBeVisible();
+  await page.getByRole("button", { name: "Почати тренувальну симуляцію" }).click();
+  await expect(page.getByText("Питання 1 з 20", { exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Результати та історія" }).click();
   await expect(page.getByRole("heading", { name: "Результатів ще немає" })).toBeVisible();
 });

@@ -3,6 +3,7 @@ import { Link } from "react-router";
 
 import { slugOf } from "@/domain/content/common";
 import { recentTopics } from "@/domain/progress/activity";
+import { isQuestionMastered } from "@/domain/progress/questions";
 import { ButtonLink } from "~/components/ui/Button";
 import { Card } from "~/components/ui/Card";
 import { PageHeader } from "~/components/ui/PageHeader";
@@ -10,7 +11,7 @@ import { ProgressCard } from "~/components/ui/ProgressCard";
 import { EmptyState, LoadingState } from "~/components/ui/States";
 import { useI18n } from "~/i18n/context";
 import { formatDate } from "~/i18n/index";
-import { useActivity } from "~/state/app-state";
+import { useActivity, useQuestionProgress } from "~/state/app-state";
 import { useScope, useScopeLinks } from "~/state/scope-context";
 import styles from "./progress.module.css";
 
@@ -20,12 +21,29 @@ export default function Progress() {
   const { scope, content, jurisdiction, category } = useScope();
   const { to, home } = useScopeLinks();
   const activity = useActivity(scope);
+  const questionProgress = useQuestionProgress(scope);
 
   const byId = new Map(content.topics.map((topic) => [topic.id, topic]));
   const recent = (activity ? recentTopics(activity) : []).flatMap((id) => {
     const topic = byId.get(id);
     return topic ? [{ topic, at: activity!.openedTopics[id]! }] : [];
   });
+  const records = questionProgress ? Object.values(questionProgress.questions) : [];
+  const attempts = records.reduce((sum, record) => sum + record.attempts, 0);
+  const correct = records.reduce((sum, record) => sum + record.correctAttempts, 0);
+  const masteredQuestions = records.filter(isQuestionMastered).length;
+  const reviewQuestions = records.filter((record) => record.incorrectAttempts > 0 && !isQuestionMastered(record)).length;
+  const masteredByTopic = new Map<string, number>();
+  for (const record of records) {
+    if (isQuestionMastered(record)) masteredByTopic.set(record.topicId, (masteredByTopic.get(record.topicId) ?? 0) + 1);
+  }
+  const masteredTopics = Object.entries(content.questions).filter(([topicId, questionSet]) =>
+    masteredByTopic.get(topicId) === questionSet.count,
+  ).length;
+  const weakTopics = [...new Set(records.filter((record) => record.incorrectAttempts > 0 && !isQuestionMastered(record)).map((record) => record.topicId))]
+    .map((topicId) => byId.get(topicId))
+    .filter((topic): topic is NonNullable<typeof topic> => Boolean(topic))
+    .slice(0, 5);
 
   return (
     <div className="stack">
@@ -34,7 +52,7 @@ export default function Progress() {
         lead={`${t.progress.lead} ${jurisdiction.countryName[locale]} · ${t.context.categoryName(category.code)}.`}
         crumbs={[home, { label: t.progress.title }]}
       />
-      {activity === null ? (
+      {activity === null || questionProgress === null ? (
         <LoadingState label={t.common.loading} />
       ) : recent.length === 0 ? (
         <EmptyState
@@ -68,7 +86,24 @@ export default function Progress() {
       )}
       <Card>
         <h2 className={styles.heading}>{t.progress.answers}</h2>
-        <p className="muted">{t.progress.answersEmpty}</p>
+        {attempts === 0 ? (
+          <p className="muted">{t.progress.answersEmpty}</p>
+        ) : (
+          <div className="stack-s">
+            <p>{t.progress.attempts(attempts)} · {t.progress.accuracy(correct, attempts)}</p>
+            <p>{t.progress.mastered(masteredQuestions)} · {t.progress.reviewQueue(reviewQuestions)}</p>
+            <p>{t.progress.masteredTopics(masteredTopics, content.topics.length)}</p>
+            {weakTopics.length > 0 ? (
+              <section aria-labelledby="weak-topics-title">
+                <h3 id="weak-topics-title">{t.progress.reviewWeakest}</h3>
+                <ul>
+                  {weakTopics.map((topic) => <li key={topic.id}>{topic.title[locale]}</li>)}
+                </ul>
+              </section>
+            ) : null}
+            {reviewQuestions > 0 ? <ButtonLink variant="secondary" to={to("errors")}>{t.progress.toErrors}</ButtonLink> : null}
+          </div>
+        )}
       </Card>
     </div>
   );

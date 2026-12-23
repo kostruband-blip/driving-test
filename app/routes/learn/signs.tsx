@@ -42,7 +42,7 @@ export default function Signs() {
             ))}
           </ul>
           <div className="actions">
-            <ButtonLink variant="secondary" to={to("practice#bySigns")} icon={<Target size={18} aria-hidden />}>
+            <ButtonLink variant="secondary" to={to("practice/topics/pdr-33")} icon={<Target size={18} aria-hidden />}>
               {t.signs.practice}
             </ButtonLink>
             {official ? <ExternalLink href={official}>{t.signs.official}</ExternalLink> : null}

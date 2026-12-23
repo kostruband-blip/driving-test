@@ -31,6 +31,7 @@ test("a question is graded at once and the next one follows", async ({ page }) =
   await wrong.click();
   await expect(wrong).toContainText("Ваша відповідь неправильна");
   await expect(right).toContainText("Правильна відповідь");
+  await expect(page.getByText("Перевірене пояснення до цього питання ще не підготовлено.")).toBeVisible();
   await expect(page.getByRole("status").filter({ hasText: "Неправильно" })).toHaveText(
     `Неправильно. Правильна відповідь — варіант ${first!.answer}.`,
   );
@@ -81,6 +82,25 @@ test("a whole topic can be answered, revisited from the list and started again",
   await page.getByRole("button", { name: "Почати спочатку" }).click();
   await expect(question(page, set[0]!.text)).toBeVisible();
   await expect(page.getByText("Ще немає відповідей")).toBeVisible();
+});
+
+test("answers persist locally and the error list clears only after two correct repeats", async ({ page }) => {
+  const first = questionsOf("pdr-12")[0]!;
+  await visit(page, "/uk/ua/b/practice/topics/pdr-12");
+  const wrongIndex = first.answer === 1 ? 1 : 0;
+  await options(page).nth(wrongIndex).click();
+  await visit(page, "/uk/ua/b/errors");
+  await expect(page.getByText("Питань для повторення: 1").first()).toBeVisible();
+  await page.getByRole("link", { name: "Повторити помилки теми" }).click();
+  await expect(question(page, first.text)).toBeVisible();
+  await options(page).nth(first.answer - 1).click();
+  // One correct answer is not enough to clear a previous mistake.
+  await page.getByRole("button", { name: "Почати спочатку" }).click();
+  await expect(question(page, first.text)).toBeVisible();
+  await options(page).nth(first.answer - 1).click();
+  await expect(page.getByText("У темі немає питань, які потребують повторення.")).toBeVisible();
+  await visit(page, "/uk/ua/b/errors");
+  await expect(page.getByText("Питань для повторення немає")).toBeVisible();
 });
 
 test("pictures load and a narrow screen never scrolls sideways", async ({ page }) => {

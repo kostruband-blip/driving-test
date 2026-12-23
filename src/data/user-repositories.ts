@@ -1,5 +1,9 @@
 import { type Activity, activitySchema, emptyActivity, markTopicOpened } from "../domain/progress/activity.ts";
+import { type QuestionProgress, emptyQuestionProgress, questionProgressSchema, recordQuestionAttempt } from "../domain/progress/questions.ts";
 import { type ExamSession, examSessionSchema, isActiveExam } from "../domain/exam/session.ts";
+import { type ExamRun, examRunSchema } from "../domain/exam/run.ts";
+import { z } from "zod";
+
 import { type Scope, scopeKey } from "../domain/jurisdiction/schema.ts";
 import { type Preferences, preferencesSchema } from "../domain/user/preferences.ts";
 import { type ReadResult, STORAGE_PREFIX, readRecord, writeRecord } from "./envelope.ts";
@@ -8,7 +12,10 @@ import type { KeyValueStore } from "./key-value-store.ts";
 export const KEYS = {
   preferences: `${STORAGE_PREFIX}v1/preferences`,
   activity: (scope: Scope) => `${STORAGE_PREFIX}v1/activity/${scopeKey(scope)}`,
+  questionProgress: (scope: Scope) => `${STORAGE_PREFIX}v1/question-progress/${scopeKey(scope)}`,
   currentExam: (scope: Scope) => `${STORAGE_PREFIX}v1/current-exam/${scopeKey(scope)}`,
+  examRun: (scope: Scope) => `${STORAGE_PREFIX}v1/exam-run/${scopeKey(scope)}`,
+  examHistory: (scope: Scope) => `${STORAGE_PREFIX}v1/exam-history/${scopeKey(scope)}`,
 };
 
 export interface PreferencesRepository {
@@ -21,8 +28,19 @@ export interface ActivityRepository {
   recordTopicOpened(scope: Scope, topicId: string, at: Date): Promise<void>;
 }
 
+export interface QuestionProgressRepository {
+  load(scope: Scope): Promise<ReadResult<QuestionProgress>>;
+  recordAnswer(scope: Scope, questionId: string, topicId: string, choice: number, correct: boolean, at: Date): Promise<void>;
+}
+
 export interface ExamSessionRepository {
   getActive(scope: Scope, now: Date): Promise<ExamSession | null>;
+}
+
+export interface ExamRunRepository {
+  load(scope: Scope): Promise<ReadResult<ExamRun | null>>;
+  history(scope: Scope): Promise<ExamRun[]>;
+  save(scope: Scope, run: ExamRun | null): Promise<void>;
 }
 
 export interface LocalDataRepository {
@@ -32,9 +50,13 @@ export interface LocalDataRepository {
 export interface UserRepositories {
   preferences: PreferencesRepository;
   activity: ActivityRepository;
+  questionProgress: QuestionProgressRepository;
   exams: ExamSessionRepository;
+  examRuns: ExamRunRepository;
   localData: LocalDataRepository;
 }
+
+const examHistorySchema = z.array(examRunSchema).max(20);
 
 export function createUserRepositories(store: KeyValueStore): UserRepositories {
   const loadActivity = (scope: Scope) => readRecord(store, KEYS.activity(scope), activitySchema, 1, emptyActivity);
@@ -50,10 +72,37 @@ export function createUserRepositories(store: KeyValueStore): UserRepositories {
         writeRecord(store, KEYS.activity(scope), 1, markTopicOpened(current, topicId, at));
       },
     },
+    questionProgress: {
+      load: async (scope) => readRecord(store, KEYS.questionProgress(scope), questionProgressSchema, 1, emptyQuestionProgress),
+      recordAnswer: async (scope, questionId, topicId, choice, correct, at) => {
+        const current = readRecord(store, KEYS.questionProgress(scope), questionProgressSchema, 1, emptyQuestionProgress).value;
+        await writeRecord(store, KEYS.questionProgress(scope), 1, recordQuestionAttempt(current, questionId, topicId, choice, correct, at));
+      },
+    },
     exams: {
       getActive: async (scope, now) => {
         const { value } = readRecord(store, KEYS.currentExam(scope), examSessionSchema.nullable(), 1, () => null);
         return value && isActiveExam(value, now) ? value : null;
+      },
+    },
+    examRuns: {
+      load: async (scope) => readRecord(store, KEYS.examRun(scope), examRunSchema.nullable(), 1, () => null),
+      history: async (scope) => readRecord(store, KEYS.examHistory(scope), examHistorySchema, 1, () => []).value,
+      save: async (scope, run) => {
+        await writeRecord(store, KEYS.examRun(scope), 1, run);
+        await writeRecord(store, KEYS.currentExam(scope), 1, run ? {
+          id: run.id,
+          jurisdictionId: run.jurisdictionId,
+          categoryCode: run.categoryCode,
+          startedAt: run.startedAt,
+          deadlineAt: run.deadlineAt,
+          ...(run.finishedAt ? { finishedAt: run.finishedAt } : {}),
+        } : null);
+        if (run?.status === "completed") {
+          const history = readRecord(store, KEYS.examHistory(scope), examHistorySchema, 1, () => []).value;
+          const next = [run, ...history.filter((item) => item.id !== run.id)].slice(0, 20);
+          await writeRecord(store, KEYS.examHistory(scope), 1, next);
+        }
       },
     },
     localData: {

@@ -3,6 +3,7 @@ import { type ReactNode, createContext, useCallback, useContext, useEffect, useR
 import { browserStore } from "@/data/key-value-store";
 import { createUserRepositories } from "@/data/user-repositories";
 import type { Activity } from "@/domain/progress/activity";
+import type { QuestionProgress } from "@/domain/progress/questions";
 import { type Scope, scopeKey } from "@/domain/jurisdiction/schema";
 import type { Preferences } from "@/domain/user/preferences";
 import { DEFAULT_SCOPE, type ScopeInfo, findScope, preferredScope } from "./scope";
@@ -17,6 +18,7 @@ interface AppState {
   corrupted: boolean;
   savePreferences: (changes: Preferences) => void;
   recordTopicOpened: (scope: Scope, topicId: string) => void;
+  recordQuestionAnswer: (scope: Scope, questionId: string, topicId: string, choice: number, correct: boolean) => Promise<void>;
   /** Grows with every change of the saved activity, so that views read it again. */
   revision: number;
   /** Forget everything that was saved on this device. */
@@ -39,12 +41,12 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    queue.current = queue.current.then(async () => setPreferences(await read()));
+    queue.current = queue.current.catch(() => undefined).then(async () => setPreferences(await read()));
   }, [read]);
 
   const savePreferences = useCallback(
     (changes: Preferences) => {
-      queue.current = queue.current.then(async () => {
+      queue.current = queue.current.catch(() => undefined).then(async () => {
         const next = { ...(await read()), ...changes };
         await repositories.preferences.save(next);
         setPreferences(next);
@@ -54,10 +56,18 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   );
 
   const recordTopicOpened = useCallback((scope: Scope, topicId: string) => {
-    queue.current = queue.current.then(async () => {
+    queue.current = queue.current.catch(() => undefined).then(async () => {
       await repositories.activity.recordTopicOpened(scope, topicId, new Date());
       setRevision((n) => n + 1);
     });
+  }, []);
+
+  const recordQuestionAnswer = useCallback((scope: Scope, questionId: string, topicId: string, choice: number, correct: boolean) => {
+    queue.current = queue.current.catch(() => undefined).then(async () => {
+      await repositories.questionProgress.recordAnswer(scope, questionId, topicId, choice, correct, new Date());
+      setRevision((n) => n + 1);
+    });
+    return queue.current;
   }, []);
 
   const clearData = useCallback(async () => {
@@ -67,7 +77,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     setRevision((n) => n + 1);
   }, []);
 
-  const value = { preferences, corrupted, savePreferences, recordTopicOpened, revision, clearData };
+  const value = { preferences, corrupted, savePreferences, recordTopicOpened, recordQuestionAnswer, revision, clearData };
   return <AppStateContext value={value}>{children}</AppStateContext>;
 }
 
@@ -78,6 +88,23 @@ export function useAppState(): AppState {
 }
 
 /** Real activity of one jurisdiction and category; null while it is being read. */
+export function useQuestionProgress(scope: Scope): QuestionProgress | null {
+  const { revision } = useAppState();
+  const [loaded, setLoaded] = useState<{ key: string; progress: QuestionProgress } | null>(null);
+  const { jurisdictionId, categoryCode } = scope;
+  const key = scopeKey(scope);
+
+  useEffect(() => {
+    let active = true;
+    void repositories.questionProgress.load({ jurisdictionId, categoryCode }).then(({ value }) => {
+      if (active) setLoaded({ key: scopeKey({ jurisdictionId, categoryCode }), progress: value });
+    });
+    return () => { active = false; };
+  }, [jurisdictionId, categoryCode, revision]);
+
+  return loaded?.key === key ? loaded.progress : null;
+}
+
 export function useActivity(scope: Scope): Activity | null {
   const { revision } = useAppState();
   const [loaded, setLoaded] = useState<{ key: string; activity: Activity } | null>(null);

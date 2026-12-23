@@ -2,12 +2,14 @@ import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 
-import type { Question } from "@/domain/content/schema";
+import type { QuestionExplanation } from "@/domain/content/explanation";
+import type { OfficialRef, Question } from "@/domain/content/schema";
 import { Button } from "~/components/ui/Button";
 import { useI18n } from "~/i18n/context";
 import { useHydrated } from "~/state/use-hydrated";
 import { AnswerOption, type AnswerState } from "./AnswerOption";
 import { QuestionCard } from "./QuestionCard";
+import { ExternalLink } from "~/components/ui/ExternalLink";
 import styles from "./Quiz.module.css";
 
 const assetUrl = (path: string) => `${import.meta.env.BASE_URL}${path}`;
@@ -17,12 +19,19 @@ const assetUrl = (path: string) => `${import.meta.env.BASE_URL}${path}`;
  * chosen. Answers live only as long as the page: nothing is saved yet. The
  * address ("#q-12") keeps the place across a reload.
  */
-export function Quiz({ questions, language }: { questions: readonly Question[]; language: string }) {
-  const { t } = useI18n();
+export function Quiz({ questions, language, explanations = {}, officialRef, onAnswer }: {
+  questions: readonly Question[];
+  language: string;
+  explanations?: Readonly<Record<string, QuestionExplanation>>;
+  officialRef?: OfficialRef;
+  onAnswer?: (questionId: string, choice: number, correct: boolean) => Promise<void> | void;
+}) {
+  const { locale, t } = useI18n();
   const hydrated = useHydrated();
-  const { hash } = useLocation();
+  const { hash, search } = useLocation();
   const navigate = useNavigate();
   const [answers, setAnswers] = useState<Readonly<Record<string, number>>>({});
+  const [saveFailed, setSaveFailed] = useState(false);
   const [listOpen, setListOpen] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const moveFocus = useRef(false);
@@ -39,9 +48,20 @@ export function Quiz({ questions, language }: { questions: readonly Question[]; 
   const done = questions.filter((q) => answers[q.id] !== undefined).length;
   const right = questions.filter((q) => answers[q.id] === q.answer).length;
 
+  const choose = async (choice: number) => {
+    if (answers[question.id] !== undefined) return;
+    setAnswers((current) => ({ ...current, [question.id]: choice }));
+    try {
+      await onAnswer?.(question.id, choice, choice === question.answer);
+      setSaveFailed(false);
+    } catch {
+      setSaveFailed(true);
+    }
+  };
+
   const goTo = (index: number) => {
     moveFocus.current = true;
-    void navigate({ hash: `#q-${index + 1}` }, { replace: true, preventScrollReset: true });
+    void navigate({ search, hash: `#q-${index + 1}` }, { replace: true, preventScrollReset: true });
   };
 
   useEffect(() => {
@@ -115,15 +135,43 @@ export function Quiz({ questions, language }: { questions: readonly Question[]; 
             state={stateOf(index + 1)}
             stateLabel={labelOf(index + 1)}
             locked={answered}
-            onSelect={() => setAnswers((current) => ({ ...current, [question.id]: index + 1 }))}
+            onSelect={() => choose(index + 1)}
           />
         ))}
       </QuestionCard>
+
+      {answered ? (
+        <section className={styles.explanation} aria-labelledby={`explanation-${question.id}`}>
+          <h3 id={`explanation-${question.id}`}>{t.quiz.explanationTitle}</h3>
+          {explanations[question.id] ? (
+            <>
+              <p>{explanations[question.id]!.explanation[locale]}</p>
+              <p><strong>{t.quiz.selectedReason}:</strong> {explanations[question.id]!.optionReasons.find((item) => item.option === chosen)?.reason[locale]}</p>
+              {chosen !== question.answer ? (
+                <p><strong>{t.quiz.correctReason}:</strong> {explanations[question.id]!.optionReasons.find((item) => item.option === question.answer)?.reason[locale]}</p>
+              ) : null}
+              <ul>
+                {explanations[question.id]!.references.map((reference) => (
+                  <li key={`${reference.sourceId}:${reference.point}`}>
+                    <ExternalLink href={reference.url}>{t.quiz.explanationSource}: {reference.point}</ExternalLink>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <p className="muted">
+              {t.quiz.explanationPending}{" "}
+              {officialRef ? <ExternalLink href={officialRef.url}>{t.quiz.explanationSource}: {officialRef.point}</ExternalLink> : null}
+            </p>
+          )}
+        </section>
+      ) : null}
 
       {/* Present before an answer, so that its text is announced when it appears. */}
       <p role="status" className="visually-hidden">
         {answered ? (chosen === question.answer ? t.quiz.announceRight : t.quiz.announceWrong(question.answer)) : ""}
       </p>
+      {saveFailed ? <p role="alert" className="error-text">{t.quiz.saveFailed}</p> : null}
 
       <div className={styles.summary}>
         <p>{done === questions.length ? t.quiz.finished(right, done) : t.quiz.score(right, done)}</p>

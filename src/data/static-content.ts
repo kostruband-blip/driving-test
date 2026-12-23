@@ -1,5 +1,7 @@
 import { type ContentBundle, contentBundleSchema } from "../domain/content/schema.ts";
+import { questionExplanationSetSchema } from "../domain/content/explanation.ts";
 import { learningMaterialSetSchema } from "../domain/content/learning-material.ts";
+import { validateQuestionExplanations } from "../domain/content/validate-explanations.ts";
 import { validateBundle } from "../domain/content/validate.ts";
 import { validateReviewLayers } from "../domain/content/validate-review-layers.ts";
 import { createContentRepository } from "./content-repository.ts";
@@ -16,6 +18,7 @@ const files = import.meta.glob<unknown>("../../content/*/{sources,topics,directi
 
 const questionFiles = import.meta.glob<unknown>("../../content/*/questions/*.json", { eager: true, import: "default" });
 const learningMaterialFiles = import.meta.glob<unknown>("../../content/*/lessons.json", { eager: true, import: "default" });
+const explanationFiles = import.meta.glob<unknown>("../../content/*/question-explanations.json", { eager: true, import: "default" });
 const reviewLayerFiles = import.meta.glob<unknown>("../../content/*/{review-status,question-corrections,question-languages}.json", {
   eager: true,
   import: "default",
@@ -43,6 +46,12 @@ export function loadBundles(): ContentBundle[] {
     });
     const problems = validateBundle(jurisdiction, bundle);
     if (id === "ua") {
+      const questionsById = new Map(bundle.questionSets.flatMap((set) => set.questions.map((question) => [question.id, question] as const)));
+      problems.push(...validateQuestionExplanations(
+        explanationFiles[`../../content/${id}/question-explanations.json`],
+        questionsById,
+        new Set(bundle.sources.map((source) => source.id)),
+      ));
       const lessons = learningMaterialSetSchema.safeParse(learningMaterialFiles[`../../content/${id}/lessons.json`]);
       if (!lessons.success) {
         problems.push(...lessons.error.issues.map((issue) => `learning materials.${issue.path.join(".")}: ${issue.message}`));
@@ -56,9 +65,9 @@ export function loadBundles(): ContentBundle[] {
           }
         }
       }
-      const questions = bundle.questionSets.flatMap((set) => set.questions);
-      const ids = new Set(questions.map((question) => question.id));
-      const optionCounts = new Map(questions.map((question) => [question.id, question.options.length]));
+      const allQuestions = bundle.questionSets.flatMap((set) => set.questions);
+      const ids = new Set(allQuestions.map((question) => question.id));
+      const optionCounts = new Map(allQuestions.map((question) => [question.id, question.options.length]));
       const sourceIds = new Set(bundle.sources.map((source) => source.id));
       problems.push(...validateReviewLayers({
         reviewStatus: reviewLayerFiles[`../../content/${id}/review-status.json`],
@@ -74,4 +83,7 @@ export function loadBundles(): ContentBundle[] {
   });
 }
 
-export const staticContent = createContentRepository(loadBundles());
+const bundles = loadBundles();
+export const staticContent = createContentRepository(bundles, {
+  ua: questionExplanationSetSchema.parse(explanationFiles["../../content/ua/question-explanations.json"]).explanations,
+});

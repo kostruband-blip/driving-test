@@ -56,6 +56,7 @@ describe("repository content", () => {
     }
     const pictures = new Set(all.flatMap((question) => question.images.map((image) => image.src)));
     expect([...pictures].filter((src) => !existsSync(`public/${src}`))).toEqual([]);
+    expect(await staticContent.getQuestionExplanations(UA_B, all.slice(0, 2).map((question) => question.id))).toEqual({});
     expect(readdirSync("public/media/ua/q")).toHaveLength(pictures.size);
   });
 

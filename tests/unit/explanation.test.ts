@@ -1,0 +1,44 @@
+import { describe, expect, it } from "vitest";
+
+import { questionExplanationSetSchema } from "../../src/domain/content/explanation.ts";
+import { validateQuestionExplanations } from "../../src/domain/content/validate-explanations.ts";
+import type { Question } from "../../src/domain/content/schema.ts";
+
+const question: Question = {
+  id: "ua:q:16.1-1", section: "16", number: 1, text: "Question", images: [],
+  options: ["one", "two", "three"], answer: 2,
+};
+const explanation = {
+  questionId: question.id,
+  state: "approved",
+  version: 1,
+  explanation: { uk: "Reasoned explanation", ru: "Проверенное объяснение" },
+  optionReasons: [1, 2, 3].map((option) => ({ option, reason: { uk: `Why ${option}`, ru: `Почему ${option}` } })),
+  references: [{ sourceId: "ua:src:pdr-1306", point: "16.1", url: "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF" }],
+  reviewedBy: "Named reviewer",
+  reviewedAt: "2026-12-22",
+};
+
+describe("sourced answer explanations", () => {
+  it("requires a reason for every option and a resolvable official reference", () => {
+    const base = questionExplanationSetSchema.parse({ schemaVersion: 1, jurisdictionId: "ua", explanations: [explanation] });
+    expect(validateQuestionExplanations(base, new Map([[question.id, question]]), new Set(["ua:src:pdr-1306"]))).toEqual([]);
+    expect(validateQuestionExplanations(base, new Map([[question.id, question]]), new Set())).toContain(
+      "ua:q:16.1-1: unknown explanation source ua:src:pdr-1306",
+    );
+  });
+
+  it("rejects incomplete and unreviewed publication material", () => {
+    expect(questionExplanationSetSchema.safeParse({ schemaVersion: 1, jurisdictionId: "ua", explanations: [{
+      ...explanation,
+      state: "draft",
+      reviewedBy: undefined,
+      reviewedAt: undefined,
+      optionReasons: explanation.optionReasons.slice(0, 2),
+    }] }).success).toBe(true);
+    expect(validateQuestionExplanations(
+      { schemaVersion: 1, jurisdictionId: "ua", explanations: [{ ...explanation, optionReasons: explanation.optionReasons.slice(0, 2) }] },
+      new Map([[question.id, question]]), new Set(["ua:src:pdr-1306"]),
+    )).toContain("ua:q:16.1-1: explanation must cover every option 1-3 exactly once");
+  });
+});
