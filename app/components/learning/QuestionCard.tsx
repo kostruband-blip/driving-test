@@ -11,6 +11,7 @@ export function QuestionCard({
   textRef,
   optionsLabel,
   media,
+  action,
   children,
   footer,
 }: {
@@ -23,6 +24,8 @@ export function QuestionCard({
   textRef?: Ref<HTMLHeadingElement>;
   optionsLabel: string;
   media?: ReactNode;
+  /** A small control in the corner, such as the star. */
+  action?: ReactNode;
   children: ReactNode;
   footer?: ReactNode;
 }) {
@@ -31,6 +34,7 @@ export function QuestionCard({
       <div className={styles.head}>
         <p className={styles.counter}>{counter}</p>
         {meta ? <p className={styles.meta}>{meta}</p> : null}
+        {action ? <div className={styles.action}>{action}</div> : null}
       </div>
       <h2 className={styles.text} lang={textLang} ref={textRef} tabIndex={-1}>
         {text}

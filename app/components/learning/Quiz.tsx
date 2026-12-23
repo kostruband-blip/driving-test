@@ -2,35 +2,43 @@ import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 
-import type { QuestionExplanation } from "@/domain/content/explanation";
-import type { OfficialRef, Question } from "@/domain/content/schema";
+import type { LearnerNote } from "@/data/content-repository";
+import type { LearnerExplanation } from "@/domain/content/explanation";
+import type { Question, Topic } from "@/domain/content/schema";
 import { Button } from "~/components/ui/Button";
 import { useI18n } from "~/i18n/context";
 import { useHydrated } from "~/state/use-hydrated";
+import { AnswerExplanation } from "./AnswerExplanation";
 import { AnswerOption, type AnswerState } from "./AnswerOption";
+import { FavoriteButton } from "./FavoriteButton";
 import { QuestionCard } from "./QuestionCard";
-import { ExternalLink } from "~/components/ui/ExternalLink";
+import { QuestionPictures, pictureUrl } from "./QuestionPictures";
 import styles from "./Quiz.module.css";
 
-const assetUrl = (path: string) => `${import.meta.env.BASE_URL}${path}`;
-
 /**
- * The questions of one topic, one at a time, graded as soon as an answer is
- * chosen. Answers live only as long as the page: nothing is saved yet. The
- * address ("#q-12") keeps the place across a reload.
+ * Questions one at a time, graded as soon as an answer is chosen. Every answer goes to
+ * `onAnswer`; whether an unfinished pass comes back after a reload is up to the caller
+ * (`initialAnswers`). The address ("#q-12") keeps the place.
  */
-export function Quiz({ questions, language, explanations = {}, officialRef, onAnswer }: {
+export function Quiz({ questions, language, explanations = {}, notes = {}, topicOf, initialAnswers = {}, finished, note, onAnswer, onRestart }: {
   questions: readonly Question[];
   language: string;
-  explanations?: Readonly<Record<string, QuestionExplanation>>;
-  officialRef?: OfficialRef;
+  explanations?: Readonly<Record<string, LearnerExplanation>>;
+  notes?: Readonly<Record<string, LearnerNote>>;
+  topicOf: (question: Question) => Topic | undefined;
+  initialAnswers?: Readonly<Record<string, number>>;
+  /** Said when every question is answered. */
+  finished: (right: number, total: number) => string;
+  /** What is and is not saved. */
+  note: string;
   onAnswer?: (questionId: string, choice: number, correct: boolean) => Promise<void> | void;
+  onRestart?: () => void;
 }) {
-  const { locale, t } = useI18n();
+  const { t } = useI18n();
   const hydrated = useHydrated();
   const { hash, search } = useLocation();
   const navigate = useNavigate();
-  const [answers, setAnswers] = useState<Readonly<Record<string, number>>>({});
+  const [answers, setAnswers] = useState(initialAnswers);
   const [saveFailed, setSaveFailed] = useState(false);
   const [listOpen, setListOpen] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -38,7 +46,7 @@ export function Quiz({ questions, language, explanations = {}, officialRef, onAn
 
   // Any other fragment (the "skip to content" link) keeps the current question.
   const named = hydrated ? Number(/^#q-(\d+)$/.exec(hash)?.[1] ?? 0) : 0;
-  const [last, setLast] = useState(0);
+  const [last, setLast] = useState(() => Math.max(0, questions.findIndex((q) => initialAnswers[q.id] === undefined)));
   if (named >= 1 && named <= questions.length && named - 1 !== last) setLast(named - 1);
   const position = Math.min(last, questions.length - 1);
 
@@ -75,9 +83,10 @@ export function Quiz({ questions, language, explanations = {}, officialRef, onAn
 
   // The next pictures are fetched ahead, so that moving on does not wait for them.
   useEffect(() => {
-    for (const image of questions[position + 1]?.images ?? []) new Image().src = assetUrl(image.src);
+    for (const image of questions[position + 1]?.images ?? []) new Image().src = pictureUrl(image);
   }, [questions, position]);
 
+  const topic = topicOf(question);
   const stateOf = (option: number): AnswerState => {
     if (!answered) return "idle";
     if (option === question.answer) return "correct";
@@ -100,15 +109,8 @@ export function Quiz({ questions, language, explanations = {}, officialRef, onAn
         textLang={language}
         textRef={heading}
         optionsLabel={t.quiz.options}
-        media={
-          question.images.length > 0 ? (
-            <div className={styles.pictures}>
-              {question.images.map((image) => (
-                <img key={image.src} src={assetUrl(image.src)} width={image.width} height={image.height} alt={t.quiz.pictureAlt} />
-              ))}
-            </div>
-          ) : null
-        }
+        media={<QuestionPictures question={question} />}
+        action={topic ? <FavoriteButton questionId={question.id} topicId={topic.id} /> : null}
         footer={
           <>
             <Button variant="secondary" disabled={position === 0} onClick={() => goTo(position - 1)}>
@@ -141,30 +143,7 @@ export function Quiz({ questions, language, explanations = {}, officialRef, onAn
       </QuestionCard>
 
       {answered ? (
-        <section className={styles.explanation} aria-labelledby={`explanation-${question.id}`}>
-          <h3 id={`explanation-${question.id}`}>{t.quiz.explanationTitle}</h3>
-          {explanations[question.id] ? (
-            <>
-              <p>{explanations[question.id]!.explanation[locale]}</p>
-              <p><strong>{t.quiz.selectedReason}:</strong> {explanations[question.id]!.optionReasons.find((item) => item.option === chosen)?.reason[locale]}</p>
-              {chosen !== question.answer ? (
-                <p><strong>{t.quiz.correctReason}:</strong> {explanations[question.id]!.optionReasons.find((item) => item.option === question.answer)?.reason[locale]}</p>
-              ) : null}
-              <ul>
-                {explanations[question.id]!.references.map((reference) => (
-                  <li key={`${reference.sourceId}:${reference.point}`}>
-                    <ExternalLink href={reference.url}>{t.quiz.explanationSource}: {reference.point}</ExternalLink>
-                  </li>
-                ))}
-              </ul>
-            </>
-          ) : (
-            <p className="muted">
-              {t.quiz.explanationPending}{" "}
-              {officialRef ? <ExternalLink href={officialRef.url}>{t.quiz.explanationSource}: {officialRef.point}</ExternalLink> : null}
-            </p>
-          )}
-        </section>
+        <AnswerExplanation question={question} chosen={chosen} explanation={explanations[question.id]} note={notes[question.id]} officialRef={topic?.officialRef} />
       ) : null}
 
       {/* Present before an answer, so that its text is announced when it appears. */}
@@ -174,13 +153,14 @@ export function Quiz({ questions, language, explanations = {}, officialRef, onAn
       {saveFailed ? <p role="alert" className="error-text">{t.quiz.saveFailed}</p> : null}
 
       <div className={styles.summary}>
-        <p>{done === questions.length ? t.quiz.finished(right, done) : t.quiz.score(right, done)}</p>
+        <p>{done === questions.length ? finished(right, done) : t.quiz.score(right, done)}</p>
         {done > 0 ? (
           <Button
             variant="ghost"
             icon={<RotateCcw size={16} aria-hidden />}
             onClick={() => {
               setAnswers({});
+              onRestart?.();
               goTo(0);
             }}
           >
@@ -209,7 +189,7 @@ export function Quiz({ questions, language, explanations = {}, officialRef, onAn
           </ol>
         ) : null}
       </details>
-      <p className="muted small">{t.quiz.notSaved}</p>
+      <p className="muted small">{note}</p>
     </div>
   );
 }

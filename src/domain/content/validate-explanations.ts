@@ -2,13 +2,16 @@ import { questionExplanationSetSchema } from "./explanation.ts";
 import type { Question } from "./schema.ts";
 import type { Source } from "./schema.ts";
 
+/** Keyed by "source:point:edition". */
+export type VerifiedNorms = ReadonlyMap<string, { url: string; checkedExcerpt: string; checkedBy: "agent" | "human"; humanReviewer?: string }>;
+
 export function validateQuestionExplanations(
   value: unknown,
   questions: ReadonlyMap<string, Question>,
   sources: ReadonlyMap<string, Pick<Source, "type" | "reliability" | "edition" | "url">>,
   sourcePdfFiles: ReadonlyMap<string, { pageCount: number; firstGlobalPage: number }>,
   mediaHashes: ReadonlyMap<string, string>,
-  verifiedNorms: ReadonlyMap<string, { url: string; checkedExcerpt: string; checkedBy: "agent" | "human"; humanReviewer?: string }>,
+  verifiedNorms: VerifiedNorms,
   questionBankSourceId: string,
 ): string[] {
   const parsed = questionExplanationSetSchema.safeParse(value);
@@ -26,15 +29,19 @@ export function validateQuestionExplanations(
     if (explanation.visualEvidence.sourceId !== questionBankSourceId) {
       problems.push(`${explanation.questionId}: image PDF is not attributed to the question-bank source in the import manifest`);
     }
-    const sourcePdfFile = sourcePdfFiles.get(explanation.visualEvidence.sourcePdfSha256);
-    if (!sourcePdfFile) {
-      problems.push(`${explanation.questionId}: source PDF checksum is not in the imported manifest`);
-    } else {
-      if (explanation.visualEvidence.pageWithinPdf > sourcePdfFile.pageCount) {
-        problems.push(`${explanation.questionId}: source PDF page exceeds the recorded file page count`);
-      }
-      if (explanation.visualEvidence.sourcePage !== sourcePdfFile.firstGlobalPage + explanation.visualEvidence.pageWithinPdf - 1) {
-        problems.push(`${explanation.questionId}: merged source page does not match the PDF-part page offset`);
+    // The schema allows a question without pictures to leave out the PDF page.
+    const { sourcePdfSha256, sourcePage, pageWithinPdf } = explanation.visualEvidence;
+    if (sourcePdfSha256 !== undefined && sourcePage !== undefined && pageWithinPdf !== undefined) {
+      const sourcePdfFile = sourcePdfFiles.get(sourcePdfSha256);
+      if (!sourcePdfFile) {
+        problems.push(`${explanation.questionId}: source PDF checksum is not in the imported manifest`);
+      } else {
+        if (pageWithinPdf > sourcePdfFile.pageCount) {
+          problems.push(`${explanation.questionId}: source PDF page exceeds the recorded file page count`);
+        }
+        if (sourcePage !== sourcePdfFile.firstGlobalPage + pageWithinPdf - 1) {
+          problems.push(`${explanation.questionId}: merged source page does not match the PDF-part page offset`);
+        }
       }
     }
     if (question.images.length !== explanation.visualEvidence.imageAssetSha256.length) {
@@ -89,13 +96,13 @@ function normalizeSourceUrl(value: string): string {
   return `${url.origin}${pathname}`;
 }
 
-function validateReference(
+export function validateReference(
   questionId: string,
   reference: { sourceId: string; point: string; url: string },
   state: string,
   sourceEdition: string,
   sources: ReadonlyMap<string, Pick<Source, "type" | "reliability" | "edition" | "url">>,
-  verifiedNorms: ReadonlyMap<string, { url: string; checkedExcerpt: string; checkedBy: "agent" | "human"; humanReviewer?: string }>,
+  verifiedNorms: VerifiedNorms,
   problems: string[],
 ): void {
   const source = sources.get(reference.sourceId);

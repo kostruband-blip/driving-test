@@ -20,6 +20,7 @@ import {
   Settings,
   Shuffle,
   Signpost,
+  SlidersHorizontal,
   SquareParking,
   Star,
   Target,
@@ -50,23 +51,24 @@ export const FEATURE_GROUPS: readonly FeatureGroup[] = ["learning", "practice", 
 export const FEATURES: readonly Feature[] = [
   { id: "rules", group: "learning", status: "ready", icon: Scale, section: "learn/rules" },
   { id: "lessons", group: "learning", status: "preparing", icon: BookOpen, section: "learn/topics" },
-  { id: "cards", group: "learning", status: "planned", icon: Layers, section: "learn/cards" },
+  { id: "cards", group: "learning", status: "ready", icon: Layers, section: "learn/cards" },
   { id: "signs", group: "learning", status: "preparing", icon: Signpost, section: "learn/signs" },
   { id: "markings", group: "learning", status: "preparing", icon: ArrowLeftRight, section: "learn/markings" },
   { id: "illustrated", group: "learning", status: "planned", icon: Map, section: "scenarios" },
 
-  { id: "random", group: "practice", status: "planned", icon: Shuffle, section: "practice", anchor: "random" },
+  { id: "custom", group: "practice", status: "ready", icon: SlidersHorizontal, section: "practice/training" },
+  { id: "random", group: "practice", status: "ready", icon: Shuffle, section: "practice", anchor: "random" },
   { id: "byTopic", group: "practice", status: "ready", icon: ListChecks, section: "practice/topics" },
   { id: "bySigns", group: "practice", status: "preparing", icon: Signpost, section: "practice", anchor: "bySigns" },
-  { id: "hard", group: "practice", status: "planned", icon: Flame, section: "practice", anchor: "hard" },
-  { id: "intensive", group: "practice", status: "planned", icon: Target, section: "practice", anchor: "intensive" },
+  { id: "hard", group: "practice", status: "ready", icon: Flame, section: "practice", anchor: "hard" },
+  { id: "intensive", group: "practice", status: "ready", icon: Target, section: "practice", anchor: "intensive" },
   { id: "repeatErrors", group: "practice", status: "ready", icon: RotateCcw, section: "errors" },
 
-  { id: "fullExam", group: "exam", status: "planned", icon: ClipboardCheck, section: "exam" },
-  { id: "categoryExam", group: "exam", status: "planned", icon: BookOpenCheck, section: "exam" },
-  { id: "timedExam", group: "exam", status: "planned", icon: Timer, section: "exam" },
-  { id: "results", group: "exam", status: "planned", icon: ListChecks, section: "results" },
-  { id: "examHistory", group: "exam", status: "planned", icon: History, section: "results" },
+  { id: "fullExam", group: "exam", status: "preparing", icon: ClipboardCheck, section: "exam" },
+  { id: "categoryExam", group: "exam", status: "preparing", icon: BookOpenCheck, section: "exam" },
+  { id: "timedExam", group: "exam", status: "ready", icon: Timer, section: "exam" },
+  { id: "results", group: "exam", status: "ready", icon: ListChecks, section: "results" },
+  { id: "examHistory", group: "exam", status: "ready", icon: History, section: "results" },
 
   { id: "intersections", group: "visual", status: "preparing", icon: GitFork, section: "scenarios", anchor: "intersections" },
   { id: "priorityCases", group: "visual", status: "preparing", icon: MoveUpRight, section: "scenarios", anchor: "priorityCases" },
@@ -78,9 +80,9 @@ export const FEATURES: readonly Feature[] = [
   { id: "myProfile", group: "account", status: "planned", icon: CircleUser, global: true, section: "profile" },
   { id: "myProgress", group: "account", status: "ready", icon: ChartColumn, section: "progress" },
   { id: "activity", group: "account", status: "ready", icon: History, section: "progress" },
-  { id: "favorites", group: "account", status: "planned", icon: Star, section: "favorites" },
-  { id: "savedQuestions", group: "account", status: "planned", icon: Bookmark, section: "favorites" },
-  { id: "myMistakes", group: "account", status: "planned", icon: RotateCcw, section: "errors" },
+  { id: "favorites", group: "account", status: "ready", icon: Star, section: "favorites" },
+  { id: "savedQuestions", group: "account", status: "ready", icon: Bookmark, section: "favorites" },
+  { id: "myMistakes", group: "account", status: "ready", icon: RotateCcw, section: "errors" },
   { id: "learningSettings", group: "account", status: "ready", icon: Settings, global: true, section: "settings" },
 ];
 
@@ -94,6 +96,7 @@ export const SCENARIO_KINDS = [
 ] as const satisfies readonly FeatureId[];
 
 export const PRACTICE_MODES = [
+  "custom",
   "random",
   "byTopic",
   "bySigns",

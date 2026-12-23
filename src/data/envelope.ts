@@ -35,6 +35,12 @@ export function readRecord<T>(
   }
 }
 
+/** The browser refused to keep the data: storage is blocked or full. */
+export class StorageWriteError extends Error {}
+
+/** The store itself never throws, so the write is read back: a lost answer must not look saved. */
 export function writeRecord(store: KeyValueStore, key: string, version: number, data: unknown): void {
-  store.set(key, JSON.stringify({ schema: version, updatedAt: new Date().toISOString(), data }));
+  const raw = JSON.stringify({ schema: version, updatedAt: new Date().toISOString(), data });
+  store.set(key, raw);
+  if (store.get(key) !== raw) throw new StorageWriteError(`not saved: ${key}`);
 }

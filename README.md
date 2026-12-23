@@ -13,6 +13,7 @@ npm ci
 npm run dev        # разработка: http://localhost:5173, библиотека компонентов — /uk/ui-kit
 npm run build      # статический сайт в build/client
 npm run preview    # собранный сайт: http://localhost:4173
+npm run build:drafts && npm run preview:drafts  # закрытая сборка с непроверенными объяснениями, порт 4174; не публиковать
 ```
 
 Проверки:

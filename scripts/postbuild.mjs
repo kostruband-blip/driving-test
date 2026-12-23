@@ -1,7 +1,7 @@
 // Prepares build/client for static hosting (GitHub Pages).
 import { cp, readFile, rm, writeFile } from "node:fs/promises";
 
-const client = new URL("../build/client/", import.meta.url);
+const client = new URL(process.env.VITE_SHOW_DRAFTS === "1" ? "../build/drafts/client/" : "../build/client/", import.meta.url);
 const read = (name) => readFile(new URL(name, client), "utf8").catch(() => "");
 
 // Unknown addresses get the single-page fallback, which renders "page not found".

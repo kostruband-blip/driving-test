@@ -1,4 +1,4 @@
-import { ListChecks, RotateCcw } from "lucide-react";
+import { ListChecks, SlidersHorizontal } from "lucide-react";
 
 import { StatusBadge } from "~/components/ui/Badge";
 import { ButtonLink } from "~/components/ui/Button";
@@ -15,6 +15,10 @@ export default function Practice() {
   const { content } = useScope();
   const isTarget = useHashTarget();
   const pages: Partial<Record<(typeof PRACTICE_MODES)[number], string>> = {
+    custom: to("practice/training"),
+    random: to("practice/training?preset=random"),
+    hard: to("practice/training?preset=hard"),
+    intensive: to("practice/training?preset=intensive"),
     byTopic: to("practice/topics"),
     ...(content.questions["ua:t:pdr-33"] ? { bySigns: to("practice/topics/pdr-33") } : {}),
     repeatErrors: to("errors"),
@@ -44,11 +48,11 @@ export default function Practice() {
         </ul>
       </section>
       <div className="actions">
+        <ButtonLink to={to("practice/training")} icon={<SlidersHorizontal size={18} aria-hidden />}>
+          {t.practice.trainingLink}
+        </ButtonLink>
         <ButtonLink variant="secondary" to={to("practice/topics")} icon={<ListChecks size={18} aria-hidden />}>
           {t.practice.topicsLink}
-        </ButtonLink>
-        <ButtonLink variant="secondary" to={to("errors")} icon={<RotateCcw size={18} aria-hidden />}>
-          {t.practice.errorsLink}
         </ButtonLink>
       </div>
     </div>

@@ -5,6 +5,7 @@ const devRoutes = process.env.NODE_ENV === "production" ? [] : [route("ui-kit", 
 
 export default [
   index("routes/entry.tsx"),
+  route("bank/:file", "routes/bank.ts"),
   route(":locale", "routes/locale.tsx", [
     index("routes/start.tsx"),
     route("profile", "routes/profile.tsx"),
@@ -34,6 +35,7 @@ export default [
         route("scenarios", "routes/scenarios.tsx"),
         route("practice", "routes/practice.tsx"),
         route("practice/topics", "routes/practice-topics.tsx"),
+        route("practice/training", "routes/practice-training.tsx"),
         route("practice/topics/:topic", "routes/practice-topic.tsx"),
         route("exam", "routes/exam.tsx"),
         route("results", "routes/results.tsx"),

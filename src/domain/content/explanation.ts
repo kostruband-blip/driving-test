@@ -5,11 +5,15 @@ import { officialRefSchema } from "./schema.ts";
 
 const visualEvidenceSchema = z.object({
   sourceId: z.string().min(1),
+  /**
+   * Where the pictures were printed. Required for a question with pictures; without them
+   * there is nothing to compare, so the three fields may be left out together.
+   */
   /** Merged page number used by the audit index. */
-  sourcePage: z.number().int().positive(),
+  sourcePage: z.number().int().positive().optional(),
   /** Page number inside the original split PDF part. */
-  pageWithinPdf: z.number().int().positive(),
-  sourcePdfSha256: z.string().regex(/^[a-f0-9]{64}$/),
+  pageWithinPdf: z.number().int().positive().optional(),
+  sourcePdfSha256: z.string().regex(/^[a-f0-9]{64}$/).optional(),
   /** Full SHA-256 for every attached image, in the same order as the immutable question JSON. */
   imageAssetSha256: z.array(z.string().regex(/^[a-f0-9]{64}$/)),
   comparison: z.enum(["agent_matched", "human_matched", "uncertain", "mismatch", "not_applicable"]),
@@ -19,6 +23,10 @@ const visualEvidenceSchema = z.object({
 }).strict().superRefine((evidence, ctx) => {
   if ((evidence.imageAssetSha256.length === 0) !== (evidence.comparison === "not_applicable")) {
     ctx.addIssue({ code: "custom", path: ["comparison"], message: "comparison must reflect whether the source question has attached images" });
+  }
+  const known = [evidence.sourcePage, evidence.pageWithinPdf, evidence.sourcePdfSha256].filter((value) => value !== undefined).length;
+  if (known !== 3 && !(known === 0 && evidence.imageAssetSha256.length === 0)) {
+    ctx.addIssue({ code: "custom", path: ["sourcePage"], message: "a question with images requires the source page, its number in the PDF and the PDF checksum" });
   }
   if (evidence.comparison === "human_matched" && evidence.checker !== "human") {
     ctx.addIssue({ code: "custom", path: ["checker"], message: "human_matched requires a human checker" });
@@ -153,4 +161,9 @@ export const sourcePdfManifestSchema = z.object({
 });
 
 export type QuestionExplanation = z.infer<typeof questionExplanationSchema>;
+/** What a learner's page needs; the evidence and the review record stay in the repository. */
+export type LearnerExplanation = Pick<
+  QuestionExplanation,
+  "state" | "shortConclusion" | "explanation" | "practicalExample" | "commonMistake" | "optionReasons" | "references"
+>;
 export type SourcePdfManifest = z.infer<typeof sourcePdfManifestSchema>;

@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 
 import { UI_LOCALES, slugOf } from "../src/domain/content/common.ts";
-import { CONTEXT_SECTIONS, GLOBAL_SECTIONS } from "../src/domain/navigation/sections.ts";
+import { CONTEXT_SECTIONS, GLOBAL_SECTIONS, bankFile } from "../src/domain/navigation/sections.ts";
 
 interface Item {
   id: string;
@@ -66,4 +66,15 @@ export function prerenderPaths(): string[] {
     }
   }
   return paths;
+}
+
+/** One data file per category that has questions; not a page, so it has no language. */
+export function questionBankPaths(): string[] {
+  return readdirSync(contentDir).flatMap((id) => {
+    const { categories } = readJson<{ categories: { code: string }[] }>(`${id}/jurisdiction.json`, { categories: [] });
+    const withQuestions = new Set(questionSets(id).map((set) => set.categoryId));
+    return categories
+      .filter(({ code }) => withQuestions.has(`${id}:${code}`))
+      .map(({ code }) => `/bank/${bankFile({ jurisdictionId: id, categoryCode: code })}`);
+  });
 }

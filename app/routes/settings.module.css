@@ -11,3 +11,9 @@
 .danger {
   margin-top: var(--s-4);
 }
+.subheading {
+  margin-top: var(--s-4);
+}
+.backup {
+  margin-block: var(--s-3);
+}

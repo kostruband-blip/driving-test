@@ -5,7 +5,7 @@ import { createServer } from "node:http";
 import { extname, join, normalize, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = fileURLToPath(new URL("../build/client/", import.meta.url));
+const root = fileURLToPath(new URL(process.env.VITE_SHOW_DRAFTS === "1" ? "../build/drafts/client/" : "../build/client/", import.meta.url));
 const base = (process.env.BASE_PATH ?? "/").replace(/\/?$/, "/");
 const port = Number(process.env.PORT ?? 4173);
 const types = {

@@ -10,6 +10,8 @@
     "dev": "react-router dev",
     "build": "react-router build && node scripts/postbuild.mjs",
     "preview": "node scripts/serve.mjs",
+    "build:drafts": "VITE_SHOW_DRAFTS=1 npm run build",
+    "preview:drafts": "VITE_SHOW_DRAFTS=1 PORT=4174 node scripts/serve.mjs",
     "typecheck": "react-router typegen && tsc --noEmit",
     "test": "vitest run",
     "e2e": "playwright test",

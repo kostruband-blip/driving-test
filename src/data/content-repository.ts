@@ -1,5 +1,6 @@
 import type { ContentBundle, Direction, ElementGroup, QuestionSet, Source, Topic } from "../domain/content/schema.ts";
-import type { QuestionExplanation } from "../domain/content/explanation.ts";
+import type { LearnerExplanation, QuestionExplanation } from "../domain/content/explanation.ts";
+import type { QuestionNote } from "../domain/content/question-note.ts";
 import type { ExamProfile } from "../domain/exam/profile.ts";
 import { type Scope, categoryId } from "../domain/jurisdiction/schema.ts";
 
@@ -21,12 +22,18 @@ export interface QuestionSummary {
   sourceId: string;
 }
 
+/** What a learner's page needs of a note. */
+export type LearnerNote = Pick<QuestionNote, "kind" | "state" | "text" | "references">;
+
 /** Every read names a jurisdiction, so content of different countries cannot mix. */
 export interface ContentRepository {
   getScopeContent(scope: Scope): Promise<ScopeContent>;
   getQuestions(scope: Scope, topicId: string): Promise<QuestionSet | null>;
+  /** Every question of the scope, in the order of the topics. */
   getQuestionSets(scope: Scope): Promise<QuestionSet[]>;
-  getQuestionExplanations(scope: Scope, questionIds: readonly string[]): Promise<Record<string, QuestionExplanation>>;
+  /** Approved material only, unless the repository was created for a build with drafts. */
+  getQuestionExplanations(scope: Scope, questionIds: readonly string[]): Promise<Record<string, LearnerExplanation>>;
+  getQuestionNotes(scope: Scope, questionIds: readonly string[]): Promise<Record<string, LearnerNote>>;
   getSources(jurisdictionId: string): Promise<Source[]>;
 }
 
@@ -35,7 +42,11 @@ const byOrder = <T extends { order: number }>(items: T[]) => [...items].sort((a,
 export function createContentRepository(
   bundles: readonly ContentBundle[],
   explanationsByJurisdiction: Readonly<Record<string, readonly QuestionExplanation[]>> = {},
+  notesByJurisdiction: Readonly<Record<string, readonly QuestionNote[]>> = {},
+  /** For the private build that shows unreviewed texts with a label; never for the public site. */
+  { includeDrafts = false }: { includeDrafts?: boolean } = {},
 ): ContentRepository {
+  const visible = (state: string) => state === "approved" || (includeDrafts && state !== "rejected");
   const bundleFor = (jurisdictionId: string) => bundles.find((b) => b.jurisdictionId === jurisdictionId);
   const setsFor = (scope: Scope) =>
     (bundleFor(scope.jurisdictionId)?.questionSets ?? []).filter((s) => s.categoryId === categoryId(scope));
@@ -65,14 +76,24 @@ export function createContentRepository(
       return setsFor(scope).find((s) => s.topicId === topicId) ?? null;
     },
     async getQuestionSets(scope) {
-      return setsFor(scope);
+      const order = new Map((bundleFor(scope.jurisdictionId)?.topics ?? []).map((topic) => [topic.id, topic.order]));
+      return [...setsFor(scope)].sort((a, b) => (order.get(a.topicId) ?? 0) - (order.get(b.topicId) ?? 0));
     },
     async getQuestionExplanations(scope, questionIds) {
       const requested = new Set(questionIds);
       return Object.fromEntries(
         (explanationsByJurisdiction[scope.jurisdictionId] ?? [])
-          .filter((explanation) => explanation.state === "approved" && requested.has(explanation.questionId))
-          .map((explanation) => [explanation.questionId, explanation]),
+          .filter((explanation) => visible(explanation.state) && requested.has(explanation.questionId))
+          .map(({ questionId, state, shortConclusion, explanation, practicalExample, commonMistake, optionReasons, references }) =>
+            [questionId, { state, shortConclusion, explanation, practicalExample, commonMistake, optionReasons, references }]),
+      );
+    },
+    async getQuestionNotes(scope, questionIds) {
+      const requested = new Set(questionIds);
+      return Object.fromEntries(
+        (notesByJurisdiction[scope.jurisdictionId] ?? [])
+          .filter((note) => visible(note.state) && requested.has(note.questionId))
+          .map(({ questionId, kind, state, text, references }) => [questionId, { kind, state, text, references }]),
       );
     },
     async getSources(jurisdictionId) {

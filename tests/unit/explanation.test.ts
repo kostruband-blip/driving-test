@@ -82,6 +82,15 @@ describe("sourced answer explanations", () => {
     );
   });
 
+  it("lets only a question without pictures leave out the PDF page", () => {
+    const { sourcePage: _page, pageWithinPdf: _inPdf, sourcePdfSha256: _hash, ...evidence } = explanation.visualEvidence;
+    const parse = (visualEvidence: unknown) =>
+      questionExplanationSetSchema.safeParse({ schemaVersion: 1, jurisdictionId: "ua", explanations: [{ ...explanation, visualEvidence }] }).success;
+    expect(parse(evidence)).toBe(false);
+    expect(parse({ ...evidence, imageAssetSha256: [], comparison: "not_applicable", rightsStatus: "not_applicable" })).toBe(true);
+    expect(parse({ ...evidence, sourcePage: 223, imageAssetSha256: [], comparison: "not_applicable", rightsStatus: "not_applicable" })).toBe(false);
+  });
+
   it("rejects incomplete source pages and unreviewed publication material", () => {
     const missingPage = { ...explanation, visualEvidence: { ...explanation.visualEvidence, pageWithinPdf: 11 } };
     expect(validate({ schemaVersion: 1, jurisdictionId: "ua", explanations: [missingPage] })).toContain(

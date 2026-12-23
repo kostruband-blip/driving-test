@@ -27,7 +27,10 @@ export async function loader({ params }: Route.LoaderArgs) {
   const explanations = found && set
     ? await staticContent.getQuestionExplanations(found.scope, set.questions.map((question) => question.id))
     : {};
-  return { set, explanations };
+  const notes = found && set
+    ? await staticContent.getQuestionNotes(found.scope, set.questions.map((question) => question.id))
+    : {};
+  return { set, explanations, notes };
 }
 
 export default function PracticeTopic({ loaderData }: Route.ComponentProps) {
@@ -94,7 +97,10 @@ export default function PracticeTopic({ loaderData }: Route.ComponentProps) {
         questions={questions}
         language={jurisdiction.contentLanguage}
         explanations={explanations}
-        officialRef={topic.officialRef}
+        notes={loaderData.notes}
+        topicOf={() => topic}
+        finished={t.quiz.finished}
+        note={t.quiz.notSaved}
         onAnswer={(questionId, choice, correct) => recordQuestionAnswer(scope, questionId, topic.id, choice, correct)}
       />
 

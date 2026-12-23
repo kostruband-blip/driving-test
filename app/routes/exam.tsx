@@ -1,7 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Clock3, Info, ShieldAlert } from "lucide-react";
 
-import { staticContent } from "@/data/static-content";
 import type { Question } from "@/domain/content/schema";
 import { answerExamRun, createExamRun, finishExamRun, remainingExamSeconds, toggleExamReview, type ExamRun, flattenQuestionSets } from "@/domain/exam/run";
 import { Button, ButtonLink } from "~/components/ui/Button";
@@ -11,10 +10,12 @@ import { ExternalLink } from "~/components/ui/ExternalLink";
 import { APP_NAME, PageHeader } from "~/components/ui/PageHeader";
 import { LoadingState } from "~/components/ui/States";
 import { AnswerOption } from "~/components/learning/AnswerOption";
+import { BankError } from "~/components/learning/BankError";
 import { QuestionCard } from "~/components/learning/QuestionCard";
 import { useI18n } from "~/i18n/context";
 import { formatDate } from "~/i18n/index";
-import { repositories } from "~/state/app-state";
+import { repositories, useAppState } from "~/state/app-state";
+import { useQuestionBank } from "~/state/question-bank";
 import { useScope, useScopeLinks } from "~/state/scope-context";
 import styles from "./exam.module.css";
 
@@ -25,7 +26,9 @@ export default function Exam() {
   const { scope, content, jurisdiction, category } = useScope();
   const { to, home } = useScopeLinks();
   const profile = content.examProfile;
-  const [sets, setSets] = useState<Awaited<ReturnType<typeof staticContent.getQuestionSets>> | null>(null);
+  const { bank, failed, retry } = useQuestionBank();
+  const { saveExamRun } = useAppState();
+  const [loaded, setLoaded] = useState(false);
   const [run, setRun] = useState<ExamRun | null>(null);
   const [position, setPosition] = useState(0);
   const [remaining, setRemaining] = useState(0);
@@ -34,9 +37,9 @@ export default function Exam() {
 
   useEffect(() => {
     let active = true;
-    void Promise.all([staticContent.getQuestionSets(scope), repositories.examRuns.load(scope)]).then(([loadedSets, saved]) => {
+    void repositories.examRuns.load(scope).then((saved) => {
       if (!active) return;
-      setSets(loadedSets);
+      setLoaded(true);
       setRun(saved.value);
       if (saved.value) {
         setPosition(Math.max(0, saved.value.items.findIndex((item) => item.selectedOption === undefined)));
@@ -46,38 +49,41 @@ export default function Exam() {
     return () => { active = false; };
   }, [scope.jurisdictionId, scope.categoryCode]);
 
-  const questionById = useMemo(() => new Map((sets ?? []).flatMap((set) => set.questions.map((question) => [question.id, question] as const))), [sets]);
   const sources = content.sources.filter((source) => profile?.sourceIds.includes(source.id));
   const currentItem = run?.status === "active" ? run.items[position] : undefined;
-  const currentQuestion: Question | undefined = currentItem ? questionById.get(currentItem.questionId) : undefined;
+  const currentQuestion: Question | undefined = currentItem ? bank?.byId.get(currentItem.questionId)?.question : undefined;
 
-  useEffect(() => {
-    if (!run || run.status !== "active") return;
-    const timer = window.setInterval(() => {
-      const seconds = remainingExamSeconds(run, new Date());
-      setRemaining(seconds);
-      if (seconds === 0) {
-        const expired = finishExamRun(run, new Date(), "time");
-        setRun(expired);
-        void repositories.examRuns.save(scope, expired).catch(() => setSaveError(true));
-      }
-    }, 1000);
-    return () => window.clearInterval(timer);
-  }, [run, scope]);
-
-  const persist = async (next: ExamRun) => {
+  const persist = useCallback(async (next: ExamRun) => {
     setRun(next);
+    const answers = next.items.flatMap(({ questionId, selectedOption, isCorrect }) => {
+      const item = bank?.byId.get(questionId);
+      return item && selectedOption !== undefined
+        ? [{ questionId, topicId: item.topicId, choice: selectedOption, correct: isCorrect === true }]
+        : [];
+    });
     try {
-      await repositories.examRuns.save(scope, next);
+      await saveExamRun(scope, next, answers);
       setSaveError(false);
     } catch {
       setSaveError(true);
     }
-  };
+  }, [bank, saveExamRun, scope.jurisdictionId, scope.categoryCode]);
+
+  useEffect(() => {
+    if (!bank || !run || run.status !== "active") return;
+    const timer = window.setInterval(() => {
+      const seconds = remainingExamSeconds(run, new Date());
+      setRemaining(seconds);
+      if (seconds === 0) {
+        void persist(finishExamRun(run, new Date(), "time"));
+      }
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [bank, run, persist]);
 
   const start = async () => {
-    if (!sets || !profile) return;
-    const pool = flattenQuestionSets(sets, scope.jurisdictionId, scope.categoryCode);
+    if (!bank || !profile) return;
+    const pool = flattenQuestionSets(bank.sets, scope.jurisdictionId, scope.categoryCode);
     try {
       const next = createExamRun(pool, {
         id: crypto.randomUUID(),
@@ -117,7 +123,8 @@ export default function Exam() {
     await persist(toggleExamReview(run, currentItem.questionId));
   };
 
-  if (sets === null) {
+  if (failed) return <BankError title={t.exam.title} onRetry={retry} />;
+  if (bank === null || !loaded) {
     return <LoadingState label={t.exam.loading} />;
   }
 
@@ -150,14 +157,16 @@ export default function Exam() {
       {saveError ? <p role="alert" className="error-text">{t.exam.saveError}</p> : null}
 
       {run?.status === "completed" ? (
-        <Card>
+        <Card className="stack-s">
           <h2>{run.result?.passed ? t.exam.passed : t.exam.failed}</h2>
           <p>{t.exam.resultCorrect(run.result?.correct ?? 0)}</p>
           <p>{t.exam.resultMistakes(run.result?.mistakes ?? 0)}</p>
           <p>{t.exam.resultUnanswered(run.result?.unanswered ?? 0)}</p>
+          <p className="muted small">{t.exam.counted}</p>
           <div className="actions">
-            <Button onClick={() => { void start(); }}>{t.exam.newRun}</Button>
-            <ButtonLink variant="secondary" to={to("results")}>{t.exam.history}</ButtonLink>
+            <ButtonLink to={to(`results?run=${run.id}`)}>{t.exam.reviewRun}</ButtonLink>
+            <Button variant="secondary" onClick={() => { void start(); }}>{t.exam.newRun}</Button>
+            <ButtonLink variant="ghost" to={to("results")}>{t.exam.history}</ButtonLink>
           </div>
         </Card>
       ) : run?.status === "active" && currentItem && currentQuestion ? (

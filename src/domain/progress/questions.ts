@@ -1,8 +1,9 @@
 import { z } from "zod";
 
+import { topicIdSchema } from "../content/common.ts";
 
 export const questionAttemptSchema = z.object({
-  topicId: z.string().regex(/^ua:t:/),
+  topicId: topicIdSchema,
   attempts: z.number().int().nonnegative(),
   correctAttempts: z.number().int().nonnegative(),
   incorrectAttempts: z.number().int().nonnegative(),

@@ -1,7 +1,9 @@
 import { type ContentBundle, contentBundleSchema } from "../domain/content/schema.ts";
 import { questionExplanationSetSchema, sourcePdfManifestSchema, verifiedNormReferenceSetSchema } from "../domain/content/explanation.ts";
+import { questionNoteSetSchema } from "../domain/content/question-note.ts";
 import { learningMaterialSetSchema } from "../domain/content/learning-material.ts";
 import { validateQuestionExplanations } from "../domain/content/validate-explanations.ts";
+import { validateQuestionNotes } from "../domain/content/validate-question-notes.ts";
 import { validateBundle } from "../domain/content/validate.ts";
 import { validateReviewLayers } from "../domain/content/validate-review-layers.ts";
 import { createContentRepository } from "./content-repository.ts";
@@ -19,6 +21,7 @@ const files = import.meta.glob<unknown>("../../content/*/{sources,topics,directi
 const questionFiles = import.meta.glob<unknown>("../../content/*/questions/*.json", { eager: true, import: "default" });
 const learningMaterialFiles = import.meta.glob<unknown>("../../content/*/lessons.json", { eager: true, import: "default" });
 const explanationFiles = import.meta.glob<unknown>("../../content/*/question-explanations.json", { eager: true, import: "default" });
+const noteFiles = import.meta.glob<unknown>("../../content/*/question-notes.json", { eager: true, import: "default" });
 const sourcePdfManifestFiles = import.meta.glob<unknown>("../../tools/ua-bank/manifest.json", { eager: true, import: "default" });
 const verifiedNormFiles = import.meta.glob<unknown>("../../content/*/verified-norms.json", { eager: true, import: "default" });
 const reviewLayerFiles = import.meta.glob<unknown>("../../content/*/{review-status,question-corrections,question-languages}.json", {
@@ -63,6 +66,12 @@ export function loadBundles(): ContentBundle[] {
         verifiedNormsByKey,
         pdfManifest.sourceId,
       ));
+      problems.push(...validateQuestionNotes(
+        noteFiles[`../../content/${id}/question-notes.json`],
+        questionsById,
+        new Map(bundle.sources.map((source) => [source.id, source] as const)),
+        verifiedNormsByKey,
+      ));
       const lessons = learningMaterialSetSchema.safeParse(learningMaterialFiles[`../../content/${id}/lessons.json`]);
       if (!lessons.success) {
         problems.push(...lessons.error.issues.map((issue) => `learning materials.${issue.path.join(".")}: ${issue.message}`));
@@ -97,4 +106,6 @@ export function loadBundles(): ContentBundle[] {
 const bundles = loadBundles();
 export const staticContent = createContentRepository(bundles, {
   ua: questionExplanationSetSchema.parse(explanationFiles["../../content/ua/question-explanations.json"]).explanations,
-});
+}, {
+  ua: questionNoteSetSchema.parse(noteFiles["../../content/ua/question-notes.json"]).notes,
+}, { includeDrafts: import.meta.env.VITE_SHOW_DRAFTS === "1" });

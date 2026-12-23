@@ -8,6 +8,8 @@ export const localizedSchema = z.object({ uk: z.string().min(1), ru: z.string().
 export type Localized = z.infer<typeof localizedSchema>;
 
 export const jurisdictionIdSchema = z.string().regex(/^[a-z]{2}(-[a-z0-9]{1,3})?$/);
+/** "ua:t:pdr-16": every id starts with its jurisdiction. */
+export const topicIdSchema = z.string().regex(/^[a-z]{2}(-[a-z0-9]{1,3})?:t:[a-z0-9-]+$/);
 export const slugSchema = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
 export const isoDateSchema = z.iso.date();
 export const statusSchema = z.enum([

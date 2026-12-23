@@ -1,7 +1,7 @@
 import { expect, it } from "vitest";
 
 import { parsePath } from "~/navigation/paths";
-import { prerenderPaths } from "../../scripts/prerender-paths";
+import { prerenderPaths, questionBankPaths } from "../../scripts/prerender-paths";
 
 it("pre-renders every language, country and section exactly once", () => {
   const paths = prerenderPaths();
@@ -12,4 +12,8 @@ it("pre-renders every language, country and section exactly once", () => {
   );
   // No component library in the published site.
   expect(paths.some((path) => path.includes("ui-kit"))).toBe(false);
+});
+
+it("writes a question file only for the categories that have questions", () => {
+  expect(questionBankPaths()).toEqual(["/bank/ua-b.json"]);
 });

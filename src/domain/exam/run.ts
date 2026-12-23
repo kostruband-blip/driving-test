@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { jurisdictionIdSchema } from "../content/common.ts";
+import { hasLinkedOptions } from "../content/linked-options.ts";
 import type { Question, QuestionSet } from "../content/schema.ts";
 
 export const examRunItemSchema = z.object({
@@ -67,10 +68,10 @@ export function createExamRun(
   if (eligible.length < args.questionCount) throw new Error(`Need ${args.questionCount} questions; only ${eligible.length} are eligible.`);
   const random = args.random ?? Math.random;
   const selected = shuffle([...eligible], random).slice(0, args.questionCount);
-  const items = selected.map(({ question }) => ({
-    questionId: question.id,
-    optionOrder: shuffle(question.options.map((_, index) => index + 1), random),
-  }));
+  const items = selected.map(({ question }) => {
+    const printed = question.options.map((_, index) => index + 1);
+    return { questionId: question.id, optionOrder: hasLinkedOptions(question) ? printed : shuffle(printed, random) };
+  });
   const startedAt = args.now.toISOString();
   return examRunSchema.parse({
     id: args.id,
@@ -122,11 +123,17 @@ export function finishExamRun(run: ExamRun, now: Date, reason: "submitted" | "ti
   });
 }
 
+/** How long the attempt took; an expired attempt never exceeds its limit. */
+export function examDurationSeconds(run: ExamRun): number {
+  const end = run.finishedAt ?? run.deadlineAt;
+  return Math.min(run.timeLimitSec, Math.max(0, Math.round((new Date(end).getTime() - new Date(run.startedAt).getTime()) / 1000)));
+}
+
 export function remainingExamSeconds(run: ExamRun, now: Date): number {
   return Math.max(0, Math.ceil((new Date(run.deadlineAt).getTime() - now.getTime()) / 1000));
 }
 
-function shuffle<T>(values: T[], random: () => number): T[] {
+export function shuffle<T>(values: T[], random: () => number): T[] {
   for (let index = values.length - 1; index > 0; index--) {
     const other = Math.floor(random() * (index + 1));
     [values[index], values[other]] = [values[other]!, values[index]!];
