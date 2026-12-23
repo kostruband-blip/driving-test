@@ -360,7 +360,7 @@ export const uk = {
     commonMistake: "Типова помилка",
     practicalExample: "Як це на дорозі",
     otherOptions: "Розбір решти варіантів",
-    noteTitle: { law_changed: "Закон змінився", key_disputed: "Відповідь під питанням" },
+    noteTitle: { law_changed: "Закон змінився", key_disputed: "Відповідь під питанням", key_clarified: "Уточнення до відповіді" },
     draftLabel: "Чернетка. Спеціаліст цей текст ще не перевірив.",
     explanationSource: "Нормативне джерело",
     saveFailed: "Не вдалося зберегти цю спробу. Перевірте, чи працює локальне сховище браузера.",

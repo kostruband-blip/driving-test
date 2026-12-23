@@ -9,7 +9,8 @@ import { officialRefSchema } from "./schema.ts";
  */
 export const questionNoteSchema = z.object({
   questionId: z.string().regex(/^ua:q:\d+(?:\.\d+)?-\d+$/),
-  kind: z.enum(["law_changed", "key_disputed"]),
+  /** `key_clarified`: the key is defensible, but another option also looks right. */
+  kind: z.enum(["law_changed", "key_disputed", "key_clarified"]),
   state: z.enum(["draft", "human_review_pending", "approved", "rejected"]),
   draftedAt: isoDateSchema,
   /** The key the note talks about: a new import with another key must not keep the note. */

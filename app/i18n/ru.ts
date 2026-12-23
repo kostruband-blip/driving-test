@@ -361,7 +361,7 @@ export const ru: Messages = {
     commonMistake: "Типичная ошибка",
     practicalExample: "Как это на дороге",
     otherOptions: "Разбор остальных вариантов",
-    noteTitle: { law_changed: "Закон изменился", key_disputed: "Ответ под вопросом" },
+    noteTitle: { law_changed: "Закон изменился", key_disputed: "Ответ под вопросом", key_clarified: "Уточнение к ответу" },
     draftLabel: "Черновик. Специалист этот текст ещё не проверил.",
     explanationSource: "Нормативный источник",
     saveFailed: "Не удалось сохранить эту попытку. Проверьте, работает ли локальное хранилище браузера.",
