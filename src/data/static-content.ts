@@ -1,5 +1,5 @@
 import { type ContentBundle, contentBundleSchema } from "../domain/content/schema.ts";
-import { questionExplanationSetSchema } from "../domain/content/explanation.ts";
+import { questionExplanationSetSchema, sourcePdfManifestSchema } from "../domain/content/explanation.ts";
 import { learningMaterialSetSchema } from "../domain/content/learning-material.ts";
 import { validateQuestionExplanations } from "../domain/content/validate-explanations.ts";
 import { validateBundle } from "../domain/content/validate.ts";
@@ -19,6 +19,7 @@ const files = import.meta.glob<unknown>("../../content/*/{sources,topics,directi
 const questionFiles = import.meta.glob<unknown>("../../content/*/questions/*.json", { eager: true, import: "default" });
 const learningMaterialFiles = import.meta.glob<unknown>("../../content/*/lessons.json", { eager: true, import: "default" });
 const explanationFiles = import.meta.glob<unknown>("../../content/*/question-explanations.json", { eager: true, import: "default" });
+const sourcePdfManifestFiles = import.meta.glob<unknown>("../../tools/ua-bank/manifest.json", { eager: true, import: "default" });
 const reviewLayerFiles = import.meta.glob<unknown>("../../content/*/{review-status,question-corrections,question-languages}.json", {
   eager: true,
   import: "default",
@@ -47,11 +48,15 @@ export function loadBundles(): ContentBundle[] {
     const problems = validateBundle(jurisdiction, bundle);
     if (id === "ua") {
       const questionsById = new Map(bundle.questionSets.flatMap((set) => set.questions.map((question) => [question.id, question] as const)));
+      const pdfManifest = sourcePdfManifestSchema.parse(sourcePdfManifestFiles["../../tools/ua-bank/manifest.json"]);
+      const pageCountsByPdfHash = new Map(pdfManifest.files.map((file) => [file.sha256, file.pageCount] as const));
+      const mediaHashes = new Map(pdfManifest.mediaFiles.map((file) => [file.name, file.sha256] as const));
       problems.push(...validateQuestionExplanations(
         explanationFiles[`../../content/${id}/question-explanations.json`],
         questionsById,
         new Map(bundle.sources.map((source) => [source.id, source] as const)),
-
+        pageCountsByPdfHash,
+        mediaHashes,
       ));
       const lessons = learningMaterialSetSchema.safeParse(learningMaterialFiles[`../../content/${id}/lessons.json`]);
       if (!lessons.success) {

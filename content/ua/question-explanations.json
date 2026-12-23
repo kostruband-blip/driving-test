@@ -143,8 +143,15 @@
       "visualEvidence": {
         "sourceId": "ua:src:hsc-order-225",
         "sourcePage": 223,
-        "comparison": "matched",
-        "rightsStatus": "unresolved"
+        "pageWithinPdf": 27,
+        "sourcePdfSha256": "3350e0654c5ab006fe24557d884f2d1ba98c861ee0fef6f6ab3e61bfd6489c40",
+        "imageAssetSha256": [
+          "7145d3023fd094d51b2453aff9bf2fa4b2e7ecec52cac1948e78ff5125a2142a"
+        ],
+        "comparison": "agent_matched",
+        "rightsStatus": "unresolved",
+        "checker": "agent",
+        "checkedAt": "2026-12-22"
       }
     },
     {
@@ -288,8 +295,15 @@
       "visualEvidence": {
         "sourceId": "ua:src:hsc-order-225",
         "sourcePage": 353,
-        "comparison": "matched",
-        "rightsStatus": "unresolved"
+        "pageWithinPdf": 73,
+        "sourcePdfSha256": "cde0937a28efdb810c5ad28985cea7ed93f9266e26b3367080277915acfc7bfe",
+        "imageAssetSha256": [
+          "12dbee5b274de412a16d5c8e0318e6e5201fca70451273326ad9993b2a5986a2"
+        ],
+        "comparison": "agent_matched",
+        "rightsStatus": "unresolved",
+        "checker": "agent",
+        "checkedAt": "2026-12-22"
       }
     },
     {
@@ -433,8 +447,15 @@
       "visualEvidence": {
         "sourceId": "ua:src:hsc-order-225",
         "sourcePage": 353,
-        "comparison": "matched",
-        "rightsStatus": "unresolved"
+        "pageWithinPdf": 73,
+        "sourcePdfSha256": "cde0937a28efdb810c5ad28985cea7ed93f9266e26b3367080277915acfc7bfe",
+        "imageAssetSha256": [
+          "14830a0789c884967320367ec26ea853503f88b26173de2878708c45f33050a6"
+        ],
+        "comparison": "agent_matched",
+        "rightsStatus": "unresolved",
+        "checker": "agent",
+        "checkedAt": "2026-12-22"
       }
     },
     {
@@ -578,8 +599,15 @@
       "visualEvidence": {
         "sourceId": "ua:src:hsc-order-225",
         "sourcePage": 357,
-        "comparison": "matched",
-        "rightsStatus": "unresolved"
+        "pageWithinPdf": 77,
+        "sourcePdfSha256": "cde0937a28efdb810c5ad28985cea7ed93f9266e26b3367080277915acfc7bfe",
+        "imageAssetSha256": [
+          "cc45e0898dd07ada85b6aebe99bed2f6570f4d14f2d5e40fb433fe26ae35825c"
+        ],
+        "comparison": "agent_matched",
+        "rightsStatus": "unresolved",
+        "checker": "agent",
+        "checkedAt": "2026-12-22"
       }
     },
     {
@@ -597,8 +625,8 @@
         "ru": "Пункт 34 ПДД определяет надпись STOP как 1.21: она обозначает приближение к поперечной разметке 1.12. Остановиться нужно именно там, где этого требует знак, сигнал светофора или регулировщик, а не только из-за слова на покрытии."
       },
       "visualAnalysis": {
-        "uk": "На вихідній сторінці PDF напис STOP розташований на підході до поперечної стоп-лінії.",
-        "ru": "На исходной странице PDF надпись STOP расположена на подъезде к поперечной стоп-линии."
+        "uk": "До питання не додано ілюстрації. Візуального сценарію для аналізу немає; звірено лише текст варіантів у вихідному PDF.",
+        "ru": "К вопросу не приложена иллюстрация. Визуального сценария для анализа нет; в исходном PDF сопоставлен только текст вариантов."
       },
       "practicalExample": {
         "uk": "Після напису уважно шукайте поперечну лінію та виконуйте вимогу зупинки, якщо її задає знак або сигнал.",
@@ -723,8 +751,13 @@
       "visualEvidence": {
         "sourceId": "ua:src:hsc-order-225",
         "sourcePage": 360,
-        "comparison": "matched",
-        "rightsStatus": "unresolved"
+        "pageWithinPdf": 3,
+        "sourcePdfSha256": "40a7e1520ba519c9545c474eecfd6a291908374a1d2b150a354e5ba372145a12",
+        "imageAssetSha256": [],
+        "comparison": "not_applicable",
+        "rightsStatus": "not_applicable",
+        "checker": "agent",
+        "checkedAt": "2026-12-22"
       }
     }
   ]

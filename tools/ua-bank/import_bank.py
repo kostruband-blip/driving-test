@@ -313,13 +313,17 @@ def main():
         write_topic(slug, questions)
 
     pictures = list(MEDIA_DIR.glob("*.webp"))
+    pages_per_file = {}
+    for page_path, _ in pages:
+        pages_per_file[page_path] = pages_per_file.get(page_path, 0) + 1
     manifest = {
         "note": "Written by import_bank.py. Input files, counts and corrections of the last import.",
-        "files": [{"name": p.name, "sha256": hashlib.sha256(p.read_bytes()).hexdigest()} for p in files],
+        "files": [{"name": p.name, "sha256": hashlib.sha256(p.read_bytes()).hexdigest(), "pageCount": pages_per_file[p]} for p in files],
         "questions": sum(len(q) for q in topics.values()),
         "questionsWithPictures": sum(1 for q in (x for t in topics.values() for x in t) if q["images"]),
         "pictureFiles": len(pictures),
         "pictureBytes": sum(p.stat().st_size for p in pictures),
+        "mediaFiles": [{"name": p.name, "sha256": hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(pictures)],
         "sections": {s["id"]: len(s["questions"]) for s in sections if s["id"] in TOPIC_OF},
         "excludedSections": {s["id"]: len(s["questions"]) for s in sections if s["id"] not in TOPIC_OF},
         "corrections": [f"{o['ref']}: {o['reason']}" for o in overrides],
