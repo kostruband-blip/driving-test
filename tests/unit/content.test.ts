@@ -56,13 +56,14 @@ describe("repository content", () => {
     }
     const pictures = new Set(all.flatMap((question) => question.images.map((image) => image.src)));
     expect([...pictures].filter((src) => !existsSync(`public/${src}`))).toEqual([]);
-    expect(await staticContent.getQuestionExplanations(UA_B, all.slice(0, 2).map((question) => question.id))).toEqual({});
+    // Skipped until a specialist answers, so they have no explanation at all.
+    expect(await staticContent.getQuestionExplanations(UA_B, ["ua:q:4-14", "ua:q:23-16"])).toEqual({});
     // Its picture does not settle the lane of the car, so this explanation stays a draft.
     expect(await staticContent.getQuestionExplanations(UA_B, ["ua:q:18-2"])).toEqual({});
     // No draft reaches a learner.
     const ids = all.map((question) => question.id);
     const explanations = Object.values(await staticContent.getQuestionExplanations(UA_B, ids));
-    expect(explanations).toHaveLength(154);
+    expect(explanations).toHaveLength(270);
     expect(explanations.filter((item) => item.state !== "approved" && item.state !== "published")).toEqual([]);
     expect(Object.values(await staticContent.getQuestionNotes(UA_B, ids)).filter((item) => item.state !== "approved" && item.state !== "published")).toEqual([]);
     expect(readdirSync("public/media/ua/q")).toHaveLength(pictures.size);
