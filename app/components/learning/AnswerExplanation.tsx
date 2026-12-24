@@ -1,5 +1,6 @@
 import { TriangleAlert } from "lucide-react";
 
+import { type OptionOrder, renumberOptions, shownNumber } from "@/domain/content/option-order";
 import type { OfficialRef, Question } from "@/domain/content/schema";
 import { Button } from "~/components/ui/Button";
 import { ExternalLink } from "~/components/ui/ExternalLink";
@@ -12,10 +13,12 @@ import styles from "./learning.module.css";
  * line that there is none yet, and then a note when that answer is inexact or the law has changed.
  * The answer for the exam comes first: the learner is graded by the official key.
  */
-export function AnswerExplanation({ question, chosen, topicId, officialRef, heading: Heading = "h3" }: {
+export function AnswerExplanation({ question, chosen, order, topicId, officialRef, heading: Heading = "h3" }: {
   question: Question;
   /** 1-based chosen option; nothing when the learner only looked at the answer. */
   chosen?: number;
+  /** The order in which the learner saw the options; the texts name them by their numbers. */
+  order?: OptionOrder;
   /** The texts are kept in one file per topic. */
   topicId: string;
   officialRef?: OfficialRef;
@@ -26,8 +29,14 @@ export function AnswerExplanation({ question, chosen, topicId, officialRef, head
   const explanation = texts?.explanations[question.id];
   const note = texts?.notes[question.id];
   const id = `explanation-${question.id}`;
-  const reasonOf = (option: number) => explanation?.optionReasons.find((item) => item.option === option)?.reason[locale];
-  const others = explanation?.optionReasons.filter((item) => item.option !== chosen && item.option !== question.answer) ?? [];
+  const say = (text: { uk: string; ru: string }) => renumberOptions(text[locale], order);
+  const reasonOf = (option: number) => {
+    const found = explanation?.optionReasons.find((item) => item.option === option);
+    return found ? say(found.reason) : undefined;
+  };
+  const others = explanation?.optionReasons.filter((item) => item.option !== chosen && item.option !== question.answer)
+    .map((item) => ({ number: shownNumber(item.option, order), reason: say(item.reason) }))
+    .sort((a, b) => a.number - b.number) ?? [];
   // A note says that the official key differs from the law or is disputed, so the key is not called correct.
   const keyLabel = note ? t.quiz.examReason : t.quiz.correctReason;
   // The public build carries no drafts; the label is for the private build with drafts.
@@ -45,18 +54,18 @@ export function AnswerExplanation({ question, chosen, topicId, officialRef, head
           <>
             {explanation.state === "published" ? <p className={styles.draft}>{t.quiz.publishedLabel}</p> : null}
             {explanation.state === "published" || explanation.state === "approved" ? null : draft}
-            <p><strong>{explanation.shortConclusion[locale]}</strong></p>
-            {chosen !== undefined && chosen !== question.answer ? <p><strong>{t.quiz.selectedReason} ({chosen}):</strong> {reasonOf(chosen)}</p> : null}
-            <p><strong>{keyLabel} ({question.answer}):</strong> {reasonOf(question.answer)}</p>
-            <p>{explanation.explanation[locale]}</p>
-            <p><strong>{t.quiz.commonMistake}:</strong> {explanation.commonMistake[locale]}</p>
-            <p><strong>{t.quiz.practicalExample}:</strong> {explanation.practicalExample[locale]}</p>
+            <p><strong>{say(explanation.shortConclusion)}</strong></p>
+            {chosen !== undefined && chosen !== question.answer ? <p><strong>{t.quiz.selectedReason} ({shownNumber(chosen, order)}):</strong> {reasonOf(chosen)}</p> : null}
+            <p><strong>{keyLabel} ({shownNumber(question.answer, order)}):</strong> {reasonOf(question.answer)}</p>
+            <p>{say(explanation.explanation)}</p>
+            <p><strong>{t.quiz.commonMistake}:</strong> {say(explanation.commonMistake)}</p>
+            <p><strong>{t.quiz.practicalExample}:</strong> {say(explanation.practicalExample)}</p>
             {others.length > 0 ? (
               <details>
                 <summary>{t.quiz.otherOptions}</summary>
                 <dl>
                   {others.map((item) => (
-                    <div key={item.option}><dt>{item.option}.</dt><dd>{item.reason[locale]}</dd></div>
+                    <div key={item.number}><dt>{item.number}.</dt><dd>{item.reason}</dd></div>
                   ))}
                 </dl>
               </details>
@@ -74,7 +83,7 @@ export function AnswerExplanation({ question, chosen, topicId, officialRef, head
         <section className={styles.lawNote} aria-labelledby={`note-${question.id}`}>
           <Heading id={`note-${question.id}`}><TriangleAlert size={18} aria-hidden />{t.quiz.noteTitle[note.kind]}</Heading>
           {note.state === "approved" || note.state === "published" ? null : draft}
-          <p>{note.text[locale]}</p>
+          <p>{say(note.text)}</p>
           <References references={note.references} />
         </section>
       ) : null}

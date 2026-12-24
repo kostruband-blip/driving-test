@@ -17,3 +17,20 @@
 .backup {
   margin-block: var(--s-3);
 }
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+  min-height: var(--tap);
+  cursor: pointer;
+}
+.check input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.15rem 0 0;
+  accent-color: var(--c-primary);
+}
+.check span span {
+  display: block;
+}

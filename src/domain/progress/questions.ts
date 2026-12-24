@@ -55,15 +55,3 @@ export function recordQuestionAttempt(
     },
   };
 }
-
-/** The errors list clears after two consecutive correct answers, not one lucky guess. */
-export function isQuestionMastered(attempt: QuestionAttempt | undefined): boolean {
-  return (attempt?.consecutiveCorrect ?? 0) >= 2;
-}
-
-export function questionsToReview(progress: QuestionProgress): string[] {
-  return Object.entries(progress.questions)
-    .filter(([, attempt]) => attempt.incorrectAttempts > 0 && !isQuestionMastered(attempt))
-    .sort(([, a], [, b]) => (a.lastAnsweredAt ?? "").localeCompare(b.lastAnsweredAt ?? ""))
-    .map(([questionId]) => questionId);
-}

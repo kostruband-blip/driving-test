@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import type { ExamRun } from "@/domain/exam/run";
+import { type CardDeck, emptyCardDeck, rateCard } from "@/domain/learning/cards";
 import { emptyQuestionProgress } from "@/domain/progress/questions";
 import { assessReadiness, passChance, studyPlan, weakTopics } from "@/domain/progress/readiness";
 import { answerInTopic, emptyTopicRuns, restartTopic, unfinishedTopic } from "@/domain/progress/topic-runs";
@@ -46,15 +47,18 @@ describe("the plan for today", () => {
   const now = new Date("2026-12-20T12:00:00.000Z");
   const base = { cards: { cards: {} } as never, runs: emptyTopicRuns(), history: [], counts: { "ua:t:a": 10 }, now };
 
-  it("starts with new questions and an exam", () => {
-    expect(studyPlan({ ...base, progress: progressOf([]) }).map((step) => step.kind)).toEqual(["unseen", "exam"]);
+  it("offers an exam at first: new questions come with the lesson", () => {
+    expect(studyPlan({ ...base, progress: progressOf([]) }).map((step) => step.kind)).toEqual(["exam"]);
     expect(studyPlan({ ...base, progress: progressOf([]), counts: {} })).toEqual([]);
   });
 
   it("puts mistakes and the unfinished topic first and leaves out a second exam of the day", () => {
     const runs = answerInTopic(emptyTopicRuns(), "ua:t:a", "q-0", 1, now);
-    const plan = studyPlan({ ...base, progress: progressOf([["ua:t:a", false]]), runs, history: [run(20, 20)] });
-    expect(plan).toEqual([{ kind: "errors", count: 1 }, { kind: "resume", topicId: "ua:t:a", done: 1, total: 10 }, { kind: "unseen", count: 9 }]);
+    const missed = rateCard(emptyCardDeck(), "q-0", "ua:t:a", "again", now);
+    const plan = (cards: CardDeck) => studyPlan({ ...base, cards, progress: progressOf([["ua:t:a", false]]), runs, history: [run(20, 20)] });
+    expect(plan(missed)).toEqual([{ kind: "errors", count: 1 }, { kind: "resume", topicId: "ua:t:a", done: 1, total: 10 }]);
+    // Put right once: the mistake waits for tomorrow.
+    expect(plan(rateCard(missed, "q-0", "ua:t:a", "good", now))).toEqual([{ kind: "resume", topicId: "ua:t:a", done: 1, total: 10 }]);
   });
 });
 

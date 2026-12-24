@@ -16,6 +16,8 @@ export const DEV_SECTION = "ui-kit";
 /** Pages of one jurisdiction and category that have no further parameters. */
 export const CONTEXT_SECTIONS = [
   "",
+  "study",
+  "search",
   "tools",
   "learn",
   "learn/rules",
@@ -25,6 +27,7 @@ export const CONTEXT_SECTIONS = [
   "learn/markings",
   "learn/cards",
   "scenarios",
+  "scenarios/junctions",
   "practice",
   "practice/topics",
   "practice/training",

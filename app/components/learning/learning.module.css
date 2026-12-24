@@ -244,3 +244,11 @@
 .question > .explanation {
   background: var(--c-bg);
 }
+.keysHint {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .keysHint {
+    display: block;
+  }
+}

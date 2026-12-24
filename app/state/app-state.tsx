@@ -8,6 +8,7 @@ import type { CardDeck, CardRating } from "@/domain/learning/cards";
 import type { TrainingSession } from "@/domain/learning/training";
 import type { Activity } from "@/domain/progress/activity";
 import type { Favorites } from "@/domain/progress/favorites";
+import type { DayHistory } from "@/domain/progress/days";
 import type { TopicRuns } from "@/domain/progress/topic-runs";
 import type { QuestionProgress } from "@/domain/progress/questions";
 import { type Scope, scopeKey } from "@/domain/jurisdiction/schema";
@@ -183,13 +184,15 @@ function useSaved<T>(scope: Scope, load: (scope: Scope) => Promise<{ value: T }>
   return loaded?.key === scopeKey(scope) ? loaded.value : null;
 }
 
-const { questionProgress, activity, favorites, cards, topicRuns, examRuns } = repositories;
+const { questionProgress, activity, favorites, cards, topicRuns, examRuns, days } = repositories;
 const loadExamHistory = async (scope: Scope) => ({ value: await examRuns.history(scope) });
 export const useQuestionProgress = (scope: Scope): QuestionProgress | null => useSaved(scope, questionProgress.load);
 export const useActivity = (scope: Scope): Activity | null => useSaved(scope, activity.load);
 export const useFavorites = (scope: Scope): Favorites | null => useSaved(scope, favorites.load);
 export const useTopicRuns = (scope: Scope): TopicRuns | null => useSaved(scope, topicRuns.load);
 export const useExamHistory = (scope: Scope): ExamRun[] | null => useSaved(scope, loadExamHistory);
+export const useDayHistory = (scope: Scope): DayHistory | null => useSaved(scope, days.load);
+/** The schedule of repetitions of every question met so far. */
 export const useCardDeck = (scope: Scope): CardDeck | null => useSaved(scope, cards.load);
 
 /** The study context for pages whose address has no country (profile, settings). */

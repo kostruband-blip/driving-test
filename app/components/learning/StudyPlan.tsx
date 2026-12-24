@@ -1,13 +1,15 @@
+import { GraduationCap } from "lucide-react";
 import { useMemo } from "react";
 import { Link } from "react-router";
 
 import { slugOf } from "@/domain/content/common";
+import { examPlan, todayCounts } from "@/domain/progress/exam-plan";
 import { type StudyStep, assessReadiness, studyPlan, weakTopics } from "@/domain/progress/readiness";
 import { ButtonLink } from "~/components/ui/Button";
 import { Card } from "~/components/ui/Card";
 import { LoadingState } from "~/components/ui/States";
 import { useI18n } from "~/i18n/context";
-import { useCardDeck, useExamHistory, useQuestionProgress, useTopicRuns } from "~/state/app-state";
+import { useAppState, useCardDeck, useDayHistory, useExamHistory, useQuestionProgress, useTopicRuns } from "~/state/app-state";
 import { useScope, useScopeLinks } from "~/state/scope-context";
 import styles from "./StudyPlan.module.css";
 
@@ -26,6 +28,8 @@ export function TodayPlan() {
   const cards = useCardDeck(scope);
   const runs = useTopicRuns(scope);
   const history = useExamHistory(scope);
+  const days = useDayHistory(scope);
+  const { preferences } = useAppState();
   const titleOf = useTopicTitle();
 
   const steps = useMemo(() => {
@@ -38,19 +42,32 @@ export function TodayPlan() {
     const text = t.today.steps;
     switch (step.kind) {
       case "errors": return { to: to("practice/training?preset=errors"), title: text.errors.title, hint: text.errors.hint(step.count) };
-      case "cards": return { to: to("learn/cards"), title: text.cards.title, hint: text.cards.hint(step.count) };
       case "resume": return { to: to(`practice/topics/${slugOf(step.topicId)}`), title: text.resume.title(titleOf(step.topicId)), hint: text.resume.hint(step.done, step.total) };
       case "weak": return { to: to(`learn/topics/${slugOf(step.topicId)}`), title: text.weak.title(titleOf(step.topicId)), hint: text.weak.hint(step.wrong, step.answered) };
-      case "unseen": return { to: to("practice/training?preset=unseen"), title: text.unseen.title, hint: text.unseen.hint(step.count) };
       case "exam": return { to: to("exam"), title: text.exam.title, hint: text.exam.hint };
     }
   };
 
-  if (steps?.length === 0) return null;
+  const total = Object.values(content.questions).reduce((sum, { count }) => sum + count, 0);
+  if (total === 0) return null;
+  const now = new Date();
+  const counts = cards && days ? todayCounts(cards, days, total, now) : null;
+  // Without an exam date the lesson itself decides how much is new; with one the plan names the number.
+  const plan = counts && days && preferences?.examDate ? examPlan(counts, days, preferences.examDate, now) : null;
+  const goal = plan && counts && plan.daysLeft > 0 ? Math.min(counts.unseen, Math.max(0, plan.newPerDay - plan.newToday)) : null;
   return (
     <section aria-labelledby="today-title">
       <div className="section-head"><h2 id="today-title">{t.today.title}</h2></div>
-      {steps === null ? <LoadingState label={t.common.loading} /> : (
+      <Card className={styles.start}>
+        <div>
+          <p>{t.today.explain}</p>
+          {counts ? <p className="muted small">{goal === null ? t.today.due(counts.due) : t.today.mix(counts.due, goal)}</p> : null}
+        </div>
+        <ButtonLink size="lg" icon={<GraduationCap size={20} aria-hidden />} to={to("study")}>{t.today.start}</ButtonLink>
+      </Card>
+      {steps === null ? <LoadingState label={t.common.loading} /> : steps.length === 0 ? null : (
+        <>
+        <h3 className={styles.more}>{t.today.more}</h3>
         <ol className={styles.steps}>
           {steps.map((step) => {
             const { to: target, title, hint } = show(step);
@@ -64,6 +81,7 @@ export function TodayPlan() {
             );
           })}
         </ol>
+        </>
       )}
     </section>
   );

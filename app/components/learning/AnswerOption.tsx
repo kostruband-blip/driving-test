@@ -35,6 +35,7 @@ export function AnswerOption({
   return (
     <button
       type="button"
+      data-answer
       className={`${styles.option} ${styles[state]}`}
       aria-pressed={state === "selected" || undefined}
       aria-disabled={locked || undefined}

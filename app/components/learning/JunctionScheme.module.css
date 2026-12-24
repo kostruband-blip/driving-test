@@ -1,0 +1,11 @@
+.scheme {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+  border-radius: var(--r-m);
+  user-select: none;
+}
+.car {
+  cursor: pointer;
+}

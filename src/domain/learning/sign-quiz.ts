@@ -1,5 +1,5 @@
 import type { RoadElement } from "../content/road-element.ts";
-import { shuffle } from "../exam/run.ts";
+import { shuffle } from "../random.ts";
 
 export interface SignRound {
   sign: RoadElement;

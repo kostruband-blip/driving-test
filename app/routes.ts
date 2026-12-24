@@ -20,6 +20,8 @@ export default [
       index("routes/country.tsx"),
       route(":category", "routes/scope.tsx", [
         index("routes/home.tsx"),
+        route("study", "routes/study.tsx"),
+        route("search", "routes/search.tsx"),
         route("tools", "routes/tools.tsx"),
         ...prefix("learn", [
           index("routes/learn/index.tsx"),
@@ -34,6 +36,7 @@ export default [
           route("cards", "routes/learn/cards.tsx"),
         ]),
         route("scenarios", "routes/scenarios.tsx"),
+        route("scenarios/junctions", "routes/junctions.tsx"),
         route("practice", "routes/practice.tsx"),
         route("practice/topics", "routes/practice-topics.tsx"),
         route("practice/training", "routes/practice-training.tsx"),

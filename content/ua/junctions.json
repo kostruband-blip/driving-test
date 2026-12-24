@@ -1,0 +1,644 @@
+{
+  "schemaVersion": 1,
+  "jurisdictionId": "ua",
+  "state": "published",
+  "publishedAt": "2026-12-23",
+  "scenes": [
+    {
+      "id": "equal-two",
+      "layout": "cross",
+      "arms": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "title": {
+        "uk": "Рівнозначні дороги",
+        "ru": "Равнозначные дороги"
+      },
+      "intro": {
+        "uk": "Знаків немає, покриття однакове: дороги рівнозначні.",
+        "ru": "Знаков нет, покрытие одинаковое: дороги равнозначные."
+      },
+      "vehicles": [
+        {
+          "id": "you",
+          "kind": "car",
+          "from": "south",
+          "to": "north",
+          "you": true
+        },
+        {
+          "id": "a",
+          "kind": "car",
+          "from": "east",
+          "to": "west"
+        }
+      ]
+    },
+    {
+      "id": "equal-three",
+      "layout": "cross",
+      "arms": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "title": {
+        "uk": "Рівнозначні дороги, троє водіїв",
+        "ru": "Равнозначные дороги, трое водителей"
+      },
+      "intro": {
+        "uk": "Знаків немає. Кожен дивиться, хто наближається праворуч.",
+        "ru": "Знаков нет. Каждый смотрит, кто приближается справа."
+      },
+      "vehicles": [
+        {
+          "id": "you",
+          "kind": "car",
+          "from": "south",
+          "to": "north",
+          "you": true
+        },
+        {
+          "id": "a",
+          "kind": "car",
+          "from": "east",
+          "to": "west"
+        },
+        {
+          "id": "b",
+          "kind": "car",
+          "from": "north",
+          "to": "south"
+        }
+      ]
+    },
+    {
+      "id": "t-equal",
+      "layout": "cross",
+      "arms": [
+        "east",
+        "south",
+        "west"
+      ],
+      "title": {
+        "uk": "Дорога примикає праворуч",
+        "ru": "Дорога примыкает справа"
+      },
+      "intro": {
+        "uk": "Знаків немає. Те, що ви їдете прямо, переваги не дає.",
+        "ru": "Знаков нет. То, что вы едете прямо, преимущества не даёт."
+      },
+      "vehicles": [
+        {
+          "id": "you",
+          "kind": "car",
+          "from": "west",
+          "to": "east",
+          "you": true
+        },
+        {
+          "id": "a",
+          "kind": "car",
+          "from": "south",
+          "to": "west"
+        },
+        {
+          "id": "b",
+          "kind": "car",
+          "from": "east",
+          "to": "west"
+        }
+      ]
+    },
+    {
+      "id": "main-secondary",
+      "layout": "cross",
+      "arms": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "main": [
+        "west",
+        "east"
+      ],
+      "secondarySign": "yield",
+      "title": {
+        "uk": "Ви на другорядній дорозі",
+        "ru": "Вы на второстепенной дороге"
+      },
+      "intro": {
+        "uk": "Перед вами знак «Дати дорогу», перехрещувана дорога головна.",
+        "ru": "Перед вами знак «Уступить дорогу», пересекаемая дорога главная."
+      },
+      "vehicles": [
+        {
+          "id": "you",
+          "kind": "car",
+          "from": "south",
+          "to": "north",
+          "you": true
+        },
+        {
+          "id": "a",
+          "kind": "car",
+          "from": "west",
+          "to": "east"
+        },
+        {
+          "id": "b",
+          "kind": "car",
+          "from": "east",
+          "to": "south"
+        }
+      ]
+    },
+    {
+      "id": "main-left",
+      "layout": "cross",
+      "arms": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "main": [
+        "west",
+        "east"
+      ],
+      "secondarySign": "yield",
+      "title": {
+        "uk": "Поворот ліворуч із головної",
+        "ru": "Поворот налево с главной"
+      },
+      "intro": {
+        "uk": "Ви на головній дорозі й повертаєте ліворуч.",
+        "ru": "Вы на главной дороге и поворачиваете налево."
+      },
+      "vehicles": [
+        {
+          "id": "you",
+          "kind": "car",
+          "from": "west",
+          "to": "north",
+          "you": true
+        },
+        {
+          "id": "a",
+          "kind": "car",
+          "from": "east",
+          "to": "west"
+        },
+        {
+          "id": "b",
+          "kind": "car",
+          "from": "north",
+          "to": "south"
+        }
+      ]
+    },
+    {
+      "id": "stop-both",
+      "layout": "cross",
+      "arms": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "main": [
+        "west",
+        "east"
+      ],
+      "secondarySign": "stop",
+      "title": {
+        "uk": "Двоє на другорядній дорозі",
+        "ru": "Двое на второстепенной дороге"
+      },
+      "intro": {
+        "uk": "Перед вами й перед зустрічним автомобілем знак STOP. Ви повертаєте ліворуч.",
+        "ru": "Перед вами и перед встречным автомобилем знак STOP. Вы поворачиваете налево."
+      },
+      "vehicles": [
+        {
+          "id": "you",
+          "kind": "car",
+          "from": "south",
+          "to": "west",
+          "you": true
+        },
+        {
+          "id": "a",
+          "kind": "car",
+          "from": "north",
+          "to": "south"
+        },
+        {
+          "id": "b",
+          "kind": "car",
+          "from": "west",
+          "to": "east"
+        }
+      ]
+    },
+    {
+      "id": "main-turns",
+      "layout": "cross",
+      "arms": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "main": [
+        "south",
+        "east"
+      ],
+      "secondarySign": "yield",
+      "title": {
+        "uk": "Головна змінює напрямок: ви на головній",
+        "ru": "Главная меняет направление: вы на главной"
+      },
+      "intro": {
+        "uk": "Табличка під знаком показує: головна дорога повертає праворуч. Ви їдете прямо.",
+        "ru": "Табличка под знаком показывает: главная дорога поворачивает направо. Вы едете прямо."
+      },
+      "vehicles": [
+        {
+          "id": "you",
+          "kind": "car",
+          "from": "south",
+          "to": "north",
+          "you": true
+        },
+        {
+          "id": "a",
+          "kind": "car",
+          "from": "east",
+          "to": "west"
+        },
+        {
+          "id": "b",
+          "kind": "car",
+          "from": "west",
+          "to": "east"
+        }
+      ]
+    },
+    {
+      "id": "main-turns-secondary",
+      "layout": "cross",
+      "arms": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "main": [
+        "south",
+        "east"
+      ],
+      "secondarySign": "yield",
+      "title": {
+        "uk": "Головна змінює напрямок: ви на другорядній",
+        "ru": "Главная меняет направление: вы на второстепенной"
+      },
+      "intro": {
+        "uk": "Перед вами й перед автомобілем Б знак «Дати дорогу».",
+        "ru": "Перед вами и перед автомобилем Б знак «Уступить дорогу»."
+      },
+      "vehicles": [
+        {
+          "id": "you",
+          "kind": "car",
+          "from": "north",
+          "to": "south",
+          "you": true
+        },
+        {
+          "id": "a",
+          "kind": "car",
+          "from": "east",
+          "to": "south"
+        },
+        {
+          "id": "b",
+          "kind": "car",
+          "from": "west",
+          "to": "east"
+        }
+      ]
+    },
+    {
+      "id": "tram-equal",
+      "layout": "cross",
+      "arms": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "title": {
+        "uk": "Трамвай на рівнозначній дорозі",
+        "ru": "Трамвай на равнозначной дороге"
+      },
+      "intro": {
+        "uk": "Знаків немає. Трамвай наближається ліворуч від вас.",
+        "ru": "Знаков нет. Трамвай приближается слева от вас."
+      },
+      "vehicles": [
+        {
+          "id": "you",
+          "kind": "car",
+          "from": "south",
+          "to": "north",
+          "you": true
+        },
+        {
+          "id": "t",
+          "kind": "tram",
+          "from": "west",
+          "to": "east"
+        },
+        {
+          "id": "a",
+          "kind": "car",
+          "from": "east",
+          "to": "west"
+        }
+      ]
+    },
+    {
+      "id": "tram-secondary",
+      "layout": "cross",
+      "arms": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "main": [
+        "west",
+        "east"
+      ],
+      "secondarySign": "yield",
+      "title": {
+        "uk": "Трамвай на другорядній дорозі",
+        "ru": "Трамвай на второстепенной дороге"
+      },
+      "intro": {
+        "uk": "Ви на головній дорозі. Перед трамваєм знак «Дати дорогу».",
+        "ru": "Вы на главной дороге. Перед трамваем знак «Уступить дорогу»."
+      },
+      "vehicles": [
+        {
+          "id": "you",
+          "kind": "car",
+          "from": "west",
+          "to": "east",
+          "you": true
+        },
+        {
+          "id": "t",
+          "kind": "tram",
+          "from": "south",
+          "to": "north"
+        },
+        {
+          "id": "a",
+          "kind": "car",
+          "from": "east",
+          "to": "south"
+        }
+      ]
+    },
+    {
+      "id": "tram-along",
+      "layout": "cross",
+      "arms": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "main": [
+        "south",
+        "north"
+      ],
+      "secondarySign": "yield",
+      "title": {
+        "uk": "Поворот ліворуч і трамвай поруч",
+        "ru": "Поворот налево и трамвай рядом"
+      },
+      "intro": {
+        "uk": "Ви на головній дорозі й повертаєте ліворуч. Трамвай іде в тому самому напрямку, що й ви.",
+        "ru": "Вы на главной дороге и поворачиваете налево. Трамвай идёт в том же направлении, что и вы."
+      },
+      "vehicles": [
+        {
+          "id": "you",
+          "kind": "car",
+          "from": "south",
+          "to": "west",
+          "you": true
+        },
+        {
+          "id": "t",
+          "kind": "tram",
+          "from": "south",
+          "to": "north"
+        },
+        {
+          "id": "a",
+          "kind": "car",
+          "from": "north",
+          "to": "south"
+        }
+      ]
+    },
+    {
+      "id": "green-left",
+      "layout": "cross",
+      "arms": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "main": [
+        "west",
+        "east"
+      ],
+      "secondarySign": "yield",
+      "lights": {
+        "green": [
+          "south",
+          "north"
+        ]
+      },
+      "title": {
+        "uk": "Світлофор і знаки разом",
+        "ru": "Светофор и знаки вместе"
+      },
+      "intro": {
+        "uk": "Світлофор працює, для вас зелений. Знаки пріоритету зараз не діють.",
+        "ru": "Светофор работает, для вас зелёный. Знаки приоритета сейчас не действуют."
+      },
+      "vehicles": [
+        {
+          "id": "you",
+          "kind": "car",
+          "from": "south",
+          "to": "west",
+          "you": true
+        },
+        {
+          "id": "a",
+          "kind": "car",
+          "from": "north",
+          "to": "south"
+        },
+        {
+          "id": "b",
+          "kind": "car",
+          "from": "west",
+          "to": "east"
+        }
+      ]
+    },
+    {
+      "id": "flashing",
+      "layout": "cross",
+      "arms": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "main": [
+        "west",
+        "east"
+      ],
+      "secondarySign": "yield",
+      "lights": "flashing",
+      "title": {
+        "uk": "Світлофор блимає жовтим",
+        "ru": "Светофор мигает жёлтым"
+      },
+      "intro": {
+        "uk": "Жовтий миготливий не регулює рух: перехрестя нерегульоване, діють знаки.",
+        "ru": "Жёлтый мигающий не регулирует движение: перекрёсток нерегулируемый, действуют знаки."
+      },
+      "vehicles": [
+        {
+          "id": "you",
+          "kind": "car",
+          "from": "south",
+          "to": "east",
+          "you": true
+        },
+        {
+          "id": "a",
+          "kind": "car",
+          "from": "west",
+          "to": "east"
+        },
+        {
+          "id": "b",
+          "kind": "car",
+          "from": "east",
+          "to": "south"
+        }
+      ]
+    },
+    {
+      "id": "siren",
+      "layout": "cross",
+      "arms": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "main": [
+        "south",
+        "north"
+      ],
+      "secondarySign": "yield",
+      "title": {
+        "uk": "Швидка з маячком і сиреною",
+        "ru": "Скорая с маячком и сиреной"
+      },
+      "intro": {
+        "uk": "Ви на головній дорозі. Ліворуч їде швидка з увімкненими синім маячком і сиреною.",
+        "ru": "Вы на главной дороге. Слева едет скорая с включёнными синим маячком и сиреной."
+      },
+      "vehicles": [
+        {
+          "id": "you",
+          "kind": "car",
+          "from": "south",
+          "to": "north",
+          "you": true
+        },
+        {
+          "id": "s",
+          "kind": "siren",
+          "from": "west",
+          "to": "east"
+        },
+        {
+          "id": "a",
+          "kind": "car",
+          "from": "east",
+          "to": "west"
+        }
+      ]
+    },
+    {
+      "id": "roundabout",
+      "layout": "roundabout",
+      "arms": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "title": {
+        "uk": "Круговий рух",
+        "ru": "Круговое движение"
+      },
+      "intro": {
+        "uk": "Перед в’їздом знак 4.10 «Круговий рух». Один автомобіль уже їде по колу.",
+        "ru": "Перед въездом знак 4.10 «Круговое движение». Один автомобиль уже едет по кругу."
+      },
+      "vehicles": [
+        {
+          "id": "you",
+          "kind": "car",
+          "from": "south",
+          "to": "north",
+          "you": true
+        },
+        {
+          "id": "a",
+          "kind": "car",
+          "from": "west",
+          "to": "north",
+          "onRing": true
+        },
+        {
+          "id": "b",
+          "kind": "car",
+          "from": "north",
+          "to": "west"
+        }
+      ]
+    }
+  ]
+}

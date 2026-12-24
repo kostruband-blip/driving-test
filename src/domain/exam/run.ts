@@ -1,8 +1,9 @@
 import { z } from "zod";
 
 import { jurisdictionIdSchema } from "../content/common.ts";
-import { hasLinkedOptions } from "../content/linked-options.ts";
+import { optionOrder } from "../content/option-order.ts";
 import type { Question, QuestionSet, Topic } from "../content/schema.ts";
+import { shuffle } from "../random.ts";
 import type { ExamGroup } from "./profile.ts";
 
 export const examRunItemSchema = z.object({
@@ -76,10 +77,7 @@ export function createExamRun(
         return shuffle(block, random).slice(0, count);
       }), random)
     : shuffle([...eligible], random).slice(0, args.questionCount);
-  const items = selected.map(({ question }) => {
-    const printed = question.options.map((_, index) => index + 1);
-    return { questionId: question.id, optionOrder: hasLinkedOptions(question) ? printed : shuffle(printed, random) };
-  });
+  const items = selected.map(({ question }) => ({ questionId: question.id, optionOrder: optionOrder(question, random) }));
   const startedAt = args.now.toISOString();
   return examRunSchema.parse({
     id: args.id,
@@ -139,14 +137,6 @@ export function examDurationSeconds(run: ExamRun): number {
 
 export function remainingExamSeconds(run: ExamRun, now: Date): number {
   return Math.max(0, Math.ceil((new Date(run.deadlineAt).getTime() - now.getTime()) / 1000));
-}
-
-export function shuffle<T>(values: T[], random: () => number): T[] {
-  for (let index = values.length - 1; index > 0; index--) {
-    const other = Math.floor(random() * (index + 1));
-    [values[index], values[other]] = [values[other]!, values[index]!];
-  }
-  return values;
 }
 
 export function flattenQuestionSets(sets: readonly QuestionSet[], jurisdictionId: string, categoryCode: string, topics: readonly Topic[] = []): ExamQuestionPool {

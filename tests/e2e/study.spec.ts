@@ -66,11 +66,10 @@ test("the trainer asks ten signs, explains each and names the missed ones", asyn
 test("the plan for today follows what was answered", async ({ page }) => {
   await visit(page, "/uk/ua/b");
   const plan = page.getByRole("region", { name: "Що вчити сьогодні" });
-  await expect(plan.getByRole("link", { name: /Нові питання/ })).toBeVisible();
   await expect(plan.getByRole("link", { name: /Виправити помилки/ })).toHaveCount(0);
-  await plan.getByRole("link", { name: /Нові питання/ }).click();
-  await expect(h1(page)).toHaveText("Конструктор тренування");
-  await expect(page.getByRole("radio", { name: /Нові/ })).toBeChecked();
+  await plan.getByRole("link", { name: "Вчитися" }).click();
+  await expect(h1(page)).toHaveText("Заняття");
+  await expect(page.getByText("нові — 20")).toBeVisible();
   await visit(page, "/uk/ua/b/progress");
   await expect(page.getByRole("heading", { name: "Чи готовий я до іспиту?" })).toBeVisible();
   await expect(page.getByText("Поки невідомо")).toBeVisible();

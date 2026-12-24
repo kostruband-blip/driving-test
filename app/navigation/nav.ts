@@ -4,6 +4,7 @@ import {
   CircleQuestionMark,
   CircleUser,
   ClipboardCheck,
+  GraduationCap,
   House,
   Layers,
   LayoutGrid,
@@ -21,7 +22,7 @@ import type { Scope } from "@/domain/jurisdiction/schema";
 import type { Locale, Messages } from "~/i18n/index";
 import { type ContextSection, type GlobalSection, contextPath, globalPath, parsePath } from "./paths";
 
-export type NavId = Exclude<keyof Messages["nav"], "more" | "main" | "bottom" | "moreTitle" | "groups">;
+export type NavId = Exclude<keyof Messages["nav"], "search" | "more" | "main" | "bottom" | "moreTitle" | "groups">;
 export type NavGroup = keyof Messages["nav"]["groups"];
 
 export type NavItem = { id: NavId; icon: LucideIcon; group: NavGroup } & (
@@ -35,6 +36,7 @@ const global = (id: NavId, icon: LucideIcon, group: NavGroup, section: GlobalSec
 /** The single source for every navigation menu of the app. */
 export const NAV_ITEMS: readonly NavItem[] = [
   local("home", House, "main", ""),
+  local("study", GraduationCap, "main", "study"),
   local("tools", LayoutGrid, "main", "tools"),
   local("learn", BookOpen, "learning", "learn"),
   local("rules", Scale, "learning", "learn/rules"),
@@ -81,7 +83,7 @@ export type BottomSlot = (typeof BOTTOM_ITEMS)[number] | "more";
 
 export function bottomSlot(active: NavId | null): BottomSlot | null {
   if (active === null) return null;
-  if (active === "home") return "home";
+  if (active === "home" || active === "study") return "home";
   if (active === "learn" || active === "rules" || active === "cards") return "learn";
   if (active === "practice" || active === "errors") return "practice";
   if (active === "exam") return "exam";
@@ -93,6 +95,7 @@ export const RAIL_ITEMS = ["home", "learn", "signs", "practice", "exam", "progre
 
 /** Everything the phone's "More" panel offers beyond the bottom bar. */
 export const MORE_ITEMS = [
+  "study",
   "tools",
   "signs",
   "scenarios",

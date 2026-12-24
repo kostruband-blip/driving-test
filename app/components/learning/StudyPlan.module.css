@@ -46,3 +46,34 @@
   background: var(--c-error-soft);
   color: var(--c-error);
 }
+.start {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3) var(--s-4);
+  margin-bottom: var(--s-4);
+}
+.more {
+  margin-bottom: var(--s-2);
+}
+.cardTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+.date {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+}
+.date input {
+  min-height: var(--tap);
+  padding: 0 var(--s-3);
+  border: 1px solid var(--c-border-strong);
+  border-radius: var(--r-s);
+  background: var(--c-surface);
+  color: var(--c-text);
+  font: inherit;
+}

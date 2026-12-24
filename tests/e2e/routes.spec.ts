@@ -86,7 +86,7 @@ test("every section of the navigation opens", async ({ page }) => {
   await visit(page, "/uk/ua/b");
   const nav = page.getByRole("navigation", { name: "Основна навігація" });
   const names = await nav.getByRole("link").locator("span:first-of-type").allTextContents();
-  expect(names).toHaveLength(15);
+  expect(names).toHaveLength(16);
   for (const name of names) {
     await nav.getByRole("link", { name: new RegExp(`^${name}`) }).click();
     await expect(h1(page)).toBeVisible();

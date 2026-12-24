@@ -2,9 +2,10 @@ import { z } from "zod";
 
 import { topicIdSchema } from "../content/common.ts";
 import type { Question } from "../content/schema.ts";
-import { shuffle } from "../exam/run.ts";
 import type { Favorites } from "../progress/favorites.ts";
-import { type QuestionAttempt, type QuestionProgress, isQuestionMastered } from "../progress/questions.ts";
+import type { QuestionAttempt, QuestionProgress } from "../progress/questions.ts";
+import { shuffle } from "../random.ts";
+import { type CardDeck, isOpenMistake } from "./cards.ts";
 
 export const TRAINING_SOURCES = ["all", "unseen", "errors", "hard", "favorites"] as const;
 export type TrainingSource = (typeof TRAINING_SOURCES)[number];
@@ -54,6 +55,8 @@ export interface PoolItem {
 
 interface History {
   progress: QuestionProgress;
+  /** The schedule of repetitions: it knows which mistakes are still open. */
+  deck: CardDeck;
   favorites: Favorites;
 }
 
@@ -63,7 +66,7 @@ export const isHardQuestion = (attempt: QuestionAttempt | undefined): boolean =>
 const errorRate = (attempt: QuestionAttempt | undefined) => (attempt ? attempt.incorrectAttempts / attempt.attempts : 0);
 
 /** Every question the settings allow, in bank order. */
-export function matchingQuestions(pool: readonly PoolItem[], config: Pick<TrainingConfig, "topicIds" | "source">, { progress, favorites }: History): PoolItem[] {
+export function matchingQuestions(pool: readonly PoolItem[], config: Pick<TrainingConfig, "topicIds" | "source">, { progress, deck, favorites }: History): PoolItem[] {
   const topics = new Set(config.topicIds);
   return pool.filter(({ question, topicId }) => {
     if (topics.size > 0 && !topics.has(topicId)) return false;
@@ -72,9 +75,9 @@ export function matchingQuestions(pool: readonly PoolItem[], config: Pick<Traini
       case "all":
         return true;
       case "unseen":
-        return attempt === undefined;
+        return attempt === undefined && deck.cards[question.id] === undefined;
       case "errors":
-        return attempt !== undefined && attempt.incorrectAttempts > 0 && !isQuestionMastered(attempt);
+        return isOpenMistake(deck.cards[question.id]);
       case "hard":
         return isHardQuestion(attempt);
       case "favorites":

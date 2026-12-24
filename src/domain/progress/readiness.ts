@@ -1,7 +1,7 @@
 import type { ExamRun } from "../exam/run.ts";
 import type { CardDeck } from "../learning/cards.ts";
-import { isCardDue } from "../learning/cards.ts";
-import { type QuestionProgress, questionsToReview } from "./questions.ts";
+import { isCardDue, openMistakes } from "../learning/cards.ts";
+import type { QuestionProgress } from "./questions.ts";
 import { type TopicRuns, unfinishedTopic } from "./topic-runs.ts";
 
 /** How many of the latest practice exams the estimate looks at, and how many it needs at least. */
@@ -78,18 +78,16 @@ export function weakTopics(progress: QuestionProgress, limit = 5): WeakTopic[] {
 
 export type StudyStep =
   | { kind: "errors"; count: number }
-  | { kind: "cards"; count: number }
   | { kind: "resume"; topicId: string; done: number; total: number }
   | { kind: "weak"; topicId: string; wrong: number; answered: number }
-  | { kind: "unseen"; count: number }
   | { kind: "exam" };
 
 export const STEPS_PER_DAY = 3;
 
 /**
- * What to do today, the most useful first: mistakes, cards whose time has come, the topic left
- * half-way, the weakest topic, new questions. A practice exam when nothing else is waiting
- * or when most of the bank has been seen and today had no exam yet.
+ * What else to do today besides the mixed lesson: only the mistakes, the topic left half-way, the
+ * weakest topic. A practice exam comes last, or first once most of the bank has been seen;
+ * one a day is enough.
  */
 export function studyPlan({ progress, cards, runs, history, counts, now }: {
   progress: QuestionProgress;
@@ -103,18 +101,14 @@ export function studyPlan({ progress, cards, runs, history, counts, now }: {
   const total = Object.values(counts).reduce((sum, count) => sum + count, 0);
   if (total === 0) return [];
   const steps: StudyStep[] = [];
-  const errors = questionsToReview(progress).length;
+  const errors = openMistakes(cards).filter((id) => isCardDue(cards.cards[id]!, now)).length;
   if (errors > 0) steps.push({ kind: "errors", count: errors });
-  const due = Object.values(cards.cards).filter((card) => isCardDue(card, now)).length;
-  if (due > 0) steps.push({ kind: "cards", count: due });
   const open = unfinishedTopic(runs, counts);
   if (open) steps.push({ kind: "resume", ...open });
   const weak = weakTopics(progress).find((topic) => topic.topicId !== open?.topicId);
   if (weak) steps.push({ kind: "weak", topicId: weak.topicId, wrong: weak.wrong, answered: weak.answered });
-  const seen = Object.keys(progress.questions).length;
   const examToday = history.some((run) => run.finishedAt !== undefined && new Date(run.finishedAt).toDateString() === now.toDateString());
-  const unseen: StudyStep[] = seen < total ? [{ kind: "unseen", count: total - seen }] : [];
   const exam: StudyStep[] = examToday ? [] : [{ kind: "exam" }];
-  const rest = seen * 2 >= total ? [...exam, ...unseen] : [...unseen, ...exam];
-  return [...steps, ...rest].slice(0, STEPS_PER_DAY);
+  const ordered = Object.keys(cards.cards).length * 2 >= total ? [...exam, ...steps] : [...steps, ...exam];
+  return ordered.slice(0, STEPS_PER_DAY);
 }

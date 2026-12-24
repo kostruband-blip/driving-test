@@ -11,15 +11,16 @@ import { APP_NAME, PageHeader } from "~/components/ui/PageHeader";
 import { LoadingState } from "~/components/ui/States";
 import { AnswerOption } from "~/components/learning/AnswerOption";
 import { BankError } from "~/components/learning/BankError";
+import { ZoomablePicture } from "~/components/learning/PictureViewer";
 import { QuestionCard } from "~/components/learning/QuestionCard";
+import { pictureUrl } from "~/components/learning/pictures";
 import { useI18n } from "~/i18n/context";
 import { formatDate } from "~/i18n/index";
 import { repositories, useAppState } from "~/state/app-state";
 import { useQuestionBank } from "~/state/question-bank";
+import { useAnswerKeys } from "~/state/use-answer-keys";
 import { useScope, useScopeLinks } from "~/state/scope-context";
 import styles from "./exam.module.css";
-
-const assetUrl = (path: string) => `${import.meta.env.BASE_URL}${path}`;
 
 export default function Exam() {
   const { locale, t } = useI18n();
@@ -140,6 +141,11 @@ export default function Exam() {
     await persist(toggleExamReview(run, currentItem.questionId));
   };
 
+  useAnswerKeys({
+    onNumber: (number) => { void choose(number); },
+    onEnter: run && currentItem?.selectedOption !== undefined && position < run.items.length - 1 ? () => setPosition(position + 1) : undefined,
+  });
+
   if (failed) return <BankError title={t.exam.title} onRetry={retry} />;
   if (bank === null || !loaded) {
     return <LoadingState label={t.exam.loading} />;
@@ -211,7 +217,11 @@ export default function Exam() {
                 text={currentQuestion.text}
                 textLang={jurisdiction.contentLanguage}
                 optionsLabel={t.quiz.options}
-                media={currentQuestion.images.length ? <div className={styles.pictures}>{currentQuestion.images.map((image) => <img key={image.src} src={assetUrl(image.src)} width={image.width} height={image.height} style={{ "--w": `${image.width}px`, "--ratio": image.width / image.height } as CSSProperties} alt={t.quiz.pictureAlt} />)}</div> : null}
+                media={currentQuestion.images.length ? <div className={styles.pictures}>{currentQuestion.images.map((image) => (
+                  <ZoomablePicture key={image.src} image={image} style={{ "--w": `${image.width}px`, "--ratio": image.width / image.height } as CSSProperties}>
+                    <img src={pictureUrl(image)} width={image.width} height={image.height} alt={t.quiz.pictureAlt} />
+                  </ZoomablePicture>
+                ))}</div> : null}
               >
                 {currentItem.optionOrder.map((sourceOption, displayIndex) => (
                   <AnswerOption

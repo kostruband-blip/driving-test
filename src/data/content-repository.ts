@@ -1,5 +1,6 @@
 import type { ContentBundle, Direction, ElementGroup, QuestionSet, Source, Topic } from "../domain/content/schema.ts";
 import type { LearnerExplanation, QuestionExplanation } from "../domain/content/explanation.ts";
+import type { JunctionScene } from "../domain/content/junction.ts";
 import type { RoadElement } from "../domain/content/road-element.ts";
 import type { QuestionLanguageVersion } from "../domain/content/review-layers.ts";
 import type { TopicSummary } from "../domain/content/topic-summary.ts";
@@ -50,6 +51,8 @@ export interface ContentRepository {
   getTopicSummary(scope: Scope, topicId: string): Promise<TopicSummary | null>;
   /** Signs and markings in the order of their numbers. */
   getRoadElements(jurisdictionId: string): Promise<RoadElement[]>;
+  /** Schemes of junctions where the learner decides who goes first. */
+  getJunctions(jurisdictionId: string): Promise<JunctionScene[]>;
   getSources(jurisdictionId: string): Promise<Source[]>;
 }
 
@@ -57,6 +60,7 @@ export interface ContentRepository {
 export interface StudyMaterial {
   summaries?: readonly TopicSummary[];
   elements?: readonly RoadElement[];
+  junctions?: readonly JunctionScene[];
   translations?: readonly QuestionLanguageVersion[];
 }
 
@@ -136,6 +140,9 @@ export function createContentRepository(
     },
     async getRoadElements(jurisdictionId) {
       return [...(material(jurisdictionId).elements ?? [])].sort((a, b) => a.code.localeCompare(b.code, "en", { numeric: true }));
+    },
+    async getJunctions(jurisdictionId) {
+      return [...(material(jurisdictionId).junctions ?? [])];
     },
     async getSources(jurisdictionId) {
       return bundleFor(jurisdictionId)?.sources ?? [];

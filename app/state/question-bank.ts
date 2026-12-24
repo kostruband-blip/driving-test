@@ -85,3 +85,20 @@ export function useTopicTranslations(topicId: string | undefined, language: stri
   const { scope } = useScope();
   return useBankFile<TranslationPayload, TranslationPayload>(wanted && topicId ? translationFile(scope, topicId, language) : null, asIs);
 }
+
+/** Translations of every topic, for the search; null until they have been asked for and answered. */
+export function useBankTranslations(language: string, wanted: boolean): Record<string, QuestionTranslation> | null {
+  const { scope, content } = useScope();
+  const [state, setState] = useState<{ language: string; value: Record<string, QuestionTranslation> } | null>(null);
+  const files = Object.keys(content.questions).map((topicId) => translationFile(scope, topicId, language)).join(" ");
+  useEffect(() => {
+    if (!wanted || files === "") return;
+    let active = true;
+    // A topic that cannot be loaded is still found by its own language.
+    void Promise.allSettled(files.split(" ").map((file) => load<TranslationPayload, TranslationPayload>(file, asIs))).then((parts) => {
+      if (active) setState({ language, value: Object.assign({}, ...parts.map((part) => (part.status === "fulfilled" ? part.value : {}))) });
+    });
+    return () => { active = false; };
+  }, [files, language, wanted]);
+  return state?.language === language ? state.value : null;
+}

@@ -1,8 +1,9 @@
 import { type Activity, activitySchema, emptyActivity, markTopicOpened } from "../domain/progress/activity.ts";
 import { type QuestionProgress, emptyQuestionProgress, questionProgressSchema, recordQuestionAttempt } from "../domain/progress/questions.ts";
 import { type Favorites, emptyFavorites, favoritesSchema, toggleFavorite } from "../domain/progress/favorites.ts";
+import { type DayHistory, addToDay, dayHistorySchema, emptyDayHistory } from "../domain/progress/days.ts";
 import { type TopicRuns, answerInTopic, emptyTopicRuns, restartTopic, topicRunsSchema } from "../domain/progress/topic-runs.ts";
-import { type CardDeck, type CardRating, cardDeckSchema, emptyCardDeck, rateCard } from "../domain/learning/cards.ts";
+import { type CardDeck, type CardRating, cardDeckSchema, emptyCardDeck, rateCard, withAnswers } from "../domain/learning/cards.ts";
 import { type TrainingSession, trainingSessionSchema } from "../domain/learning/training.ts";
 import { type ExamSession, examSessionSchema, isActiveExam } from "../domain/exam/session.ts";
 import { type ExamRun, examRunSchema } from "../domain/exam/run.ts";
@@ -25,6 +26,7 @@ export const KEYS = {
   training: (scope: Scope) => `${STORAGE_PREFIX}v1/training/${scopeKey(scope)}`,
   topicRuns: (scope: Scope) => `${STORAGE_PREFIX}v1/topic-runs/${scopeKey(scope)}`,
   cards: (scope: Scope) => `${STORAGE_PREFIX}v1/cards/${scopeKey(scope)}`,
+  days: (scope: Scope) => `${STORAGE_PREFIX}v1/days/${scopeKey(scope)}`,
 };
 
 export interface PreferencesRepository {
@@ -46,7 +48,7 @@ export interface GradedAnswer {
 
 export interface QuestionProgressRepository {
   load(scope: Scope): Promise<ReadResult<QuestionProgress>>;
-  /** All answers of a finished exam in one write. */
+  /** Answers of any kind: they count in the statistics, in the schedule of repetitions and in the history of the day. */
   recordAnswers(scope: Scope, answers: readonly GradedAnswer[], at: Date): Promise<void>;
   recordAnswer(scope: Scope, questionId: string, topicId: string, choice: number, correct: boolean, at: Date): Promise<void>;
 }
@@ -78,8 +80,13 @@ export interface TopicRunRepository {
 }
 
 export interface CardRepository {
+  /** The schedule of repetitions, common to practice, exams and cards. */
   load(scope: Scope): Promise<ReadResult<CardDeck>>;
   rate(scope: Scope, questionId: string, topicId: string, rating: CardRating, at: Date): Promise<void>;
+}
+
+export interface DayRepository {
+  load(scope: Scope): Promise<ReadResult<DayHistory>>;
 }
 
 export interface LocalDataRepository {
@@ -99,6 +106,7 @@ export interface UserRepositories {
   training: TrainingRepository;
   topicRuns: TopicRunRepository;
   cards: CardRepository;
+  days: DayRepository;
   localData: LocalDataRepository;
 }
 
@@ -107,7 +115,27 @@ export const examHistorySchema = z.array(examRunSchema).max(20);
 export function createUserRepositories(store: KeyValueStore): UserRepositories {
   const loadActivity = (scope: Scope) => readRecord(store, KEYS.activity(scope), activitySchema, 1, emptyActivity);
   const loadFavorites = (scope: Scope) => readRecord(store, KEYS.favorites(scope), favoritesSchema, 1, emptyFavorites);
-  const loadCards = (scope: Scope) => readRecord(store, KEYS.cards(scope), cardDeckSchema, 1, emptyCardDeck);
+  const loadProgress = (scope: Scope) => readRecord(store, KEYS.questionProgress(scope), questionProgressSchema, 1, emptyQuestionProgress);
+  const loadCards = (scope: Scope): ReadResult<CardDeck> => {
+    const { value, status } = readRecord(store, KEYS.cards(scope), cardDeckSchema, 1, emptyCardDeck);
+    return { value: withAnswers(value, loadProgress(scope).value), status };
+  };
+  const loadDays = (scope: Scope) => readRecord(store, KEYS.days(scope), dayHistorySchema, 1, emptyDayHistory);
+  const addDay = (scope: Scope, at: Date, done: Parameters<typeof addToDay>[2]) =>
+    writeRecord(store, KEYS.days(scope), 1, addToDay(loadDays(scope).value, at, done));
+  const recordAnswers = (scope: Scope, answers: readonly GradedAnswer[], at: Date) => {
+    // The schedule is read first: until then the answers of old versions fill its gaps.
+    const deck = loadCards(scope).value;
+    writeRecord(store, KEYS.questionProgress(scope), 1, answers.reduce((progress, answer) =>
+      recordQuestionAttempt(progress, answer.questionId, answer.topicId, answer.choice, answer.correct, at), loadProgress(scope).value));
+    writeRecord(store, KEYS.cards(scope), 1, answers.reduce((cards, answer) =>
+      rateCard(cards, answer.questionId, answer.topicId, answer.correct ? "good" : "again", at), deck));
+    addDay(scope, at, {
+      answers: answers.length,
+      correct: answers.filter((answer) => answer.correct).length,
+      fresh: new Set(answers.map((answer) => answer.questionId).filter((id) => deck.cards[id] === undefined)).size,
+    });
+  };
   const loadTopicRuns = (scope: Scope) => readRecord(store, KEYS.topicRuns(scope), topicRunsSchema, 1, emptyTopicRuns);
   return {
     preferences: {
@@ -122,17 +150,9 @@ export function createUserRepositories(store: KeyValueStore): UserRepositories {
       },
     },
     questionProgress: {
-      load: async (scope) => readRecord(store, KEYS.questionProgress(scope), questionProgressSchema, 1, emptyQuestionProgress),
-      recordAnswer: async (scope, questionId, topicId, choice, correct, at) => {
-        const current = readRecord(store, KEYS.questionProgress(scope), questionProgressSchema, 1, emptyQuestionProgress).value;
-        await writeRecord(store, KEYS.questionProgress(scope), 1, recordQuestionAttempt(current, questionId, topicId, choice, correct, at));
-      },
-      recordAnswers: async (scope, answers, at) => {
-        const current = readRecord(store, KEYS.questionProgress(scope), questionProgressSchema, 1, emptyQuestionProgress).value;
-        const next = answers.reduce((progress, answer) =>
-          recordQuestionAttempt(progress, answer.questionId, answer.topicId, answer.choice, answer.correct, at), current);
-        writeRecord(store, KEYS.questionProgress(scope), 1, next);
-      },
+      load: async (scope) => loadProgress(scope),
+      recordAnswer: async (scope, questionId, topicId, choice, correct, at) => recordAnswers(scope, [{ questionId, topicId, choice, correct }], at),
+      recordAnswers: async (scope, answers, at) => recordAnswers(scope, answers, at),
     },
     exams: {
       getActive: async (scope, now) => {
@@ -157,6 +177,9 @@ export function createUserRepositories(store: KeyValueStore): UserRepositories {
           const history = readRecord(store, KEYS.examHistory(scope), examHistorySchema, 1, () => []).value;
           const next = [run, ...history.filter((item) => item.id !== run.id)].slice(0, 20);
           await writeRecord(store, KEYS.examHistory(scope), 1, next);
+          if (!history.some((item) => item.id === run.id)) {
+            addDay(scope, new Date(run.finishedAt ?? run.startedAt), { exams: 1, passed: Number(run.result?.passed === true) });
+          }
         }
       },
     },
@@ -177,8 +200,14 @@ export function createUserRepositories(store: KeyValueStore): UserRepositories {
     },
     cards: {
       load: async (scope) => loadCards(scope),
-      rate: async (scope, questionId, topicId, rating, at) =>
-        writeRecord(store, KEYS.cards(scope), 1, rateCard(loadCards(scope).value, questionId, topicId, rating, at)),
+      rate: async (scope, questionId, topicId, rating, at) => {
+        const deck = loadCards(scope).value;
+        writeRecord(store, KEYS.cards(scope), 1, rateCard(deck, questionId, topicId, rating, at));
+        addDay(scope, at, { cards: 1, fresh: Number(deck.cards[questionId] === undefined) });
+      },
+    },
+    days: {
+      load: async (scope) => loadDays(scope),
     },
     localData: {
       clearAll: async () => {

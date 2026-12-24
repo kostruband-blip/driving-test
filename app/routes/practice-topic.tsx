@@ -4,7 +4,7 @@ import { useParams, useSearchParams } from "react-router";
 
 import { staticContent } from "@/data/static-content";
 import { slugOf } from "@/domain/content/common";
-import { isQuestionMastered } from "@/domain/progress/questions";
+import { isOpenMistake } from "@/domain/learning/cards";
 import { NotFound } from "~/components/NotFound";
 import { Quiz } from "~/components/learning/Quiz";
 import { EmptyState, LoadingState } from "~/components/ui/States";
@@ -12,7 +12,7 @@ import { ButtonLink } from "~/components/ui/Button";
 import { PageHeader } from "~/components/ui/PageHeader";
 import { useI18n } from "~/i18n/context";
 import { globalPath } from "~/navigation/paths";
-import { useAppState, useQuestionProgress, useTopicRuns } from "~/state/app-state";
+import { useAppState, useCardDeck, useTopicRuns } from "~/state/app-state";
 import { findScope } from "~/state/scope";
 import { useScope, useScopeLinks } from "~/state/scope-context";
 import type { Route } from "./+types/practice-topic";
@@ -40,7 +40,12 @@ export default function PracticeTopic({ loaderData }: Route.ComponentProps) {
   const topicId = topic?.id;
   const { jurisdictionId, categoryCode } = scope;
   const { recordTopicOpened, recordQuestionAnswer, recordTopicAnswer, restartTopic } = useAppState();
-  const questionProgress = useQuestionProgress(scope);
+  const deck = useCardDeck(scope);
+  // Chosen once: a mistake that is put right must not leave the row while the learner answers it.
+  const [mistakes, setMistakes] = useState<{ topicId: string; ids: ReadonlySet<string> } | null>(null);
+  if (errorsOnly && deck && topicId && mistakes?.topicId !== topicId) {
+    setMistakes({ topicId, ids: new Set(Object.keys(deck.cards).filter((id) => isOpenMistake(deck.cards[id]))) });
+  }
   const runs = useTopicRuns(scope);
   const [restartFailed, setRestartFailed] = useState(false);
 
@@ -50,13 +55,10 @@ export default function PracticeTopic({ loaderData }: Route.ComponentProps) {
 
   const { set } = loaderData;
   if (!topic || set?.topicId !== topic.id) return <NotFound />;
-  if (errorsOnly && questionProgress === null) return <LoadingState label={t.errorsPage.loading} />;
+  if (errorsOnly && mistakes?.topicId !== topic.id) return <LoadingState label={t.errorsPage.loading} />;
 
   const questions = errorsOnly
-    ? set.questions.filter((question) => {
-        const record = questionProgress?.questions[question.id];
-        return record && record.incorrectAttempts > 0 && !isQuestionMastered(record);
-      })
+    ? set.questions.filter((question) => mistakes?.ids.has(question.id))
     : set.questions;
   const next = content.topics.slice(index + 1).find((item) => content.questions[item.id]);
 

@@ -3,6 +3,7 @@ import { Link } from "react-router";
 
 import { slugOf } from "@/domain/content/common";
 import { recentTopics } from "@/domain/progress/activity";
+import { ExamPlanCard } from "~/components/learning/ExamPlanCard";
 import { TodayPlan } from "~/components/learning/StudyPlan";
 import { ButtonLink } from "~/components/ui/Button";
 import { FeatureCard } from "~/components/ui/FeatureCard";
@@ -68,6 +69,7 @@ export default function Home() {
       {hasContent ? (
         <>
           <TodayPlan />
+          <ExamPlanCard />
           <section aria-labelledby="quick-title">
             <div className="section-head">
               <h2 id="quick-title">{t.home.quickTitle}</h2>

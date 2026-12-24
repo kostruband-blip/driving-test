@@ -15,7 +15,7 @@ import { Card } from "~/components/ui/Card";
 import { PageHeader } from "~/components/ui/PageHeader";
 import { EmptyState, LoadingState } from "~/components/ui/States";
 import { useI18n } from "~/i18n/context";
-import { repositories, useAppState, useFavorites, useQuestionProgress } from "~/state/app-state";
+import { repositories, useAppState, useCardDeck, useFavorites, useQuestionProgress } from "~/state/app-state";
 import { type QuestionBank, useQuestionBank } from "~/state/question-bank";
 import { useScope, useScopeLinks } from "~/state/scope-context";
 import { useHydrated } from "~/state/use-hydrated";
@@ -159,12 +159,13 @@ function Builder({ bank, initial, onStart }: {
   const { locale, t } = useI18n();
   const { scope, content } = useScope();
   const progress = useQuestionProgress(scope);
+  const deck = useCardDeck(scope);
   const favorites = useFavorites(scope);
   const [config, setConfig] = useState(initial);
   const countId = useId();
-  if (progress === null || favorites === null) return <LoadingState label={t.common.loading} />;
+  if (progress === null || deck === null || favorites === null) return <LoadingState label={t.common.loading} />;
 
-  const history = { progress, favorites };
+  const history = { progress, deck, favorites };
   const change = (changes: Partial<TrainingConfig>) => setConfig((current) => ({ ...current, ...changes }));
   const available = matchingQuestions(bank.pool, config, history).length;
   const size = Math.min(available, config.count ?? available);

@@ -18,6 +18,6 @@
 }
 .tab[aria-selected="true"] {
   border-color: var(--c-primary);
-  background: var(--c-primary);
+  background: var(--c-primary-fill);
   color: #fff;
 }

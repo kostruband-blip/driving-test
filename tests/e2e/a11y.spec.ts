@@ -9,6 +9,10 @@ const PAGES = [
   "/uk/ua",
   "/uk/ua/b",
   "/uk/ua/b/tools",
+  "/uk/ua/b/study",
+  "/uk/ua/b/search?q=трамвай",
+  "/uk/ua/b/scenarios/junctions",
+  "/uk/ua/b/errors",
   "/uk/ua/b/learn",
   "/uk/ua/b/learn/rules",
   "/uk/ua/b/learn/topics",
@@ -35,12 +39,14 @@ async function violations(page: Page) {
   return result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`);
 }
 
-test("pages have no accessibility violations that axe can detect", async ({ page }) => {
-  test.setTimeout(120_000);
+for (const theme of ["light", "dark"] as const) test(`pages have no accessibility violations that axe can detect: ${theme}`, async ({ page }) => {
+  test.setTimeout(180_000);
+  await page.emulateMedia({ colorScheme: theme });
   const found: Record<string, string[]> = {};
   for (const path of PAGES) {
     await visit(page, path);
     if (path !== "/") await expect(h1(page)).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.dataset.theme ?? "light")).toBe(theme);
     const list = await violations(page);
     if (list.length > 0) found[path] = list;
   }

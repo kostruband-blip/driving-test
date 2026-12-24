@@ -1,0 +1,64 @@
+.form {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  max-width: 44rem;
+  padding: 0 var(--s-4);
+  border: 2px solid var(--c-border-strong);
+  border-radius: var(--r-m);
+  background: var(--c-surface);
+}
+.form:focus-within {
+  border-color: var(--c-primary);
+  outline: 3px solid var(--c-focus);
+  outline-offset: 2px;
+}
+.form svg {
+  flex: none;
+  color: var(--c-text-muted);
+}
+.form input {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  border: 0;
+  background: none;
+}
+.form input:focus-visible {
+  outline: none;
+}
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  max-width: 44rem;
+  list-style: none;
+}
+.results > li {
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-m);
+  background: var(--c-surface);
+  overflow-wrap: anywhere;
+}
+.results a {
+  display: inline-block;
+  padding-block: var(--s-1);
+  font-weight: 600;
+}
+.element {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s-3);
+}
+.picture {
+  display: grid;
+  place-items: center;
+}
+.picture > * {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 3.5rem;
+}

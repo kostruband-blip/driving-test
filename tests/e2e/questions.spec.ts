@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import type { Page } from "@playwright/test";
 
 import type { QuestionSet } from "../../src/domain/content/schema";
-import { expect, expectAccessible, h1, test, visit } from "./fixtures";
+import { expect, expectAccessible, h1, rightOption, test, visit, wrongOption } from "./fixtures";
 
 const questionsOf = (topic: string) =>
   (JSON.parse(readFileSync(`content/ua/questions/${topic}.json`, "utf8")) as QuestionSet).questions;
@@ -31,17 +31,20 @@ test("a question is graded at once and the next one follows", async ({ page }) =
   await expect(h1(page)).toHaveText("Швидкість руху");
   await expect(page.getByText(`Питання 1 з ${total}`)).toBeVisible();
   await expect(question(page, first!.text)).toBeVisible();
-  await expect(options(page)).toHaveText(first!.options.map((text, index) => `${index + 1}${text}`));
+  // Every option once, numbered from the top.
+  const shown = await options(page).allTextContents();
+  expect(shown.map((text) => text[0])).toEqual(first!.options.map((_, index) => String(index + 1)));
+  expect(shown.map((text) => text.slice(1)).sort()).toEqual([...first!.options].sort());
   await expect(previous(page)).toBeDisabled();
 
-  const right = options(page).nth(first!.answer - 1);
-  const wrong = options(page).nth(first!.answer === 1 ? 1 : 0);
+  const right = rightOption(page, first!);
+  const wrong = wrongOption(page, first!);
   await wrong.click();
   await expect(wrong).toContainText("Ваша відповідь неправильна");
   await expect(right).toContainText("Правильна відповідь");
   await expect(page.getByRole("region", { name: "Пояснення відповіді" })).toContainText("Спеціаліст цей текст ще не перевірив.");
   await expect(page.getByRole("status").filter({ hasText: "Неправильно" })).toHaveText(
-    `Неправильно. Правильна відповідь — варіант ${first!.answer}.`,
+    `Неправильно. Правильна відповідь — варіант ${shown.findIndex((text) => text.slice(1) === first!.options[first!.answer - 1]) + 1}.`,
   );
   // The first answer counts: a second click changes nothing.
   await right.click({ force: true });
@@ -84,8 +87,8 @@ test("a whole topic can be answered, revisited from the list and started again",
   await visit(page, "/uk/ua/b/practice/topics/europrotocol");
   for (const [index, item] of set.entries()) {
     await expect(question(page, item.text)).toBeVisible();
-    await options(page).nth(item.answer - 1).click();
-    await expect(options(page).nth(item.answer - 1)).toContainText("Ваша відповідь правильна");
+    await rightOption(page, item).click();
+    await expect(rightOption(page, item)).toContainText("Ваша відповідь правильна");
     if (index < set.length - 1) await next(page).click();
   }
   await expect(next(page)).toBeDisabled();
@@ -94,7 +97,7 @@ test("a whole topic can be answered, revisited from the list and started again",
   await page.getByText(`Усі питання (${set.length})`).click();
   await page.getByRole("button", { name: "Питання 3: правильно" }).click();
   await expect(question(page, set[2]!.text)).toBeFocused();
-  await expect(options(page).nth(set[2]!.answer - 1)).toContainText("Ваша відповідь правильна");
+  await expect(rightOption(page, set[2]!)).toContainText("Ваша відповідь правильна");
   await expectAccessible(page);
 
   await page.getByRole("button", { name: "Почати спочатку" }).click();
@@ -102,21 +105,26 @@ test("a whole topic can be answered, revisited from the list and started again",
   await expect(page.getByText("Ще немає відповідей")).toBeVisible();
 });
 
-test("answers persist locally and the error list clears only after two correct repeats", async ({ page }) => {
+test("a mistake comes back today and leaves the list after right answers on two days", async ({ page }) => {
   const first = questionsOf("pdr-12")[0]!;
+  await page.clock.setFixedTime(new Date(2027, 0, 11, 12));
   await visit(page, "/uk/ua/b/practice/topics/pdr-12");
-  const wrongIndex = first.answer === 1 ? 1 : 0;
-  await options(page).nth(wrongIndex).click();
+  await wrongOption(page, first).click();
   await visit(page, "/uk/ua/b/errors");
-  await expect(page.getByText("Питань для повторення: 1").first()).toBeVisible();
+  await expect(page.getByText("Час повторити: 1. Чекають свого дня: 0.")).toBeVisible();
   await page.getByRole("link", { name: "Повторити помилки теми" }).click();
   await expect(question(page, first.text)).toBeVisible();
-  await options(page).nth(first.answer - 1).click();
-  // One correct answer is not enough to clear a previous mistake.
-  await page.getByRole("button", { name: "Почати спочатку" }).click();
-  await expect(question(page, first.text)).toBeVisible();
-  await options(page).nth(first.answer - 1).click();
-  await expect(page.getByText("У темі немає питань, які потребують повторення.")).toBeVisible();
+  await rightOption(page, first).click();
+  // Right on the same day: the mistake now waits for tomorrow.
+  await visit(page, "/uk/ua/b/errors");
+  await expect(page.getByText("Час повторити: 0. Чекають свого дня: 1.")).toBeVisible();
+  await expectAccessible(page);
+
+  await page.clock.setFixedTime(new Date(2027, 0, 12, 9));
+  await visit(page, "/uk/ua/b/errors");
+  await expect(page.getByText("Час повторити: 1. Чекають свого дня: 0.")).toBeVisible();
+  await page.getByRole("link", { name: "Повторити помилки теми" }).click();
+  await rightOption(page, first).click();
   await visit(page, "/uk/ua/b/errors");
   await expect(page.getByText("Питань для повторення немає")).toBeVisible();
 });

@@ -70,12 +70,12 @@ export const FEATURES: readonly Feature[] = [
   { id: "results", group: "exam", status: "ready", icon: ListChecks, section: "results" },
   { id: "examHistory", group: "exam", status: "ready", icon: History, section: "results" },
 
-  { id: "intersections", group: "visual", status: "preparing", icon: GitFork, section: "scenarios", anchor: "intersections" },
+  { id: "intersections", group: "visual", status: "ready", icon: GitFork, section: "scenarios/junctions" },
   { id: "priorityCases", group: "visual", status: "preparing", icon: MoveUpRight, section: "scenarios", anchor: "priorityCases" },
   { id: "overtakingCases", group: "visual", status: "preparing", icon: Route, section: "scenarios", anchor: "overtakingCases" },
   { id: "hazards", group: "visual", status: "preparing", icon: TriangleAlert, section: "scenarios", anchor: "hazards" },
-  { id: "diagrams", group: "visual", status: "preparing", icon: SquareParking, section: "scenarios", anchor: "diagrams" },
-  { id: "walkthroughs", group: "visual", status: "preparing", icon: Waypoints, section: "scenarios", anchor: "walkthroughs" },
+  { id: "diagrams", group: "visual", status: "ready", icon: SquareParking, section: "scenarios/junctions" },
+  { id: "walkthroughs", group: "visual", status: "ready", icon: Waypoints, section: "scenarios/junctions" },
 
   { id: "myProfile", group: "account", status: "planned", icon: CircleUser, global: true, section: "profile" },
   { id: "myProgress", group: "account", status: "ready", icon: ChartColumn, section: "progress" },

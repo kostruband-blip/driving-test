@@ -5,8 +5,9 @@ import { type KeyValueStore, memoryStore } from "@/data/key-value-store";
 import { KEYS, createUserRepositories } from "@/data/user-repositories";
 import type { Question } from "@/domain/content/schema";
 import { createExamRun, finishExamRun } from "@/domain/exam/run";
-import { buildCardQueue, emptyCardDeck, isCardDue, rateCard } from "@/domain/learning/cards";
+import { buildCardQueue, emptyCardDeck, isCardDue, isMastered, openMistakes, rateCard, withAnswers } from "@/domain/learning/cards";
 import { type PoolItem, TRAINING_PRESETS, matchingQuestions, selectTraining } from "@/domain/learning/training";
+import { dayKey, daysBetween } from "@/domain/progress/days";
 import { emptyFavorites, favoriteIds, toggleFavorite } from "@/domain/progress/favorites";
 import { emptyQuestionProgress, recordQuestionAttempt } from "@/domain/progress/questions";
 
@@ -24,7 +25,7 @@ const progress = [
   ["ua:q:1-2", false], ["ua:q:1-2", false], ["ua:q:1-2", true], ["ua:q:1-2", true],
   ["ua:q:2-1", false], ["ua:q:3-1", true],
 ].reduce((all, [id, correct]) => recordQuestionAttempt(all, id as string, `ua:t:pdr-${(id as string)[5]}`, correct ? 1 : 2, correct as boolean, at(1)), emptyQuestionProgress());
-const history = { progress, favorites: toggleFavorite(emptyFavorites(), "ua:q:3-9", "ua:t:pdr-3", at(1)) };
+const history = { progress, deck: withAnswers(emptyCardDeck(), progress), favorites: toggleFavorite(emptyFavorites(), "ua:q:3-9", "ua:t:pdr-3", at(1)) };
 const ids = (config: Parameters<typeof matchingQuestions>[1]) => matchingQuestions(pool, config, history).map((entry) => entry.question.id);
 
 describe("training builder", () => {
@@ -59,19 +60,49 @@ describe("cards", () => {
   const queue = (deck: ReturnType<typeof emptyCardDeck>, now: Date, set: "scheduled" | "difficult" | "favorites" = "scheduled") =>
     buildCardQueue(pool, deck, { set, topicId: null, favoriteIds: new Set(["ua:q:3-9"]), now });
 
-  it("wait longer after every success and start over after a failure", () => {
-    let deck = emptyCardDeck();
-    const days = [1, 3, 7, 14, 30, 30].map((expected) => {
-      deck = rate(deck, "good", at(1));
-      const { dueAt } = deck.cards["ua:q:1-1"]!;
-      expect((new Date(dueAt).getTime() - at(1).getTime()) / 86_400_000).toBe(expected);
-      return expected;
-    });
-    expect(days).toHaveLength(6);
-    deck = rate(deck, "hard", at(1));
-    expect(deck.cards["ua:q:1-1"]!.dueAt).toBe(at(15).toISOString());
-    deck = rate(deck, "again", at(1));
-    expect(deck.cards["ua:q:1-1"]).toMatchObject({ box: 0, lapses: 1, reviews: 8, dueAt: at(1, 10).toISOString() });
+  const card = (deck: ReturnType<typeof emptyCardDeck>) => deck.cards["ua:q:1-1"]!;
+  const waits = (deck: ReturnType<typeof emptyCardDeck>, now: Date) => daysBetween(dayKey(now), dayKey(new Date(card(deck).dueAt)));
+
+  it("bring a mistake back today, then after 1, 3, 7, 14 and 30 days", () => {
+    let deck = rate(emptyCardDeck(), "again", at(1));
+    expect(isCardDue(card(deck), at(1))).toBe(true);
+    let now = at(1);
+    for (const expected of [1, 3, 7, 14, 30, 30]) {
+      deck = rate(deck, "good", now);
+      expect(waits(deck, now)).toBe(expected);
+      now = new Date(card(deck).dueAt);
+    }
+    expect(isMastered(card(deck))).toBe(true);
+    deck = rate(deck, "hard", now);
+    expect(waits(deck, now)).toBe(14);
+    deck = rate(deck, "again", now);
+    expect(card(deck)).toMatchObject({ box: 0, lapses: 2, reviews: 9 });
+    expect(isMastered(card(deck))).toBe(false);
+  });
+
+  it("put a mistake right only on two different days", () => {
+    let deck = rate(emptyCardDeck(), "again", at(1));
+    deck = rate(deck, "good", at(1, 1));
+    const planned = card(deck).dueAt;
+    // Right again a minute later: good practice, but the day of the repetition stays.
+    deck = rate(deck, "good", at(1, 2));
+    expect(card(deck).dueAt).toBe(planned);
+    expect(openMistakes(deck)).toEqual(["ua:q:1-1"]);
+    deck = rate(deck, "good", at(2));
+    expect(openMistakes(deck)).toEqual([]);
+  });
+
+  it("let a question known from the start wait for a week", () => {
+    const deck = rate(emptyCardDeck(), "good", at(1));
+    expect(waits(deck, at(1))).toBe(7);
+    expect(openMistakes(deck)).toEqual([]);
+  });
+
+  it("take over the answers saved before the schedule was common", () => {
+    const deck = withAnswers(emptyCardDeck(), progress);
+    expect(openMistakes(deck)).toEqual(["ua:q:1-1", "ua:q:2-1"]);
+    expect(deck.cards["ua:q:3-1"]).toMatchObject({ lapses: 0, reviews: 1 });
+    expect(withAnswers(deck, progress)).toBe(deck);
   });
 
   it("show due cards first and only a few new ones", () => {
@@ -81,7 +112,7 @@ describe("cards", () => {
     const deck = rateCard(emptyCardDeck(), "ua:q:3-5", "ua:t:pdr-3", "good", at(1));
     expect(isCardDue(deck.cards["ua:q:3-5"]!, at(1, 5))).toBe(false);
     expect(queue(deck, at(1, 5)).ids).not.toContain("ua:q:3-5");
-    expect(queue(deck, at(2)).ids[0]).toBe("ua:q:3-5");
+    expect(queue(deck, at(8)).ids[0]).toBe("ua:q:3-5");
   });
 
   it("offer the difficult and the starred cards at any time", () => {
@@ -132,7 +163,7 @@ describe("saved learning data", () => {
     const parsed = parseBackup(text);
     if (!parsed.ok) throw new Error(parsed.reason);
     // Nothing of a running exam and nothing foreign.
-    expect(Object.keys(parsed.backup.records)).toHaveLength(7);
+    expect(Object.keys(parsed.backup.records)).toHaveLength(8);
     expect(text).not.toContain("current-exam");
 
     const target = memoryStore();

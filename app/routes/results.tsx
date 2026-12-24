@@ -180,6 +180,7 @@ function RunDetails({ run }: { run: ExamRun }) {
                     <AnswerExplanation
                       question={question}
                       chosen={item.selectedOption}
+                      order={item.optionOrder}
                       topicId={topicId}
                       officialRef={topics.get(topicId)?.officialRef}
                       heading="h4"

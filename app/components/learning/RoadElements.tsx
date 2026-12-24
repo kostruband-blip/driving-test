@@ -2,7 +2,7 @@ import type { RoadElement } from "@/domain/content/road-element";
 import { ExternalLink } from "~/components/ui/ExternalLink";
 import { useI18n } from "~/i18n/context";
 import { MarkingScheme } from "./MarkingScheme";
-import { pictureUrl } from "./QuestionPictures";
+import { pictureUrl } from "./pictures";
 import styles from "./RoadElements.module.css";
 
 export function RoadElementPicture({ element, alt = "" }: { element: RoadElement; alt?: string }) {

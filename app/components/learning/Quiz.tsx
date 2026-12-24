@@ -1,20 +1,27 @@
 import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 
+import { optionOrder } from "@/domain/content/option-order";
 import type { Question, Topic } from "@/domain/content/schema";
+import { seededRandom } from "@/domain/random";
 import { Button } from "~/components/ui/Button";
 import { useI18n } from "~/i18n/context";
 import { useTopicTexts } from "~/state/question-bank";
+import { useAnswerKeys } from "~/state/use-answer-keys";
 import { useHydrated } from "~/state/use-hydrated";
 import { AnswerExplanation } from "./AnswerExplanation";
 import { AnswerOption, type AnswerState } from "./AnswerOption";
 import { FavoriteButton } from "./FavoriteButton";
+import { KeysHint } from "./KeysHint";
 import { QuestionCard } from "./QuestionCard";
-import { QuestionPictures, pictureUrl } from "./QuestionPictures";
+import { QuestionPictures } from "./QuestionPictures";
 import { QuestionTranslation, useTranslation } from "./QuestionTranslation";
 import { ReportQuestion } from "./ReportQuestion";
+import { pictureUrl } from "./pictures";
 import styles from "./Quiz.module.css";
+
+const newSeed = () => String(Math.random());
 
 /**
  * Questions one at a time, graded as soon as an answer is chosen. Every answer goes to
@@ -38,6 +45,8 @@ export function Quiz({ questions, language, topicOf, initialAnswers = {}, finish
   const { hash, search } = useLocation();
   const navigate = useNavigate();
   const [answers, setAnswers] = useState(initialAnswers);
+  /** Another order of the options on every visit and every new start, the same while one goes back and forth. */
+  const [seed, setSeed] = useState(newSeed);
   const [saveFailed, setSaveFailed] = useState(false);
   const [listOpen, setListOpen] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -52,6 +61,11 @@ export function Quiz({ questions, language, topicOf, initialAnswers = {}, finish
   const question = questions[position]!;
   const chosen = answers[question.id];
   const answered = chosen !== undefined;
+  // The pre-rendered page keeps the printed order: the build and the browser would shuffle differently.
+  const order = useMemo(
+    () => (hydrated ? optionOrder(question, seededRandom(`${seed}:${question.id}`)) : question.options.map((_, index) => index + 1)),
+    [hydrated, question, seed],
+  );
   const done = questions.filter((q) => answers[q.id] !== undefined).length;
   const right = questions.filter((q) => answers[q.id] === q.answer).length;
 
@@ -70,6 +84,11 @@ export function Quiz({ questions, language, topicOf, initialAnswers = {}, finish
     moveFocus.current = true;
     void navigate({ search, hash: `#q-${index + 1}` }, { replace: true, preventScrollReset: true });
   };
+
+  const keys = useAnswerKeys({
+    onNumber: (number) => { const option = order[number - 1]; if (option !== undefined) void choose(option); },
+    onEnter: answered && position < questions.length - 1 ? () => goTo(position + 1) : undefined,
+  });
 
   useEffect(() => {
     if (!moveFocus.current) return;
@@ -118,7 +137,7 @@ export function Quiz({ questions, language, topicOf, initialAnswers = {}, finish
         media={<QuestionPictures question={question} />}
         action={topic ? <FavoriteButton questionId={question.id} topicId={topic.id} /> : null}
         after={answered && topic ? (
-          <AnswerExplanation question={question} chosen={chosen} topicId={topic.id} officialRef={topic.officialRef} />
+          <AnswerExplanation question={question} chosen={chosen} order={order} topicId={topic.id} officialRef={topic.officialRef} />
         ) : null}
         footer={
           <>
@@ -137,24 +156,24 @@ export function Quiz({ questions, language, topicOf, initialAnswers = {}, finish
           </>
         }
       >
-        {question.options.map((label, index) => (
+        {order.map((option, index) => (
           <AnswerOption
-            key={`${question.id}-${index}`}
+            key={`${question.id}-${option}`}
             number={index + 1}
-            label={label}
+            label={question.options[option - 1]!}
             lang={language}
-            translation={translation.shown?.options[index]}
-            state={stateOf(index + 1)}
-            stateLabel={labelOf(index + 1)}
+            translation={translation.shown?.options[option - 1]}
+            state={stateOf(option)}
+            stateLabel={labelOf(option)}
             locked={answered}
-            onSelect={() => choose(index + 1)}
+            onSelect={() => choose(option)}
           />
         ))}
       </QuestionCard>
 
       {/* Present before an answer, so that its text is announced when it appears. */}
       <p role="status" className="visually-hidden">
-        {answered ? (chosen === question.answer ? t.quiz.announceRight : t.quiz.announceWrong(question.answer)) : ""}
+        {answered ? (chosen === question.answer ? t.quiz.announceRight : t.quiz.announceWrong(order.indexOf(question.answer) + 1)) : ""}
       </p>
       {saveFailed ? <p role="alert" className="error-text">{t.quiz.saveFailed}</p> : null}
 
@@ -166,6 +185,7 @@ export function Quiz({ questions, language, topicOf, initialAnswers = {}, finish
             icon={<RotateCcw size={16} aria-hidden />}
             onClick={() => {
               setAnswers({});
+              setSeed(newSeed());
               onRestart?.();
               goTo(0);
             }}
@@ -174,6 +194,8 @@ export function Quiz({ questions, language, topicOf, initialAnswers = {}, finish
           </Button>
         ) : null}
       </div>
+
+      {keys ? <KeysHint>{t.quiz.keysHint}</KeysHint> : null}
 
       <details className={styles.list} onToggle={(event) => setListOpen(event.currentTarget.open)}>
         <summary>{t.quiz.all(questions.length)}</summary>
