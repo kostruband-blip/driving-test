@@ -1,0 +1,108 @@
+.anchor {
+  scroll-margin-top: calc(var(--header-h) + var(--s-3));
+}
+.anchor:focus {
+  outline: none;
+}
+.stage {
+  display: grid;
+  gap: var(--s-4) var(--s-5);
+  padding: var(--s-4);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-l);
+  background: var(--c-surface);
+}
+@media (min-width: 900px) {
+  .stage {
+    grid-template-columns: minmax(0, 27rem) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+.picture {
+  display: grid;
+  justify-items: center;
+}
+.task {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-width: 0;
+}
+.question {
+  font-weight: 700;
+}
+.vehicles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  list-style: none;
+}
+.vehicles button,
+.scenes button {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+  min-height: 48px;
+  padding: var(--s-2) var(--s-3);
+  border: 2px solid var(--c-border);
+  border-radius: var(--r-m);
+  background: var(--c-surface);
+  text-align: left;
+  cursor: pointer;
+}
+.vehicles button[aria-disabled] {
+  cursor: default;
+}
+.vehicles .gone {
+  background: var(--c-surface-2);
+}
+.mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-s);
+  color: #fff;
+  font-size: var(--fs-s);
+  font-weight: 800;
+}
+.place {
+  margin-left: auto;
+  color: var(--c-text-muted);
+  font-size: var(--fs-s);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.said {
+  padding: var(--s-3) var(--s-4);
+  border-inline-start: 4px solid;
+  border-radius: var(--r-s);
+}
+.said ul {
+  padding-left: 1.25rem;
+}
+.right {
+  border-color: var(--c-success);
+  background: var(--c-success-soft);
+}
+.wrong {
+  border-color: var(--c-error);
+  background: var(--c-error-soft);
+}
+.scenes {
+  display: grid;
+  gap: var(--s-2);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  list-style: none;
+}
+.scenes button[aria-current] {
+  border-color: var(--c-primary);
+  background: var(--c-primary-soft);
+}
+.scenes svg {
+  flex: none;
+  margin-left: auto;
+  color: var(--c-success);
+}

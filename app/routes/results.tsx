@@ -7,6 +7,7 @@ import { AnswerExplanation } from "~/components/learning/AnswerExplanation";
 import { BankError } from "~/components/learning/BankError";
 import { ChoiceGroup } from "~/components/learning/ChoiceGroup";
 import { FavoriteButton } from "~/components/learning/FavoriteButton";
+import { ReportQuestion } from "~/components/learning/ReportQuestion";
 import { QuestionPictures } from "~/components/learning/QuestionPictures";
 import styles from "~/components/learning/study.module.css";
 import { ButtonLink } from "~/components/ui/Button";
@@ -176,17 +177,15 @@ function RunDetails({ run }: { run: ExamRun }) {
                         <dd lang={lang}>{question.options[question.answer - 1]}</dd>
                       </div>
                     </dl>
-                    {/* A right answer gets its explanation too, but not a line saying there is none. */}
-                    {item.isCorrect === true && !bank.explanations[question.id] && !bank.notes[question.id] ? null : (
-                      <AnswerExplanation
-                        question={question}
-                        chosen={item.selectedOption}
-                        explanation={bank.explanations[question.id]}
-                        note={bank.notes[question.id]}
-                        officialRef={topics.get(topicId)?.officialRef}
-                        heading="h4"
-                      />
-                    )}
+                    <AnswerExplanation
+                      question={question}
+                      chosen={item.selectedOption}
+                      order={item.optionOrder}
+                      topicId={topicId}
+                      officialRef={topics.get(topicId)?.officialRef}
+                      heading="h4"
+                    />
+                    <ReportQuestion question={question} />
                   </li>
                 );
               })}

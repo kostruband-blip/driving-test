@@ -26,7 +26,7 @@ test("B: from road signs to practising them", async ({ page }) => {
   await openSection(page, "Дорожні знаки");
   await page.getByRole("link", { name: /Попереджувальні знаки/ }).click();
   await expect(h1(page)).toHaveText("Попереджувальні знаки");
-  await expect(page.getByRole("heading", { name: "Знаки цієї групи ще не додані" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "1.1 Небезпечний поворот праворуч" })).toBeVisible();
   await page.getByRole("link", { name: "Практика за знаками" }).click();
   await expect(page).toHaveURL(/\/practice#bySigns$/);
   await expect(page.locator("#bySigns")).toBeInViewport();
@@ -51,7 +51,7 @@ test("D: the exam shows its limits, starts a timed simulation and opens results"
   await expect(h1(page)).toHaveText("Пробний іспит");
   await expect(page.getByText("Україна · Категорія B", { exact: true })).toBeVisible();
   await expect(page.getByRole("definition").first()).toHaveText("20");
-  await expect(page.getByText(/офіційний розподіл питань за блоками/)).toBeVisible();
+  await expect(page.getByText(/офіційний розподіл питань за розділами не опубліковано/)).toBeVisible();
   await page.getByRole("button", { name: "Почати тренувальну симуляцію" }).click();
   await expect(page.getByText("Питання 1 з 20", { exact: true }).first()).toBeVisible();
   await page.getByRole("link", { name: "Результати та історія" }).click();

@@ -1,5 +1,6 @@
 /* Design tokens. Colours carry meaning; meaning is never conveyed by colour alone. */
 :root {
+  color-scheme: light;
   --c-primary: #2346d6;
   --c-primary-strong: #1a36a8;
   --c-primary-soft: #e9eefd;
@@ -28,6 +29,13 @@
 
   --c-exam: #14213d;
   --c-focus: #2346d6;
+  /* Backgrounds under white text; the colours above are for text and lines. */
+  --c-primary-fill: #2346d6;
+  --c-primary-fill-strong: #1a36a8;
+  --c-error-fill: #ae2219;
+  --c-inverse: #121a2c;
+  --c-stage: radial-gradient(ellipse at 50% 15%, #f2f4f8 0%, #e1e5ee 68%, #d5dae5 100%);
+  --c-browser-bar: #2346d6;
 
   --font: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
   --fs-xs: 0.75rem;
@@ -59,4 +67,46 @@
   --bottom-h: 64px;
   --content-max: 1120px;
   --tap: 44px;
+}
+
+/* Set by app/state/theme.ts from the settings of the learner or of the device. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --c-primary: #a3b7ff;
+  --c-primary-strong: #bccaff;
+  --c-primary-soft: #22305a;
+  --c-secondary: #6fd0c5;
+  --c-secondary-soft: #143b3a;
+  --c-accent: #f2b632;
+  --c-accent-soft: #42310f;
+
+  --c-bg: #0f1522;
+  --c-surface: #182032;
+  --c-surface-2: #222c42;
+  --c-border: #313d57;
+  --c-border-strong: #7a88a5;
+
+  --c-text: #e8ecf6;
+  --c-text-muted: #b0bad0;
+
+  --c-success: #7fd79a;
+  --c-success-soft: #173a26;
+  --c-error: #ff9d94;
+  --c-error-soft: #48211f;
+  --c-warning: #f3c06b;
+  --c-warning-soft: #42310f;
+  --c-disabled-bg: #2a3348;
+  --c-disabled-text: #a3adc2;
+
+  --c-exam: #1d2b4d;
+  --c-focus: #a3b7ff;
+  --c-primary-fill: #3f5ee0;
+  --c-primary-fill-strong: #304dcb;
+  --c-error-fill: #c23a30;
+  --c-inverse: #34415f;
+  --c-stage: radial-gradient(ellipse at 50% 15%, #2a3347 0%, #1c2434 68%, #151c2a 100%);
+  --c-browser-bar: #182032;
+
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 35%);
+  --shadow-2: 0 16px 40px rgb(0 0 0 / 55%);
 }

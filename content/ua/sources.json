@@ -63,7 +63,8 @@
     "publishedAt": "2025-10-29",
     "retrievedAt": "2026-12-22",
     "reliability": "unverified",
-    "notes": "PDF білетів і скан таблиці відповідей передав власник проєкту як офіційні; із сайтом ГСЦ їх не звіряли."
+    "notes": "PDF білетів і скан таблиці відповідей передав власник проєкту як офіційні; із сайтом ГСЦ їх не звіряли.",
+    "edition": "2025-10-29"
   },
   {
     "id": "ua:src:kuap",
@@ -134,75 +135,25 @@
     "reliability": "verified"
   },
   {
-    "id": "ua:src:unece-r121",
+    "id": "ua:src:mtsbu-europrotocol",
     "jurisdictionId": "ua",
-    "type": "law",
-    "title": "Правила ООН № 121: органи керування, сигнали та індикатори транспортних засобів",
-    "url": "https://eur-lex.europa.eu/eli/reg/2016/18/oj",
-    "publisher": "Європейська економічна комісія ООН; Офіційний вісник ЄС",
-    "edition": "2016-01-08",
+    "type": "official_body",
+    "title": "Інструкція щодо заповнення повідомлення про ДТП та оформлення електронного Європротоколу (протокол Ради МТСБУ № 38/2026)",
+    "url": "https://mtsbu.ua/storage/app/uploads/public/6ae/304/8ae/6ae3048ae625e645858344.pdf",
+    "publisher": "Моторне (транспортне) страхове бюро України",
+    "edition": "2026-09-18",
     "retrievedAt": "2026-12-23",
-    "reliability": "verified",
-    "notes": "Міжнародний документ, не український закон. Застосовано до позначень на панелі приладів."
+    "reliability": "verified"
   },
   {
-    "id": "ua:src:uk-highway-code",
+    "id": "ua:src:dsns-car-fire",
     "jurisdictionId": "ua",
-    "type": "official_guide",
-    "title": "The Highway Code: офіційний посібник для водіїв (Велика Британія)",
-    "url": "https://www.gov.uk/guidance/the-highway-code",
-    "publisher": "Department for Transport, GOV.UK",
-    "edition": "2026-12-23",
+    "type": "official_body",
+    "title": "Алгоритм дій при пожежі в автомобілі",
+    "url": "https://nmc.dsns.gov.ua/od/news/ostanni-novini/algoritm-dii-pri-pozezi-v-avtomobili",
+    "publisher": "Державна служба України з надзвичайних ситуацій",
+    "edition": "2025-08-26",
     "retrievedAt": "2026-12-23",
-    "reliability": "verified",
-    "notes": "Іноземний офіційний посібник, не український закон. Застосовано лише там, де ПДР не мають прямої норми. За дату редакції взято дату, коли сторінку прочитано."
-  },
-  {
-    "id": "ua:src:ca-dmv-handbook",
-    "jurisdictionId": "ua",
-    "type": "official_guide",
-    "title": "California Driver’s Handbook, розділ 8 Safe Driving (США)",
-    "url": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/safe-driving/",
-    "publisher": "California Department of Motor Vehicles",
-    "edition": "2026-12-23",
-    "retrievedAt": "2026-12-23",
-    "reliability": "verified",
-    "notes": "Іноземний офіційний посібник, не український закон. Застосовано лише там, де ПДР не мають прямої норми. За дату редакції взято дату, коли сторінку прочитано."
-  },
-  {
-    "id": "ua:src:on-mto-handbook",
-    "jurisdictionId": "ua",
-    "type": "official_guide",
-    "title": "The Official MTO Driver’s Handbook (Онтаріо, Канада)",
-    "url": "https://www.ontario.ca/document/print/book/80362",
-    "publisher": "Ministry of Transportation of Ontario",
-    "edition": "2026-12-23",
-    "retrievedAt": "2026-12-23",
-    "reliability": "verified",
-    "notes": "Іноземний офіційний посібник, не український закон. Застосовано лише там, де ПДР не мають прямої норми. За дату редакції взято дату, коли сторінку прочитано."
-  },
-  {
-    "id": "ua:src:us-fueleconomy",
-    "jurisdictionId": "ua",
-    "type": "official_guide",
-    "title": "Many Factors Affect Fuel Economy (США)",
-    "url": "https://www.fueleconomy.gov/feg/factors.shtml",
-    "publisher": "U.S. Department of Energy",
-    "edition": "2026-12-23",
-    "retrievedAt": "2026-12-23",
-    "reliability": "verified",
-    "notes": "Іноземний офіційний посібник, не український закон. Застосовано лише там, де ПДР не мають прямої норми. За дату редакції взято дату, коли сторінку прочитано."
-  },
-  {
-    "id": "ua:src:fr-securite-routiere",
-    "jurisdictionId": "ua",
-    "type": "official_guide",
-    "title": "Vitesse sur autoroute: матеріал служби безпеки руху (Франція)",
-    "url": "https://www.securite-routiere.gouv.fr/sites/default/files/press-kits/3677-sric_dp_vitesse130_2006_07_06.pdf",
-    "publisher": "Sécurité routière",
-    "edition": "2006-07-06",
-    "retrievedAt": "2026-12-23",
-    "reliability": "verified",
-    "notes": "Іноземний офіційний посібник, не український закон. Застосовано лише там, де ПДР не мають прямої норми."
+    "reliability": "verified"
   }
 ]

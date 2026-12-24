@@ -1,0 +1,4079 @@
+{
+  "schemaVersion": 1,
+  "jurisdictionId": "ua",
+  "state": "published",
+  "publishedAt": "2026-12-23",
+  "elements": [
+    {
+      "id": "ua:sign:1.1",
+      "groupId": "ua:sg:warning",
+      "code": "1.1",
+      "title": {
+        "uk": "Небезпечний поворот праворуч",
+        "ru": "Опасный поворот направо"
+      },
+      "meaning": {
+        "uk": "Попереджає про крутий або погано видимий поворот дороги праворуч.",
+        "ru": "Предупреждает о крутом или плохо просматриваемом повороте дороги направо."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.1",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-222",
+        "src": "media/ua/q/94f7fad986c8b74d.webp",
+        "width": 101,
+        "height": 89
+      }
+    },
+    {
+      "id": "ua:sign:1.2",
+      "groupId": "ua:sg:warning",
+      "code": "1.2",
+      "title": {
+        "uk": "Небезпечний поворот ліворуч",
+        "ru": "Опасный поворот налево"
+      },
+      "meaning": {
+        "uk": "Попереджає про крутий або погано видимий поворот дороги ліворуч.",
+        "ru": "Предупреждает о крутом или плохо просматриваемом повороте дороги налево."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.2",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-223",
+        "src": "media/ua/q/6aefdbb20a585eb2.webp",
+        "width": 101,
+        "height": 90
+      }
+    },
+    {
+      "id": "ua:sign:1.3.1",
+      "groupId": "ua:sg:warning",
+      "code": "1.3.1",
+      "title": {
+        "uk": "Декілька поворотів (перший праворуч)",
+        "ru": "Несколько поворотов (первый направо)"
+      },
+      "meaning": {
+        "uk": "Попереду два або більше небезпечних поворотів поспіль, перший — праворуч.",
+        "ru": "Впереди два или больше опасных поворотов подряд, первый — направо."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.3.1",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-226",
+        "src": "media/ua/q/3461960471d11ca7.webp",
+        "width": 101,
+        "height": 93
+      }
+    },
+    {
+      "id": "ua:sign:1.3.2",
+      "groupId": "ua:sg:warning",
+      "code": "1.3.2",
+      "title": {
+        "uk": "Декілька поворотів (перший ліворуч)",
+        "ru": "Несколько поворотов (первый налево)"
+      },
+      "meaning": {
+        "uk": "Попереду два або більше небезпечних поворотів поспіль, перший — ліворуч.",
+        "ru": "Впереди два или больше опасных поворотов подряд, первый — налево."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.3.2",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-227",
+        "src": "media/ua/q/8bb94acbf9231da4.webp",
+        "width": 100,
+        "height": 93
+      }
+    },
+    {
+      "id": "ua:sign:1.4.1",
+      "groupId": "ua:sg:warning",
+      "code": "1.4.1",
+      "title": {
+        "uk": "Напрямок повороту (праворуч)",
+        "ru": "Направление поворота (направо)"
+      },
+      "meaning": {
+        "uk": "Показує, що дорога повертає праворуч або перешкоду об’їжджають праворуч.",
+        "ru": "Показывает, что дорога поворачивает направо или препятствие объезжают справа."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.4.1",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-221",
+        "src": "media/ua/q/e54c9d27fe6093ea.webp",
+        "width": 127,
+        "height": 28
+      }
+    },
+    {
+      "id": "ua:sign:1.4.2",
+      "groupId": "ua:sg:warning",
+      "code": "1.4.2",
+      "title": {
+        "uk": "Напрямок повороту (ліворуч)",
+        "ru": "Направление поворота (налево)"
+      },
+      "meaning": {
+        "uk": "Показує, що дорога повертає ліворуч або перешкоду об’їжджають ліворуч.",
+        "ru": "Показывает, что дорога поворачивает налево или препятствие объезжают слева."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.4.2",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-220",
+        "src": "media/ua/q/85294209f568baf1.webp",
+        "width": 118,
+        "height": 25
+      }
+    },
+    {
+      "id": "ua:sign:1.4.3",
+      "groupId": "ua:sg:warning",
+      "code": "1.4.3",
+      "title": {
+        "uk": "Напрямок повороту (праворуч або ліворуч)",
+        "ru": "Направление поворота (направо или налево)"
+      },
+      "meaning": {
+        "uk": "Ставлять на Т-подібних перехрестях, розгалуженнях і біля ремонту: далі можна лише праворуч або ліворуч.",
+        "ru": "Ставят на Т-образных перекрёстках, развилках и у ремонта: дальше можно только направо или налево."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.4.3",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-212",
+        "src": "media/ua/q/12b72e4c3980085c.webp",
+        "width": 170,
+        "height": 37
+      }
+    },
+    {
+      "id": "ua:sign:1.5.1",
+      "groupId": "ua:sg:warning",
+      "code": "1.5.1",
+      "title": {
+        "uk": "Звуження дороги (з обох боків)",
+        "ru": "Сужение дороги (с обеих сторон)"
+      },
+      "meaning": {
+        "uk": "Попереду дорога звужується з обох боків.",
+        "ru": "Впереди дорога сужается с обеих сторон."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.5.1",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-214",
+        "src": "media/ua/q/372cdc69649df544.webp",
+        "width": 108,
+        "height": 97
+      }
+    },
+    {
+      "id": "ua:sign:1.5.3",
+      "groupId": "ua:sg:warning",
+      "code": "1.5.3",
+      "title": {
+        "uk": "Звуження дороги (з лівого боку)",
+        "ru": "Сужение дороги (с левой стороны)"
+      },
+      "meaning": {
+        "uk": "Попереду дорога звужується з лівого боку.",
+        "ru": "Впереди дорога сужается с левой стороны."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.5.3",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-216",
+        "src": "media/ua/q/a34f465ae148ee07.webp",
+        "width": 108,
+        "height": 97
+      }
+    },
+    {
+      "id": "ua:sign:1.6",
+      "groupId": "ua:sg:warning",
+      "code": "1.6",
+      "title": {
+        "uk": "Крутий підйом",
+        "ru": "Крутой подъём"
+      },
+      "meaning": {
+        "uk": "Попереду крутий підйом; діють вимоги розділу 28 ПДР.",
+        "ru": "Впереди крутой подъём; действуют требования раздела 28 ПДД."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.6",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-219",
+        "src": "media/ua/q/242a0ed13983c4d7.webp",
+        "width": 110,
+        "height": 95
+      }
+    },
+    {
+      "id": "ua:sign:1.8",
+      "groupId": "ua:sg:warning",
+      "code": "1.8",
+      "title": {
+        "uk": "Виїзд на набережну або берег",
+        "ru": "Выезд на набережную или берег"
+      },
+      "meaning": {
+        "uk": "Дорога виходить до води або до поромної переправи.",
+        "ru": "Дорога выходит к воде или к паромной переправе."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.8",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-230",
+        "src": "media/ua/q/6015900aae83780e.webp",
+        "width": 100,
+        "height": 93
+      }
+    },
+    {
+      "id": "ua:sign:1.9",
+      "groupId": "ua:sg:warning",
+      "code": "1.9",
+      "title": {
+        "uk": "Тунель",
+        "ru": "Тоннель"
+      },
+      "meaning": {
+        "uk": "Попереду тунель чи інша споруда без освітлення або з погано видимим в’їздом.",
+        "ru": "Впереди тоннель или другое сооружение без освещения либо с плохо видимым въездом."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.9",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-232",
+        "src": "media/ua/q/0c36c856ecf44add.webp",
+        "width": 100,
+        "height": 92
+      }
+    },
+    {
+      "id": "ua:sign:1.10",
+      "groupId": "ua:sg:warning",
+      "code": "1.10",
+      "title": {
+        "uk": "Нерівна дорога",
+        "ru": "Неровная дорога"
+      },
+      "meaning": {
+        "uk": "Ділянка з хвилястим або спученим покриттям.",
+        "ru": "Участок с волнистым или вспученным покрытием."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.10",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-243",
+        "src": "media/ua/q/88d3549b19042b82.webp",
+        "width": 100,
+        "height": 88
+      }
+    },
+    {
+      "id": "ua:sign:1.11",
+      "groupId": "ua:sg:warning",
+      "code": "1.11",
+      "title": {
+        "uk": "Пагорб",
+        "ru": "Бугор"
+      },
+      "meaning": {
+        "uk": "Бугор, наплив або штучний пагорб, перед яким треба зменшити швидкість.",
+        "ru": "Бугор, наплыв или искусственная неровность, перед которой нужно снизить скорость."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.11",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-244",
+        "src": "media/ua/q/ce4fe58942fd0943.webp",
+        "width": 113,
+        "height": 103
+      }
+    },
+    {
+      "id": "ua:sign:1.12",
+      "groupId": "ua:sg:warning",
+      "code": "1.12",
+      "title": {
+        "uk": "Вибоїна",
+        "ru": "Выбоина"
+      },
+      "meaning": {
+        "uk": "Ділянка з вибоїнами або просіданнями покриття.",
+        "ru": "Участок с выбоинами или просадками покрытия."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.12",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-245",
+        "src": "media/ua/q/f2a40553f8d0f1e3.webp",
+        "width": 113,
+        "height": 95
+      }
+    },
+    {
+      "id": "ua:sign:1.14",
+      "groupId": "ua:sg:warning",
+      "code": "1.14",
+      "title": {
+        "uk": "Викидання кам’яних матеріалів",
+        "ru": "Выброс каменных материалов"
+      },
+      "meaning": {
+        "uk": "З-під коліс можуть вилітати гравій і щебінь.",
+        "ru": "Из-под колёс могут вылетать гравий и щебень."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.14",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-248",
+        "src": "media/ua/q/38fc5f993e38b718.webp",
+        "width": 100,
+        "height": 90
+      }
+    },
+    {
+      "id": "ua:sign:1.15",
+      "groupId": "ua:sg:warning",
+      "code": "1.15",
+      "title": {
+        "uk": "Небезпечне узбіччя",
+        "ru": "Опасная обочина"
+      },
+      "meaning": {
+        "uk": "Узбіччя підвищене, занижене, зруйноване або на ньому ремонт.",
+        "ru": "Обочина приподнята, занижена, разрушена или на ней ремонт."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.15",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-249",
+        "src": "media/ua/q/0e66bb143f3f2298.webp",
+        "width": 100,
+        "height": 90
+      }
+    },
+    {
+      "id": "ua:sign:1.16",
+      "groupId": "ua:sg:warning",
+      "code": "1.16",
+      "title": {
+        "uk": "Падіння каміння",
+        "ru": "Падение камней"
+      },
+      "meaning": {
+        "uk": "Можливі обвали, зсуви й каміння на дорозі.",
+        "ru": "Возможны обвалы, оползни и камни на дороге."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.16",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-250",
+        "src": "media/ua/q/9d92777378bcc9b5.webp",
+        "width": 101,
+        "height": 89
+      }
+    },
+    {
+      "id": "ua:sign:1.17",
+      "groupId": "ua:sg:warning",
+      "code": "1.17",
+      "title": {
+        "uk": "Боковий вітер",
+        "ru": "Боковой ветер"
+      },
+      "meaning": {
+        "uk": "Можливі сильний боковий вітер або раптові пориви.",
+        "ru": "Возможны сильный боковой ветер или внезапные порывы."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.17",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-242",
+        "src": "media/ua/q/3fd6a4ae6d2e4a4d.webp",
+        "width": 50,
+        "height": 46
+      }
+    },
+    {
+      "id": "ua:sign:1.18",
+      "groupId": "ua:sg:warning",
+      "code": "1.18",
+      "title": {
+        "uk": "Низьколітаючі літаки",
+        "ru": "Низколетящие самолёты"
+      },
+      "meaning": {
+        "uk": "Дорога проходить біля аеродрому, літаки летять низько.",
+        "ru": "Дорога проходит у аэродрома, самолёты летят низко."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.18",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-241",
+        "src": "media/ua/q/084c295d7c0eec84.webp",
+        "width": 50,
+        "height": 46
+      }
+    },
+    {
+      "id": "ua:sign:1.21",
+      "groupId": "ua:sg:warning",
+      "code": "1.21",
+      "title": {
+        "uk": "Перехрещення рівнозначних доріг",
+        "ru": "Пересечение равнозначных дорог"
+      },
+      "meaning": {
+        "uk": "Попереду рівнозначне перехрестя: дорогу дають тим, хто наближається праворуч.",
+        "ru": "Впереди равнозначный перекрёсток: уступают тем, кто приближается справа."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.21",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-235",
+        "src": "media/ua/q/a41c6e5fd36c07d2.webp",
+        "width": 101,
+        "height": 91
+      }
+    },
+    {
+      "id": "ua:sign:1.22",
+      "groupId": "ua:sg:warning",
+      "code": "1.22",
+      "title": {
+        "uk": "Перехрещення з другорядною дорогою",
+        "ru": "Пересечение с второстепенной дорогой"
+      },
+      "meaning": {
+        "uk": "Ви на головній дорозі, її перетинає другорядна.",
+        "ru": "Вы на главной дороге, её пересекает второстепенная."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.22",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-237",
+        "src": "media/ua/q/807464442cfa6aa5.webp",
+        "width": 100,
+        "height": 93
+      }
+    },
+    {
+      "id": "ua:sign:1.23",
+      "groupId": "ua:sg:warning",
+      "code": "1.23",
+      "title": {
+        "uk": "Прилягання другорядної дороги (з обох боків)",
+        "ru": "Примыкание второстепенной дороги (с обеих сторон)"
+      },
+      "meaning": {
+        "uk": "Другорядні дороги прилягають з обох боків, одна за одною.",
+        "ru": "Второстепенные дороги примыкают с обеих сторон, одна за другой."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.23.1",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-169",
+        "src": "media/ua/q/ce1b35a3569d09c0.webp",
+        "width": 113,
+        "height": 99
+      }
+    },
+    {
+      "id": "ua:sign:1.23.1",
+      "groupId": "ua:sg:warning",
+      "code": "1.23.1",
+      "title": {
+        "uk": "Прилягання другорядної дороги (праворуч)",
+        "ru": "Примыкание второстепенной дороги (справа)"
+      },
+      "meaning": {
+        "uk": "Другорядна дорога прилягає праворуч.",
+        "ru": "Второстепенная дорога примыкает справа."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.23.1",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-240",
+        "src": "media/ua/q/a22a6e265aad9150.webp",
+        "width": 101,
+        "height": 91
+      }
+    },
+    {
+      "id": "ua:sign:1.23.2",
+      "groupId": "ua:sg:warning",
+      "code": "1.23.2",
+      "title": {
+        "uk": "Прилягання другорядної дороги (ліворуч)",
+        "ru": "Примыкание второстепенной дороги (слева)"
+      },
+      "meaning": {
+        "uk": "Другорядна дорога прилягає ліворуч.",
+        "ru": "Второстепенная дорога примыкает слева."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.23.2",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-251",
+        "src": "media/ua/q/1b47e23522798ac7.webp",
+        "width": 100,
+        "height": 90
+      }
+    },
+    {
+      "id": "ua:sign:1.24",
+      "groupId": "ua:sg:warning",
+      "code": "1.24",
+      "title": {
+        "uk": "Світлофорне регулювання",
+        "ru": "Светофорное регулирование"
+      },
+      "meaning": {
+        "uk": "Попереду перехрестя, перехід або ділянка, де рух регулює світлофор.",
+        "ru": "Впереди перекрёсток, переход или участок, где движение регулирует светофор."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.24",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-180",
+        "src": "media/ua/q/047b0ef81c1be605.webp",
+        "width": 103,
+        "height": 91
+      }
+    },
+    {
+      "id": "ua:sign:1.25",
+      "groupId": "ua:sg:warning",
+      "code": "1.25",
+      "title": {
+        "uk": "Розвідний міст",
+        "ru": "Разводной мост"
+      },
+      "meaning": {
+        "uk": "Попереду розвідний міст.",
+        "ru": "Впереди разводной мост."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.25",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-181",
+        "src": "media/ua/q/f39449c92638f355.webp",
+        "width": 113,
+        "height": 100
+      }
+    },
+    {
+      "id": "ua:sign:1.26",
+      "groupId": "ua:sg:warning",
+      "code": "1.26",
+      "title": {
+        "uk": "Двосторонній рух",
+        "ru": "Двустороннее движение"
+      },
+      "meaning": {
+        "uk": "Після одностороннього руху починається ділянка із зустрічним.",
+        "ru": "После одностороннего движения начинается участок со встречным."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.26",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-183",
+        "src": "media/ua/q/fccff82251b3c068.webp",
+        "width": 79,
+        "height": 68
+      }
+    },
+    {
+      "id": "ua:sign:1.27",
+      "groupId": "ua:sg:warning",
+      "code": "1.27",
+      "title": {
+        "uk": "Залізничний переїзд із шлагбаумом",
+        "ru": "Железнодорожный переезд со шлагбаумом"
+      },
+      "meaning": {
+        "uk": "Попереду переїзд, обладнаний шлагбаумом.",
+        "ru": "Впереди переезд, оборудованный шлагбаумом."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.27",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-184",
+        "src": "media/ua/q/80ca4e4f03ff6c82.webp",
+        "width": 81,
+        "height": 72
+      }
+    },
+    {
+      "id": "ua:sign:1.28",
+      "groupId": "ua:sg:warning",
+      "code": "1.28",
+      "title": {
+        "uk": "Залізничний переїзд без шлагбаума",
+        "ru": "Железнодорожный переезд без шлагбаума"
+      },
+      "meaning": {
+        "uk": "Попереду переїзд без шлагбаума.",
+        "ru": "Впереди переезд без шлагбаума."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.28",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-187",
+        "src": "media/ua/q/d6d9cced8cb6b016.webp",
+        "width": 79,
+        "height": 70
+      }
+    },
+    {
+      "id": "ua:sign:1.29",
+      "groupId": "ua:sg:warning",
+      "code": "1.29",
+      "title": {
+        "uk": "Одноколійна залізниця",
+        "ru": "Однопутная железная дорога"
+      },
+      "meaning": {
+        "uk": "Ставлять просто перед переїздом без шлагбаума через одну колію.",
+        "ru": "Ставят прямо перед переездом без шлагбаума через один путь."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.29",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-178",
+        "src": "media/ua/q/6f4420e1b069fcd7.webp",
+        "width": 113,
+        "height": 80
+      }
+    },
+    {
+      "id": "ua:sign:1.30",
+      "groupId": "ua:sg:warning",
+      "code": "1.30",
+      "title": {
+        "uk": "Багатоколійна залізниця",
+        "ru": "Многопутная железная дорога"
+      },
+      "meaning": {
+        "uk": "Ставлять просто перед переїздом без шлагбаума через дві або більше колій.",
+        "ru": "Ставят прямо перед переездом без шлагбаума через два или больше путей."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.30",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-170",
+        "src": "media/ua/q/ef6efdacc64b3e6c.webp",
+        "width": 113,
+        "height": 128
+      }
+    },
+    {
+      "id": "ua:sign:1.32",
+      "groupId": "ua:sg:warning",
+      "code": "1.32",
+      "title": {
+        "uk": "Пішохідний перехід (попередження)",
+        "ru": "Пешеходный переход (предупреждение)"
+      },
+      "meaning": {
+        "uk": "Попереду нерегульований пішохідний перехід.",
+        "ru": "Впереди нерегулируемый пешеходный переход."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.32",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-176",
+        "src": "media/ua/q/28e7360d04962fd2.webp",
+        "width": 107,
+        "height": 93
+      }
+    },
+    {
+      "id": "ua:sign:1.33",
+      "groupId": "ua:sg:warning",
+      "code": "1.33",
+      "title": {
+        "uk": "Діти",
+        "ru": "Дети"
+      },
+      "meaning": {
+        "uk": "Поруч дитячий заклад, діти можуть вийти на дорогу.",
+        "ru": "Рядом детское учреждение, дети могут выйти на дорогу."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.33",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-188",
+        "src": "media/ua/q/2b3cd4ed130f8200.webp",
+        "width": 113,
+        "height": 104
+      }
+    },
+    {
+      "id": "ua:sign:1.34",
+      "groupId": "ua:sg:warning",
+      "code": "1.34",
+      "title": {
+        "uk": "Виїзд велосипедистів",
+        "ru": "Выезд велосипедистов"
+      },
+      "meaning": {
+        "uk": "На дорогу можуть виїхати велосипедисти.",
+        "ru": "На дорогу могут выехать велосипедисты."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.34",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-189",
+        "src": "media/ua/q/5ea7129e005710c0.webp",
+        "width": 113,
+        "height": 104
+      }
+    },
+    {
+      "id": "ua:sign:1.35",
+      "groupId": "ua:sg:warning",
+      "code": "1.35",
+      "title": {
+        "uk": "Перегін худоби",
+        "ru": "Перегон скота"
+      },
+      "meaning": {
+        "uk": "На дорозі може бути худоба.",
+        "ru": "На дороге может быть скот."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.35",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-201",
+        "src": "media/ua/q/5e44acddd0cf0076.webp",
+        "width": 113,
+        "height": 102
+      }
+    },
+    {
+      "id": "ua:sign:1.36",
+      "groupId": "ua:sg:warning",
+      "code": "1.36",
+      "title": {
+        "uk": "Дикі тварини",
+        "ru": "Дикие животные"
+      },
+      "meaning": {
+        "uk": "На дорогу можуть вийти дикі тварини.",
+        "ru": "На дорогу могут выйти дикие животные."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.36",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-202",
+        "src": "media/ua/q/62ab77f102051312.webp",
+        "width": 113,
+        "height": 104
+      }
+    },
+    {
+      "id": "ua:sign:1.37",
+      "groupId": "ua:sg:warning",
+      "code": "1.37",
+      "title": {
+        "uk": "Дорожні роботи",
+        "ru": "Дорожные работы"
+      },
+      "meaning": {
+        "uk": "Попереду виконують дорожні роботи.",
+        "ru": "Впереди выполняют дорожные работы."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.37",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-203",
+        "src": "media/ua/q/2a6f6b353b702fd5.webp",
+        "width": 113,
+        "height": 102
+      }
+    },
+    {
+      "id": "ua:sign:1.38",
+      "groupId": "ua:sg:warning",
+      "code": "1.38",
+      "title": {
+        "uk": "Затори в дорожньому русі",
+        "ru": "Заторы в дорожном движении"
+      },
+      "meaning": {
+        "uk": "Попереду можливий затор через звуження проїзної частини.",
+        "ru": "Впереди возможен затор из-за сужения проезжей части."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.38",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-205",
+        "src": "media/ua/q/ce8165147427ee9f.webp",
+        "width": 113,
+        "height": 109
+      }
+    },
+    {
+      "id": "ua:sign:1.39",
+      "groupId": "ua:sg:warning",
+      "code": "1.39",
+      "title": {
+        "uk": "Аварійно небезпечна ділянка",
+        "ru": "Аварийно-опасный участок"
+      },
+      "meaning": {
+        "uk": "Небезпечна ділянка, для якої немає окремого знака.",
+        "ru": "Опасный участок, для которого нет отдельного знака."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.39",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-207",
+        "src": "media/ua/q/4477e86945c84e94.webp",
+        "width": 113,
+        "height": 103
+      }
+    },
+    {
+      "id": "ua:sign:1.40",
+      "groupId": "ua:sg:warning",
+      "code": "1.40",
+      "title": {
+        "uk": "Зміна покриття",
+        "ru": "Смена покрытия"
+      },
+      "meaning": {
+        "uk": "Попереду змінюється вид покриття дороги.",
+        "ru": "Впереди меняется вид покрытия дороги."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.40",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-208",
+        "src": "media/ua/q/a59c566754d4f479.webp",
+        "width": 105,
+        "height": 92
+      }
+    },
+    {
+      "id": "ua:sign:1.41",
+      "groupId": "ua:sg:warning",
+      "code": "1.41",
+      "title": {
+        "uk": "Ділянка концентрації ДТП",
+        "ru": "Участок концентрации ДТП"
+      },
+      "meaning": {
+        "uk": "Місце, де часто трапляються аварії.",
+        "ru": "Место, где часто случаются аварии."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.1.41",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-341",
+        "src": "media/ua/q/2a0a7809eb7ec172.webp",
+        "width": 110,
+        "height": 96
+      }
+    },
+    {
+      "id": "ua:sign:2.1",
+      "groupId": "ua:sg:priority",
+      "code": "2.1",
+      "title": {
+        "uk": "Дати дорогу",
+        "ru": "Уступить дорогу"
+      },
+      "meaning": {
+        "uk": "На нерегульованому перехресті дайте дорогу тим, хто їде головною.",
+        "ru": "На нерегулируемом перекрёстке уступите тем, кто едет по главной."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.2.1",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-196",
+        "src": "media/ua/q/ba55e3c079c0c0ba.webp",
+        "width": 77,
+        "height": 67
+      }
+    },
+    {
+      "id": "ua:sign:2.2",
+      "groupId": "ua:sg:priority",
+      "code": "2.2",
+      "title": {
+        "uk": "Проїзд без зупинки заборонено",
+        "ru": "Проезд без остановки запрещён"
+      },
+      "meaning": {
+        "uk": "Зупиніться перед стоп-лінією, а якщо її немає — перед знаком, і дайте дорогу.",
+        "ru": "Остановитесь перед стоп-линией, а если её нет — перед знаком, и уступите дорогу."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.2.2",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-306",
+        "src": "media/ua/q/0280363fcf1b20eb.webp",
+        "width": 95,
+        "height": 94
+      }
+    },
+    {
+      "id": "ua:sign:2.3",
+      "groupId": "ua:sg:priority",
+      "code": "2.3",
+      "title": {
+        "uk": "Головна дорога",
+        "ru": "Главная дорога"
+      },
+      "meaning": {
+        "uk": "Ви проїжджаєте нерегульовані перехрестя першими.",
+        "ru": "Вы проезжаете нерегулируемые перекрёстки первыми."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.2.3",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-312",
+        "src": "media/ua/q/cb454732aa0f8854.webp",
+        "width": 100,
+        "height": 93
+      }
+    },
+    {
+      "id": "ua:sign:2.4",
+      "groupId": "ua:sg:priority",
+      "code": "2.4",
+      "title": {
+        "uk": "Кінець головної дороги",
+        "ru": "Конец главной дороги"
+      },
+      "meaning": {
+        "uk": "Перевага на нерегульованих перехрестях закінчується.",
+        "ru": "Преимущество на нерегулируемых перекрёстках заканчивается."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.2.4",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-303",
+        "src": "media/ua/q/6f00a69dad89f6ea.webp",
+        "width": 98,
+        "height": 106
+      }
+    },
+    {
+      "id": "ua:sign:2.5",
+      "groupId": "ua:sg:priority",
+      "code": "2.5",
+      "title": {
+        "uk": "Перевага зустрічного руху",
+        "ru": "Преимущество встречного движения"
+      },
+      "meaning": {
+        "uk": "На вузькій ділянці дайте дорогу зустрічним.",
+        "ru": "На узком участке уступите встречным."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.2.5",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-296",
+        "src": "media/ua/q/8d442246e0dbe2d6.webp",
+        "width": 103,
+        "height": 102
+      }
+    },
+    {
+      "id": "ua:sign:2.6",
+      "groupId": "ua:sg:priority",
+      "code": "2.6",
+      "title": {
+        "uk": "Перевага перед зустрічним рухом",
+        "ru": "Преимущество перед встречным движением"
+      },
+      "meaning": {
+        "uk": "На вузькій ділянці ви їдете першими.",
+        "ru": "На узком участке вы едете первыми."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.2.6",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-301",
+        "src": "media/ua/q/7042a0620fe5e33b.webp",
+        "width": 41,
+        "height": 41
+      }
+    },
+    {
+      "id": "ua:sign:3.2",
+      "groupId": "ua:sg:prohibitory",
+      "code": "3.2",
+      "title": {
+        "uk": "Рух механічних транспортних засобів заборонено",
+        "ru": "Движение механических транспортных средств запрещено"
+      },
+      "meaning": {
+        "uk": "Проїзд заборонено всім механічним транспортним засобам.",
+        "ru": "Проезд запрещён всем механическим транспортным средствам."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.3.2",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-330",
+        "src": "media/ua/q/6ad0aa1e7256b399.webp",
+        "width": 100,
+        "height": 112
+      }
+    },
+    {
+      "id": "ua:sign:3.4",
+      "groupId": "ua:sg:prohibitory",
+      "code": "3.4",
+      "title": {
+        "uk": "Рух з причепом заборонено",
+        "ru": "Движение с прицепом запрещено"
+      },
+      "meaning": {
+        "uk": "Заборонено рух вантажівок і тракторів з причепами та буксирування.",
+        "ru": "Запрещены движение грузовиков и тракторов с прицепами и буксировка."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.3.4",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-316",
+        "src": "media/ua/q/842ddb6016252842.webp",
+        "width": 102,
+        "height": 102
+      }
+    },
+    {
+      "id": "ua:sign:3.5",
+      "groupId": "ua:sg:prohibitory",
+      "code": "3.5",
+      "title": {
+        "uk": "Рух тракторів заборонено",
+        "ru": "Движение тракторов запрещено"
+      },
+      "meaning": {
+        "uk": "Заборонено рух тракторів і самохідних машин.",
+        "ru": "Запрещено движение тракторов и самоходных машин."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.3.5",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-319",
+        "src": "media/ua/q/94fc0d0651df205d.webp",
+        "width": 96,
+        "height": 95
+      }
+    },
+    {
+      "id": "ua:sign:3.7",
+      "groupId": "ua:sg:prohibitory",
+      "code": "3.7",
+      "title": {
+        "uk": "Рух на мопедах заборонено",
+        "ru": "Движение на мопедах запрещено"
+      },
+      "meaning": {
+        "uk": "Заборонено рух мопедів і велосипедів з двигуном.",
+        "ru": "Запрещено движение мопедов и велосипедов с двигателем."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.3.7",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-320",
+        "src": "media/ua/q/7fad2ff49ac83eff.webp",
+        "width": 94,
+        "height": 94
+      }
+    },
+    {
+      "id": "ua:sign:3.8",
+      "groupId": "ua:sg:prohibitory",
+      "code": "3.8",
+      "title": {
+        "uk": "Рух на велосипедах заборонено",
+        "ru": "Движение на велосипедах запрещено"
+      },
+      "meaning": {
+        "uk": "Заборонено рух велосипедів.",
+        "ru": "Запрещено движение велосипедов."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.3.8",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-321",
+        "src": "media/ua/q/0a634dc2d11c21f7.webp",
+        "width": 95,
+        "height": 95
+      }
+    },
+    {
+      "id": "ua:sign:3.11",
+      "groupId": "ua:sg:prohibitory",
+      "code": "3.11",
+      "title": {
+        "uk": "Рух гужових возів заборонено",
+        "ru": "Движение гужевых повозок запрещено"
+      },
+      "meaning": {
+        "uk": "Заборонено рух возів і саней, тварин під сідлом та прогін худоби.",
+        "ru": "Запрещены движение повозок и саней, животных под седлом и прогон скота."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.3.11",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-253",
+        "src": "media/ua/q/a2d2273768eaa155.webp",
+        "width": 93,
+        "height": 92
+      }
+    },
+    {
+      "id": "ua:sign:3.13",
+      "groupId": "ua:sg:prohibitory",
+      "code": "3.13",
+      "title": {
+        "uk": "Рух із вибуховими та легкозаймистими вантажами заборонено",
+        "ru": "Движение со взрывчатыми и легковоспламеняющимися грузами запрещено"
+      },
+      "meaning": {
+        "uk": "Не можна їхати транспорту, що перевозить вибухові чи легкозаймисті вантажі.",
+        "ru": "Нельзя ехать транспорту, который везёт взрывчатые или легковоспламеняющиеся грузы."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.3.13",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-265",
+        "src": "media/ua/q/54e371ac16f7e54a.webp",
+        "width": 113,
+        "height": 109
+      }
+    },
+    {
+      "id": "ua:sign:3.17",
+      "groupId": "ua:sg:prohibitory",
+      "code": "3.17",
+      "title": {
+        "uk": "Обмеження ширини",
+        "ru": "Ограничение ширины"
+      },
+      "meaning": {
+        "uk": "Не можна їхати, якщо ширина транспортного засобу з вантажем більша за вказану.",
+        "ru": "Нельзя ехать, если ширина транспортного средства с грузом больше указанной."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.3.17",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-268",
+        "src": "media/ua/q/a7989c5d784a133b.webp",
+        "width": 93,
+        "height": 92
+      }
+    },
+    {
+      "id": "ua:sign:3.21",
+      "groupId": "ua:sg:prohibitory",
+      "code": "3.21",
+      "title": {
+        "uk": "В’їзд заборонено",
+        "ru": "Въезд запрещён"
+      },
+      "meaning": {
+        "uk": "В’їзд заборонено всім, найчастіше — назустріч односторонньому руху.",
+        "ru": "Въезд запрещён всем, чаще всего — навстречу одностороннему движению."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.3.21",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-262",
+        "src": "media/ua/q/39db6c19c94be514.webp",
+        "width": 104,
+        "height": 113
+      }
+    },
+    {
+      "id": "ua:sign:3.25",
+      "groupId": "ua:sg:prohibitory",
+      "code": "3.25",
+      "title": {
+        "uk": "Обгін заборонено",
+        "ru": "Обгон запрещён"
+      },
+      "meaning": {
+        "uk": "Обганяти не можна, крім поодиноких транспортних засобів, що їдуть повільніше ніж 30 км/год.",
+        "ru": "Обгонять нельзя, кроме одиночных транспортных средств, которые едут медленнее 30 км/ч."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.3.25",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-273",
+        "src": "media/ua/q/3a8150d0cf4747ea.webp",
+        "width": 96,
+        "height": 94
+      }
+    },
+    {
+      "id": "ua:sign:3.26",
+      "groupId": "ua:sg:prohibitory",
+      "code": "3.26",
+      "title": {
+        "uk": "Кінець заборони обгону",
+        "ru": "Конец запрещения обгона"
+      },
+      "meaning": {
+        "uk": "Дія знака «Обгін заборонено» закінчується.",
+        "ru": "Действие знака «Обгон запрещён» заканчивается."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.3.26",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-292",
+        "src": "media/ua/q/8619c20281944a7e.webp",
+        "width": 104,
+        "height": 103
+      }
+    },
+    {
+      "id": "ua:sign:3.27",
+      "groupId": "ua:sg:prohibitory",
+      "code": "3.27",
+      "title": {
+        "uk": "Обгін вантажним автомобілям заборонено",
+        "ru": "Обгон грузовым автомобилям запрещён"
+      },
+      "meaning": {
+        "uk": "Обганяти не можна вантажівкам із дозволеною максимальною масою понад 3,5 т.",
+        "ru": "Обгонять нельзя грузовикам с разрешённой максимальной массой свыше 3,5 т."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.3.27",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-284",
+        "src": "media/ua/q/d854075e4856694e.webp",
+        "width": 107,
+        "height": 103
+      }
+    },
+    {
+      "id": "ua:sign:3.29",
+      "groupId": "ua:sg:prohibitory",
+      "code": "3.29",
+      "title": {
+        "uk": "Обмеження максимальної швидкості",
+        "ru": "Ограничение максимальной скорости"
+      },
+      "meaning": {
+        "uk": "Їхати швидше, ніж указано на знаку, заборонено.",
+        "ru": "Ехать быстрее, чем указано на знаке, запрещено."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.3.29",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv"
+      },
+      "picture": {
+        "questionId": "ua:q:33-277",
+        "src": "media/ua/q/4980b8987b7bd3f5.webp",
+        "width": 113,
+        "height": 106
+      }
+    },
+    {
+      "id": "ua:sign:3.31",
+      "groupId": "ua:sg:prohibitory",
+      "code": "3.31",
+      "title": {
+        "uk": "Зона обмеження максимальної швидкості",
+        "ru": "Зона ограничения максимальной скорости"
+      },
+      "meaning": {
+        "uk": "Обмеження діє в усій зоні, а не лише до перехрестя.",
+        "ru": "Ограничение действует во всей зоне, а не только до перекрёстка."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.3.31",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-280",
+        "src": "media/ua/q/a83cad3644ef5fce.webp",
+        "width": 68,
+        "height": 106
+      }
+    },
+    {
+      "id": "ua:sign:3.33",
+      "groupId": "ua:sg:prohibitory",
+      "code": "3.33",
+      "title": {
+        "uk": "Подачу звукового сигналу заборонено",
+        "ru": "Подача звукового сигнала запрещена"
+      },
+      "meaning": {
+        "uk": "Сигналити можна лише для запобігання ДТП.",
+        "ru": "Сигналить можно только для предотвращения ДТП."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.3.33",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-282",
+        "src": "media/ua/q/b72610a375231ff4.webp",
+        "width": 82,
+        "height": 77
+      }
+    },
+    {
+      "id": "ua:sign:3.34",
+      "groupId": "ua:sg:prohibitory",
+      "code": "3.34",
+      "title": {
+        "uk": "Зупинку заборонено",
+        "ru": "Остановка запрещена"
+      },
+      "meaning": {
+        "uk": "Не можна ні зупинятися, ні ставати на стоянку.",
+        "ru": "Нельзя ни останавливаться, ни ставить машину на стоянку."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.3.34",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-43",
+        "src": "media/ua/q/68e8ad7745612a17.webp",
+        "width": 100,
+        "height": 98
+      }
+    },
+    {
+      "id": "ua:sign:3.35",
+      "groupId": "ua:sg:prohibitory",
+      "code": "3.35",
+      "title": {
+        "uk": "Стоянку заборонено",
+        "ru": "Стоянка запрещена"
+      },
+      "meaning": {
+        "uk": "Стояти не можна, коротка зупинка дозволена.",
+        "ru": "Стоять нельзя, короткая остановка разрешена."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.3.35",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-46",
+        "src": "media/ua/q/4e9b6d8cb6623378.webp",
+        "width": 99,
+        "height": 99
+      }
+    },
+    {
+      "id": "ua:sign:3.38",
+      "groupId": "ua:sg:prohibitory",
+      "code": "3.38",
+      "title": {
+        "uk": "Зона обмеженої стоянки",
+        "ru": "Зона ограниченной стоянки"
+      },
+      "meaning": {
+        "uk": "У цій зоні тривалість стоянки обмежена.",
+        "ru": "В этой зоне продолжительность стоянки ограничена."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.3.38",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-64",
+        "src": "media/ua/q/386d6701900442a3.webp",
+        "width": 67,
+        "height": 97
+      }
+    },
+    {
+      "id": "ua:sign:3.40",
+      "groupId": "ua:sg:prohibitory",
+      "code": "3.40",
+      "title": {
+        "uk": "Митниця",
+        "ru": "Таможня"
+      },
+      "meaning": {
+        "uk": "Проїзд без зупинки біля митниці заборонено.",
+        "ru": "Проезд без остановки у таможни запрещён."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.3.40",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-77",
+        "src": "media/ua/q/5e6feea4b141d020.webp",
+        "width": 94,
+        "height": 94
+      }
+    },
+    {
+      "id": "ua:sign:3.41",
+      "groupId": "ua:sg:prohibitory",
+      "code": "3.41",
+      "title": {
+        "uk": "Контроль",
+        "ru": "Контроль"
+      },
+      "meaning": {
+        "uk": "Проїзд без зупинки перед контрольним пунктом заборонено.",
+        "ru": "Проезд без остановки перед контрольным пунктом запрещён."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.3.41",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-79",
+        "src": "media/ua/q/6f0a85d34d4184a2.webp",
+        "width": 113,
+        "height": 108
+      }
+    },
+    {
+      "id": "ua:sign:3.42",
+      "groupId": "ua:sg:prohibitory",
+      "code": "3.42",
+      "title": {
+        "uk": "Кінець усіх заборон і обмежень",
+        "ru": "Конец всех запретов и ограничений"
+      },
+      "meaning": {
+        "uk": "Закінчується дія кількох заборонних знаків одразу.",
+        "ru": "Заканчивается действие сразу нескольких запрещающих знаков."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.3.42",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-80",
+        "src": "media/ua/q/bbc824b227b1a37a.webp",
+        "width": 103,
+        "height": 102
+      }
+    },
+    {
+      "id": "ua:sign:3.43",
+      "groupId": "ua:sg:prohibitory",
+      "code": "3.43",
+      "title": {
+        "uk": "Небезпека",
+        "ru": "Опасность"
+      },
+      "meaning": {
+        "uk": "Рух заборонено всім через ДТП, аварію, стихійне лихо чи іншу небезпеку.",
+        "ru": "Движение запрещено всем из-за ДТП, аварии, стихийного бедствия или другой опасности."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.3.43",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-81",
+        "src": "media/ua/q/9c60181e26a2416c.webp",
+        "width": 96,
+        "height": 95
+      }
+    },
+    {
+      "id": "ua:sign:3.44",
+      "groupId": "ua:sg:prohibitory",
+      "code": "3.44",
+      "title": {
+        "uk": "Рух зазначених транспортних засобів заборонено",
+        "ru": "Движение указанных транспортных средств запрещено"
+      },
+      "meaning": {
+        "uk": "Заборона стосується всіх транспортних засобів, зображених на знаку.",
+        "ru": "Запрет касается всех транспортных средств, изображённых на знаке."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.3.44",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-342",
+        "src": "media/ua/q/8527925fc82a6a16.webp",
+        "width": 95,
+        "height": 95
+      }
+    },
+    {
+      "id": "ua:sign:4.1",
+      "groupId": "ua:sg:mandatory",
+      "code": "4.1",
+      "title": {
+        "uk": "Рух прямо",
+        "ru": "Движение прямо"
+      },
+      "meaning": {
+        "uk": "Їхати можна лише прямо.",
+        "ru": "Ехать можно только прямо."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.4.1",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-73",
+        "src": "media/ua/q/0c37bd7667990743.webp",
+        "width": 96,
+        "height": 94
+      }
+    },
+    {
+      "id": "ua:sign:4.3",
+      "groupId": "ua:sg:mandatory",
+      "code": "4.3",
+      "title": {
+        "uk": "Рух ліворуч",
+        "ru": "Движение налево"
+      },
+      "meaning": {
+        "uk": "Дозволено рух ліворуч і розворот.",
+        "ru": "Разрешены движение налево и разворот."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.4.3",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-67",
+        "src": "media/ua/q/71b334523d4fdae8.webp",
+        "width": 96,
+        "height": 95
+      }
+    },
+    {
+      "id": "ua:sign:4.5",
+      "groupId": "ua:sg:mandatory",
+      "code": "4.5",
+      "title": {
+        "uk": "Рух прямо або ліворуч",
+        "ru": "Движение прямо или налево"
+      },
+      "meaning": {
+        "uk": "Дозволено рух прямо, ліворуч і розворот.",
+        "ru": "Разрешены движение прямо, налево и разворот."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.4.5",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-69",
+        "src": "media/ua/q/34d6c923e8600259.webp",
+        "width": 95,
+        "height": 96
+      }
+    },
+    {
+      "id": "ua:sign:4.7",
+      "groupId": "ua:sg:mandatory",
+      "code": "4.7",
+      "title": {
+        "uk": "Об’їзд перешкоди з правого боку",
+        "ru": "Объезд препятствия с правой стороны"
+      },
+      "meaning": {
+        "uk": "Перешкоду об’їжджають лише праворуч.",
+        "ru": "Препятствие объезжают только справа."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.4.7",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-72",
+        "src": "media/ua/q/4bf140bceadc91a8.webp",
+        "width": 96,
+        "height": 94
+      }
+    },
+    {
+      "id": "ua:sign:4.8",
+      "groupId": "ua:sg:mandatory",
+      "code": "4.8",
+      "title": {
+        "uk": "Об’їзд перешкоди з лівого боку",
+        "ru": "Объезд препятствия с левой стороны"
+      },
+      "meaning": {
+        "uk": "Перешкоду об’їжджають лише ліворуч.",
+        "ru": "Препятствие объезжают только слева."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.4.8",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-1",
+        "src": "media/ua/q/5c419b18fd8e93ff.webp",
+        "width": 95,
+        "height": 95
+      }
+    },
+    {
+      "id": "ua:sign:4.10",
+      "groupId": "ua:sg:mandatory",
+      "code": "4.10",
+      "title": {
+        "uk": "Круговий рух",
+        "ru": "Круговое движение"
+      },
+      "meaning": {
+        "uk": "Центральний острівець об’їжджають у напрямку стрілок.",
+        "ru": "Центральный островок объезжают по направлению стрелок."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.4.10",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-15",
+        "src": "media/ua/q/9ef8fa58f383f648.webp",
+        "width": 96,
+        "height": 95
+      }
+    },
+    {
+      "id": "ua:sign:4.11",
+      "groupId": "ua:sg:mandatory",
+      "code": "4.11",
+      "title": {
+        "uk": "Рух легкових автомобілів",
+        "ru": "Движение легковых автомобилей"
+      },
+      "meaning": {
+        "uk": "Дозволено рух легкових автомобілів, автобусів, мотоциклів, маршрутного транспорту й невеликих вантажівок.",
+        "ru": "Разрешено движение легковых автомобилей, автобусов, мотоциклов, маршрутного транспорта и небольших грузовиков."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.4.11",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-16",
+        "src": "media/ua/q/b7c4d5219dcc71d6.webp",
+        "width": 95,
+        "height": 94
+      }
+    },
+    {
+      "id": "ua:sign:4.12",
+      "groupId": "ua:sg:mandatory",
+      "code": "4.12",
+      "title": {
+        "uk": "Обмеження мінімальної швидкості",
+        "ru": "Ограничение минимальной скорости"
+      },
+      "meaning": {
+        "uk": "Їхати треба не повільніше, ніж указано на знаку.",
+        "ru": "Ехать нужно не медленнее, чем указано на знаке."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.4.12",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-10",
+        "src": "media/ua/q/6432dc8f80b206ad.webp",
+        "width": 95,
+        "height": 95
+      }
+    },
+    {
+      "id": "ua:sign:4.14",
+      "groupId": "ua:sg:mandatory",
+      "code": "4.14",
+      "title": {
+        "uk": "Доріжка для велосипедистів",
+        "ru": "Дорожка для велосипедистов"
+      },
+      "meaning": {
+        "uk": "Доріжка призначена для руху на велосипедах.",
+        "ru": "Дорожка предназначена для движения на велосипедах."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.4.14",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-19",
+        "src": "media/ua/q/b35112c21a2e384f.webp",
+        "width": 96,
+        "height": 95
+      }
+    },
+    {
+      "id": "ua:sign:4.17",
+      "groupId": "ua:sg:mandatory",
+      "code": "4.17",
+      "title": {
+        "uk": "Доріжка для пішоходів і велосипедистів",
+        "ru": "Дорожка для пешеходов и велосипедистов"
+      },
+      "meaning": {
+        "uk": "Спільна доріжка для пішоходів і велосипедистів.",
+        "ru": "Общая дорожка для пешеходов и велосипедистов."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.4.17",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-12",
+        "src": "media/ua/q/fb22954ccb50c2f0.webp",
+        "width": 95,
+        "height": 95
+      }
+    },
+    {
+      "id": "ua:sign:4.18",
+      "groupId": "ua:sg:mandatory",
+      "code": "4.18",
+      "title": {
+        "uk": "Суміжні пішохідна та велосипедна доріжки",
+        "ru": "Смежные пешеходная и велосипедная дорожки"
+      },
+      "meaning": {
+        "uk": "Доріжки поруч, але розділені розміткою або кольором.",
+        "ru": "Дорожки рядом, но разделены разметкой или цветом."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.4.18",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-343",
+        "src": "media/ua/q/5606c172aeca46ad.webp",
+        "width": 95,
+        "height": 95
+      }
+    },
+    {
+      "id": "ua:sign:4.21",
+      "groupId": "ua:sg:mandatory",
+      "code": "4.21",
+      "title": {
+        "uk": "Рух із ланцюгами проти ковзання",
+        "ru": "Движение с цепями противоскольжения"
+      },
+      "meaning": {
+        "uk": "Їхати можна лише з ланцюгами щонайменше на двох ведучих колесах.",
+        "ru": "Ехать можно только с цепями как минимум на двух ведущих колёсах."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.4.21",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-344",
+        "src": "media/ua/q/70ff0619e50c92c2.webp",
+        "width": 95,
+        "height": 94
+      }
+    },
+    {
+      "id": "ua:sign:4.23",
+      "groupId": "ua:sg:mandatory",
+      "code": "4.23",
+      "title": {
+        "uk": "Дорога для суміщеного руху автомобілів та велосипедистів",
+        "ru": "Дорога для совмещённого движения автомобилей и велосипедистов"
+      },
+      "meaning": {
+        "uk": "Вулиця місцевого значення, спільна для легкових автомобілів і велосипедистів.",
+        "ru": "Улица местного значения, общая для легковых автомобилей и велосипедистов."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.4.23",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-345",
+        "src": "media/ua/q/4cee05228e660ed8.webp",
+        "width": 96,
+        "height": 95
+      }
+    },
+    {
+      "id": "ua:sign:5.1",
+      "groupId": "ua:sg:information",
+      "code": "5.1",
+      "title": {
+        "uk": "Автомагістраль",
+        "ru": "Автомагистраль"
+      },
+      "meaning": {
+        "uk": "Діють особливі правила розділу 27 ПДР.",
+        "ru": "Действуют особые правила раздела 27 ПДД."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.1",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-3",
+        "src": "media/ua/q/797526c0342a45bb.webp",
+        "width": 96,
+        "height": 140
+      }
+    },
+    {
+      "id": "ua:sign:5.2",
+      "groupId": "ua:sg:information",
+      "code": "5.2",
+      "title": {
+        "uk": "Кінець автомагістралі",
+        "ru": "Конец автомагистрали"
+      },
+      "meaning": {
+        "uk": "Особливі правила автомагістралі більше не діють.",
+        "ru": "Особые правила автомагистрали больше не действуют."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.2",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-5",
+        "src": "media/ua/q/95c806a728d48041.webp",
+        "width": 95,
+        "height": 141
+      }
+    },
+    {
+      "id": "ua:sign:5.5",
+      "groupId": "ua:sg:information",
+      "code": "5.5",
+      "title": {
+        "uk": "Дорога з одностороннім рухом",
+        "ru": "Дорога с односторонним движением"
+      },
+      "meaning": {
+        "uk": "По всій ширині проїзної частини їдуть в одному напрямку.",
+        "ru": "По всей ширине проезжей части едут в одном направлении."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.5",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-7",
+        "src": "media/ua/q/e8db5331a6615d3a.webp",
+        "width": 96,
+        "height": 95
+      }
+    },
+    {
+      "id": "ua:sign:5.6",
+      "groupId": "ua:sg:information",
+      "code": "5.6",
+      "title": {
+        "uk": "Кінець дороги з одностороннім рухом",
+        "ru": "Конец дороги с односторонним движением"
+      },
+      "meaning": {
+        "uk": "Односторонній рух закінчується, далі можливі зустрічні.",
+        "ru": "Одностороннее движение заканчивается, дальше возможны встречные."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.6",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-22",
+        "src": "media/ua/q/a450bd29528e6ffa.webp",
+        "width": 96,
+        "height": 95
+      }
+    },
+    {
+      "id": "ua:sign:5.7",
+      "groupId": "ua:sg:information",
+      "code": "5.7",
+      "title": {
+        "uk": "Виїзд на дорогу з одностороннім рухом",
+        "ru": "Выезд на дорогу с односторонним движением"
+      },
+      "meaning": {
+        "uk": "На дорозі, що перетинається, їдуть лише в напрямку стрілки.",
+        "ru": "На пересекаемой дороге едут только в направлении стрелки."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.7.1",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-37",
+        "src": "media/ua/q/20c919c55385fde6.webp",
+        "width": 100,
+        "height": 31
+      }
+    },
+    {
+      "id": "ua:sign:5.8",
+      "groupId": "ua:sg:information",
+      "code": "5.8",
+      "title": {
+        "uk": "Дорога із смугою для маршрутного транспорту",
+        "ru": "Дорога с полосой для маршрутного транспорта"
+      },
+      "meaning": {
+        "uk": "Маршрутний транспорт їде окремою смугою назустріч загальному потоку.",
+        "ru": "Маршрутный транспорт едет по отдельной полосе навстречу общему потоку."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.8",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-38",
+        "src": "media/ua/q/3e3ff0d63dbfd042.webp",
+        "width": 96,
+        "height": 95
+      }
+    },
+    {
+      "id": "ua:sign:5.9",
+      "groupId": "ua:sg:information",
+      "code": "5.9",
+      "title": {
+        "uk": "Кінець дороги із смугою для маршрутного транспорту",
+        "ru": "Конец дороги с полосой для маршрутного транспорта"
+      },
+      "meaning": {
+        "uk": "Окрема смуга маршрутного транспорту закінчується.",
+        "ru": "Отдельная полоса маршрутного транспорта заканчивается."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.9",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-39",
+        "src": "media/ua/q/ef86972716d7357c.webp",
+        "width": 96,
+        "height": 95
+      }
+    },
+    {
+      "id": "ua:sign:5.10.3",
+      "groupId": "ua:sg:information",
+      "code": "5.10.3",
+      "title": {
+        "uk": "Виїзд на дорогу із смугою для маршрутного транспорту",
+        "ru": "Выезд на дорогу с полосой для маршрутного транспорта"
+      },
+      "meaning": {
+        "uk": "На дорозі, куди ви виїжджаєте, є окрема смуга маршрутного транспорту.",
+        "ru": "На дороге, куда вы выезжаете, есть отдельная полоса маршрутного транспорта."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.10.3",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-346",
+        "src": "media/ua/q/5a46d1ac5326b073.webp",
+        "width": 86,
+        "height": 85
+      }
+    },
+    {
+      "id": "ua:sign:5.11",
+      "groupId": "ua:sg:information",
+      "code": "5.11",
+      "title": {
+        "uk": "Смуга для маршрутного транспорту",
+        "ru": "Полоса для маршрутного транспорта"
+      },
+      "meaning": {
+        "uk": "Смуга для маршрутного транспорту, що рухається попутно.",
+        "ru": "Полоса для маршрутного транспорта, который движется попутно."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.11",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-32",
+        "src": "media/ua/q/7478a617049de214.webp",
+        "width": 96,
+        "height": 95
+      }
+    },
+    {
+      "id": "ua:sign:5.13",
+      "groupId": "ua:sg:information",
+      "code": "5.13",
+      "title": {
+        "uk": "Дорога з реверсивним рухом",
+        "ru": "Дорога с реверсивным движением"
+      },
+      "meaning": {
+        "uk": "На одній або кількох смугах напрямок руху може змінюватися.",
+        "ru": "На одной или нескольких полосах направление движения может меняться."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.13",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-23",
+        "src": "media/ua/q/2f8292439ecc7af9.webp",
+        "width": 96,
+        "height": 95
+      }
+    },
+    {
+      "id": "ua:sign:5.15",
+      "groupId": "ua:sg:information",
+      "code": "5.15",
+      "title": {
+        "uk": "Виїзд на дорогу з реверсивним рухом",
+        "ru": "Выезд на дорогу с реверсивным движением"
+      },
+      "meaning": {
+        "uk": "Ви виїжджаєте на дорогу, де напрямок смуг може змінюватися.",
+        "ru": "Вы выезжаете на дорогу, где направление полос может меняться."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.15",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-26",
+        "src": "media/ua/q/0ee19c1118bfefb8.webp",
+        "width": 96,
+        "height": 95
+      }
+    },
+    {
+      "id": "ua:sign:5.16",
+      "groupId": "ua:sg:information",
+      "code": "5.16",
+      "title": {
+        "uk": "Напрямки руху по смугах",
+        "ru": "Направления движения по полосам"
+      },
+      "meaning": {
+        "uk": "Показує кількість смуг на перехресті та куди можна їхати з кожної.",
+        "ru": "Показывает число полос на перекрёстке и куда можно ехать с каждой."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.16",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-27",
+        "src": "media/ua/q/542cba06416b97a5.webp",
+        "width": 173,
+        "height": 96
+      }
+    },
+    {
+      "id": "ua:sign:5.18",
+      "groupId": "ua:sg:information",
+      "code": "5.18",
+      "title": {
+        "uk": "Напрямок руху по смузі",
+        "ru": "Направление движения по полосе"
+      },
+      "meaning": {
+        "uk": "Показує, куди можна їхати з цієї смуги.",
+        "ru": "Показывает, куда можно ехать с этой полосы."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.18",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-29",
+        "src": "media/ua/q/51ed967c87ba860e.webp",
+        "width": 96,
+        "height": 97
+      }
+    },
+    {
+      "id": "ua:sign:5.19",
+      "groupId": "ua:sg:information",
+      "code": "5.19",
+      "title": {
+        "uk": "Використання смуги руху",
+        "ru": "Использование полосы движения"
+      },
+      "meaning": {
+        "uk": "Показує, яким транспортним засобам можна або не можна їхати смугою.",
+        "ru": "Показывает, каким транспортным средствам можно или нельзя ехать по полосе."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.19.1",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-30",
+        "src": "media/ua/q/8f684a071a9b0136.webp",
+        "width": 197,
+        "height": 95
+      }
+    },
+    {
+      "id": "ua:sign:5.20.1",
+      "groupId": "ua:sg:information",
+      "code": "5.20.1",
+      "title": {
+        "uk": "Початок додаткової смуги руху (праворуч)",
+        "ru": "Начало дополнительной полосы (справа)"
+      },
+      "meaning": {
+        "uk": "Починається додаткова смуга на підйом або смуга гальмування.",
+        "ru": "Начинается дополнительная полоса на подъём или полоса торможения."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.20.1",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-42",
+        "src": "media/ua/q/b806ecc4a8a0c352.webp",
+        "width": 96,
+        "height": 96
+      }
+    },
+    {
+      "id": "ua:sign:5.20.2",
+      "groupId": "ua:sg:information",
+      "code": "5.20.2",
+      "title": {
+        "uk": "Початок додаткової смуги руху (ліворуч)",
+        "ru": "Начало дополнительной полосы (слева)"
+      },
+      "meaning": {
+        "uk": "Починається смуга для повороту ліворуч або розвороту.",
+        "ru": "Начинается полоса для поворота налево или разворота."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.20.2",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-139",
+        "src": "media/ua/q/a3f6eb77e0a16c14.webp",
+        "width": 99,
+        "height": 106
+      }
+    },
+    {
+      "id": "ua:sign:5.21.1",
+      "groupId": "ua:sg:information",
+      "code": "5.21.1",
+      "title": {
+        "uk": "Кінець додаткової смуги руху",
+        "ru": "Конец дополнительной полосы"
+      },
+      "meaning": {
+        "uk": "Додаткова смуга або смуга розгону закінчується.",
+        "ru": "Дополнительная полоса или полоса разгона заканчивается."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.21.1",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-140",
+        "src": "media/ua/q/0a47eb56738c13af.webp",
+        "width": 99,
+        "height": 99
+      }
+    },
+    {
+      "id": "ua:sign:5.21.2",
+      "groupId": "ua:sg:information",
+      "code": "5.21.2",
+      "title": {
+        "uk": "Кінець смуги руху в даному напрямку",
+        "ru": "Конец полосы в данном направлении"
+      },
+      "meaning": {
+        "uk": "Смуга вашого напрямку закінчується, потрібно перестроїтися.",
+        "ru": "Полоса вашего направления заканчивается, нужно перестроиться."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.21.2",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-141",
+        "src": "media/ua/q/f0ba9a050ca27091.webp",
+        "width": 99,
+        "height": 103
+      }
+    },
+    {
+      "id": "ua:sign:5.24",
+      "groupId": "ua:sg:information",
+      "code": "5.24",
+      "title": {
+        "uk": "Мінімальна швидкість на різних смугах",
+        "ru": "Минимальная скорость на разных полосах"
+      },
+      "meaning": {
+        "uk": "На кожній смузі своя мінімальна швидкість.",
+        "ru": "На каждой полосе своя минимальная скорость."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.24",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-347",
+        "src": "media/ua/q/1be9f95522edb242.webp",
+        "width": 203,
+        "height": 118
+      }
+    },
+    {
+      "id": "ua:sign:5.25",
+      "groupId": "ua:sg:information",
+      "code": "5.25",
+      "title": {
+        "uk": "Мінімальна швидкість на смузі",
+        "ru": "Минимальная скорость на полосе"
+      },
+      "meaning": {
+        "uk": "Лівою смугою на підйом їдуть не повільніше, ніж указано.",
+        "ru": "По левой полосе на подъём едут не медленнее, чем указано."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.25",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-127",
+        "src": "media/ua/q/e36cd9b59c470599.webp",
+        "width": 134,
+        "height": 96
+      }
+    },
+    {
+      "id": "ua:sign:5.26",
+      "groupId": "ua:sg:information",
+      "code": "5.26",
+      "title": {
+        "uk": "Максимальна швидкість на різних смугах",
+        "ru": "Максимальная скорость на разных полосах"
+      },
+      "meaning": {
+        "uk": "На кожній смузі своя максимальна швидкість.",
+        "ru": "На каждой полосе своя максимальная скорость."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.26",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-348",
+        "src": "media/ua/q/1eba637ca54c38be.webp",
+        "width": 159,
+        "height": 77
+      }
+    },
+    {
+      "id": "ua:sign:5.27",
+      "groupId": "ua:sg:information",
+      "code": "5.27",
+      "title": {
+        "uk": "Зміна напрямку руху на дорозі з розділювальною смугою",
+        "ru": "Изменение направления движения на дороге с разделительной полосой"
+      },
+      "meaning": {
+        "uk": "Показує, як об’їхати закриту частину дороги через розділювальну смугу.",
+        "ru": "Показывает, как объехать закрытую часть дороги через разделительную полосу."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.27.1",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-145",
+        "src": "media/ua/q/27f65bb7018a90d1.webp",
+        "width": 113,
+        "height": 152
+      }
+    },
+    {
+      "id": "ua:sign:5.28",
+      "groupId": "ua:sg:information",
+      "code": "5.28",
+      "title": {
+        "uk": "Смуга для аварійної зупинки",
+        "ru": "Полоса для аварийной остановки"
+      },
+      "meaning": {
+        "uk": "Спеціальна смуга на випадок відмови гальм.",
+        "ru": "Специальная полоса на случай отказа тормозов."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.28",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-146",
+        "src": "media/ua/q/50cd2b14e02f02b1.webp",
+        "width": 36,
+        "height": 36
+      }
+    },
+    {
+      "id": "ua:sign:5.30",
+      "groupId": "ua:sg:information",
+      "code": "5.30",
+      "title": {
+        "uk": "Зона для розвороту",
+        "ru": "Зона для разворота"
+      },
+      "meaning": {
+        "uk": "Ділянка для розвороту; повертати ліворуч заборонено.",
+        "ru": "Участок для разворота; поворачивать налево запрещено."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.30",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-138",
+        "src": "media/ua/q/ea14d926b7a3c009.webp",
+        "width": 100,
+        "height": 101
+      }
+    },
+    {
+      "id": "ua:sign:5.32",
+      "groupId": "ua:sg:information",
+      "code": "5.32",
+      "title": {
+        "uk": "Тупик",
+        "ru": "Тупик"
+      },
+      "meaning": {
+        "uk": "Дорога без наскрізного проїзду.",
+        "ru": "Дорога без сквозного проезда."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.32.1",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-128",
+        "src": "media/ua/q/2c034bd15a36569a.webp",
+        "width": 99,
+        "height": 94
+      }
+    },
+    {
+      "id": "ua:sign:5.34",
+      "groupId": "ua:sg:information",
+      "code": "5.34",
+      "title": {
+        "uk": "Житлова зона",
+        "ru": "Жилая зона"
+      },
+      "meaning": {
+        "uk": "Діють особливі правила розділу 26 ПДР, пішоходи мають перевагу.",
+        "ru": "Действуют особые правила раздела 26 ПДД, у пешеходов преимущество."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.34",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-133",
+        "src": "media/ua/q/31e38d4b6f6f5ddc.webp",
+        "width": 66,
+        "height": 101
+      }
+    },
+    {
+      "id": "ua:sign:5.36",
+      "groupId": "ua:sg:information",
+      "code": "5.36",
+      "title": {
+        "uk": "Пішохідна зона",
+        "ru": "Пешеходная зона"
+      },
+      "meaning": {
+        "uk": "Територія для пішоходів з особливими правилами руху.",
+        "ru": "Территория для пешеходов с особыми правилами движения."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.36",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-135",
+        "src": "media/ua/q/86b69de700c0d8d6.webp",
+        "width": 96,
+        "height": 95
+      }
+    },
+    {
+      "id": "ua:sign:5.39",
+      "groupId": "ua:sg:information",
+      "code": "5.39",
+      "title": {
+        "uk": "Діагональний пішохідний перехід",
+        "ru": "Диагональный пешеходный переход"
+      },
+      "meaning": {
+        "uk": "На регульованому перехресті можна переходити навскіс.",
+        "ru": "На регулируемом перекрёстке можно переходить наискосок."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.39",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-339",
+        "src": "media/ua/q/74d3a758c5f4049a.webp",
+        "width": 95,
+        "height": 94
+      }
+    },
+    {
+      "id": "ua:sign:5.40",
+      "groupId": "ua:sg:information",
+      "code": "5.40",
+      "title": {
+        "uk": "Підземний пішохідний перехід",
+        "ru": "Подземный пешеходный переход"
+      },
+      "meaning": {
+        "uk": "Перехід проходить під дорогою.",
+        "ru": "Переход проходит под дорогой."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.40.1",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-161",
+        "src": "media/ua/q/758d5d1525716025.webp",
+        "width": 100,
+        "height": 89
+      }
+    },
+    {
+      "id": "ua:sign:5.41",
+      "groupId": "ua:sg:information",
+      "code": "5.41",
+      "title": {
+        "uk": "Надземний пішохідний перехід",
+        "ru": "Надземный пешеходный переход"
+      },
+      "meaning": {
+        "uk": "Перехід проходить над дорогою.",
+        "ru": "Переход проходит над дорогой."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.41.1",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-162",
+        "src": "media/ua/q/4ebb4feff0310efc.webp",
+        "width": 99,
+        "height": 95
+      }
+    },
+    {
+      "id": "ua:sign:5.42.1",
+      "groupId": "ua:sg:information",
+      "code": "5.42.1",
+      "title": {
+        "uk": "Місце для стоянки",
+        "ru": "Место для стоянки"
+      },
+      "meaning": {
+        "uk": "Тут дозволено ставити транспортні засоби на стоянку.",
+        "ru": "Здесь разрешено ставить транспортные средства на стоянку."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.42.1",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-163",
+        "src": "media/ua/q/d3dc291300086eb7.webp",
+        "width": 100,
+        "height": 94
+      }
+    },
+    {
+      "id": "ua:sign:5.42.2",
+      "groupId": "ua:sg:information",
+      "code": "5.42.2",
+      "title": {
+        "uk": "Крита стоянка",
+        "ru": "Крытая стоянка"
+      },
+      "meaning": {
+        "uk": "Підземна або надземна крита стоянка.",
+        "ru": "Подземная или надземная крытая стоянка."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.42.2",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-164",
+        "src": "media/ua/q/25393a269e913305.webp",
+        "width": 81,
+        "height": 79
+      }
+    },
+    {
+      "id": "ua:sign:5.42.3",
+      "groupId": "ua:sg:information",
+      "code": "5.42.3",
+      "title": {
+        "uk": "Місце для розвантаження",
+        "ru": "Место для разгрузки"
+      },
+      "meaning": {
+        "uk": "Вантажний автомобіль може стояти лише на час завантаження чи розвантаження.",
+        "ru": "Грузовой автомобиль может стоять только на время погрузки или разгрузки."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.42.3",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-349",
+        "src": "media/ua/q/c9cadf0298d52745.webp",
+        "width": 96,
+        "height": 127
+      }
+    },
+    {
+      "id": "ua:sign:5.43",
+      "groupId": "ua:sg:information",
+      "code": "5.43",
+      "title": {
+        "uk": "Зона стоянки",
+        "ru": "Зона стоянки"
+      },
+      "meaning": {
+        "uk": "Початок зони, де стоянку дозволено на вказаних умовах.",
+        "ru": "Начало зоны, где стоянка разрешена на указанных условиях."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.43",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-166",
+        "src": "media/ua/q/0739c606c91dedf1.webp",
+        "width": 67,
+        "height": 103
+      }
+    },
+    {
+      "id": "ua:sign:5.44",
+      "groupId": "ua:sg:information",
+      "code": "5.44",
+      "title": {
+        "uk": "Кінець зони стоянки",
+        "ru": "Конец зоны стоянки"
+      },
+      "meaning": {
+        "uk": "Зона, де дозволено стоянку, закінчується.",
+        "ru": "Зона, где разрешена стоянка, заканчивается."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.44",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-167",
+        "src": "media/ua/q/f0f9e662017c6c5d.webp",
+        "width": 96,
+        "height": 142
+      }
+    },
+    {
+      "id": "ua:sign:5.45.1",
+      "groupId": "ua:sg:information",
+      "code": "5.45.1",
+      "title": {
+        "uk": "Пункт зупинки автобуса",
+        "ru": "Остановка автобуса"
+      },
+      "meaning": {
+        "uk": "Початок посадкового майданчика маршрутного автобуса.",
+        "ru": "Начало посадочной площадки маршрутного автобуса."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.45",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-159",
+        "src": "media/ua/q/e7d5f6d539432146.webp",
+        "width": 66,
+        "height": 103
+      }
+    },
+    {
+      "id": "ua:sign:5.49",
+      "groupId": "ua:sg:information",
+      "code": "5.49",
+      "title": {
+        "uk": "Початок населеного пункту",
+        "ru": "Начало населённого пункта"
+      },
+      "meaning": {
+        "uk": "Звідси діють правила руху в населених пунктах.",
+        "ru": "Отсюда действуют правила движения в населённых пунктах."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.49",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-158",
+        "src": "media/ua/q/f477c14ce319fa07.webp",
+        "width": 126,
+        "height": 63
+      }
+    },
+    {
+      "id": "ua:sign:5.51",
+      "groupId": "ua:sg:information",
+      "code": "5.51",
+      "title": {
+        "uk": "Початок населеного пункту (синій)",
+        "ru": "Начало населённого пункта (синий)"
+      },
+      "meaning": {
+        "uk": "На цій дорозі правила руху в населених пунктах не діють.",
+        "ru": "На этой дороге правила движения в населённых пунктах не действуют."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.51",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-157",
+        "src": "media/ua/q/87d9a49efd9bfcbb.webp",
+        "width": 112,
+        "height": 61
+      }
+    },
+    {
+      "id": "ua:sign:5.53",
+      "groupId": "ua:sg:information",
+      "code": "5.53",
+      "title": {
+        "uk": "Початок забудови населеного пункту",
+        "ru": "Начало застройки населённого пункта"
+      },
+      "meaning": {
+        "uk": "Будівлі починаються просто біля проїзної частини.",
+        "ru": "Здания начинаются прямо у проезжей части."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.53",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-153",
+        "src": "media/ua/q/a94e7025973c4a68.webp",
+        "width": 99,
+        "height": 46
+      }
+    },
+    {
+      "id": "ua:sign:5.55",
+      "groupId": "ua:sg:information",
+      "code": "5.55",
+      "title": {
+        "uk": "Загальні обмеження швидкості",
+        "ru": "Общие ограничения скорости"
+      },
+      "meaning": {
+        "uk": "Нагадує про загальні обмеження швидкості в Україні та ввімкнення світла.",
+        "ru": "Напоминает об общих ограничениях скорости в Украине и включении света."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.55",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-149",
+        "src": "media/ua/q/42286c773898c304.webp",
+        "width": 112,
+        "height": 199
+      }
+    },
+    {
+      "id": "ua:sign:5.57",
+      "groupId": "ua:sg:information",
+      "code": "5.57",
+      "title": {
+        "uk": "Попередній покажчик напрямків",
+        "ru": "Предварительный указатель направлений"
+      },
+      "meaning": {
+        "uk": "Показує напрямки до населених пунктів та інших об’єктів.",
+        "ru": "Показывает направления к населённым пунктам и другим объектам."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.57",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-151",
+        "src": "media/ua/q/3c1123d37c56e254.webp",
+        "width": 130,
+        "height": 129
+      }
+    },
+    {
+      "id": "ua:sign:5.70",
+      "groupId": "ua:sg:information",
+      "code": "5.70",
+      "title": {
+        "uk": "Зміна схеми руху",
+        "ru": "Изменение схемы движения"
+      },
+      "meaning": {
+        "uk": "Далі змінено схему руху або встановлено нові знаки.",
+        "ru": "Дальше изменена схема движения или установлены новые знаки."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.70",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-155",
+        "src": "media/ua/q/f8d91a3845a6527c.webp",
+        "width": 208,
+        "height": 94
+      }
+    },
+    {
+      "id": "ua:sign:5.72",
+      "groupId": "ua:sg:information",
+      "code": "5.72",
+      "title": {
+        "uk": "Залізничний вокзал",
+        "ru": "Железнодорожный вокзал"
+      },
+      "meaning": {
+        "uk": "Поруч вокзал або пункт зупинки поїздів.",
+        "ru": "Рядом вокзал или остановочный пункт поездов."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.72",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-97",
+        "src": "media/ua/q/4959591988496864.webp",
+        "width": 70,
+        "height": 100
+      }
+    },
+    {
+      "id": "ua:sign:5.73",
+      "groupId": "ua:sg:information",
+      "code": "5.73",
+      "title": {
+        "uk": "Автовокзал чи автостанція",
+        "ru": "Автовокзал или автостанция"
+      },
+      "meaning": {
+        "uk": "Поруч автовокзал або автостанція.",
+        "ru": "Рядом автовокзал или автостанция."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.73",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-98",
+        "src": "media/ua/q/5323420f7cba32c8.webp",
+        "width": 70,
+        "height": 97
+      }
+    },
+    {
+      "id": "ua:sign:5.74",
+      "groupId": "ua:sg:information",
+      "code": "5.74",
+      "title": {
+        "uk": "Тунель (довгий)",
+        "ru": "Тоннель (длинный)"
+      },
+      "meaning": {
+        "uk": "Починається тунель завдовжки 1000 м і більше.",
+        "ru": "Начинается тоннель длиной 1000 м и больше."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.74",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-340",
+        "src": "media/ua/q/011c211b17cc185b.webp",
+        "width": 96,
+        "height": 141
+      }
+    },
+    {
+      "id": "ua:sign:5.76",
+      "groupId": "ua:sg:information",
+      "code": "5.76",
+      "title": {
+        "uk": "Автоматична відеофіксація порушень",
+        "ru": "Автоматическая видеофиксация нарушений"
+      },
+      "meaning": {
+        "uk": "Порушення тут можуть фіксувати технічні засоби.",
+        "ru": "Нарушения здесь могут фиксировать технические средства."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.76",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-101",
+        "src": "media/ua/q/8e38fcb752a91c15.webp",
+        "width": 70,
+        "height": 98
+      }
+    },
+    {
+      "id": "ua:sign:5.77",
+      "groupId": "ua:sg:information",
+      "code": "5.77",
+      "title": {
+        "uk": "Морський (річковий) порт",
+        "ru": "Морской (речной) порт"
+      },
+      "meaning": {
+        "uk": "Поруч порт або вокзал для суден.",
+        "ru": "Рядом порт или вокзал для судов."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.77",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-350",
+        "src": "media/ua/q/a9e96417f53e6f0b.webp",
+        "width": 70,
+        "height": 94
+      }
+    },
+    {
+      "id": "ua:sign:5.82.1",
+      "groupId": "ua:sg:information",
+      "code": "5.82.1",
+      "title": {
+        "uk": "Платна дорога",
+        "ru": "Платная дорога"
+      },
+      "meaning": {
+        "uk": "За проїзд цією дорогою треба платити.",
+        "ru": "За проезд по этой дороге нужно платить."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.82.1",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-351",
+        "src": "media/ua/q/3cf8a634fd370641.webp",
+        "width": 92,
+        "height": 128
+      }
+    },
+    {
+      "id": "ua:sign:5.88",
+      "groupId": "ua:sg:information",
+      "code": "5.88",
+      "title": {
+        "uk": "Велосипедна смуга",
+        "ru": "Велосипедная полоса"
+      },
+      "meaning": {
+        "uk": "Смуга проїзної частини, виділена для велосипедистів.",
+        "ru": "Полоса проезжей части, выделенная для велосипедистов."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.88",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-338",
+        "src": "media/ua/q/0f16af6fec941956.webp",
+        "width": 96,
+        "height": 94
+      }
+    },
+    {
+      "id": "ua:sign:5.94.1",
+      "groupId": "ua:sg:information",
+      "code": "5.94.1",
+      "title": {
+        "uk": "Дорога із зустрічною велосипедною смугою",
+        "ru": "Дорога со встречной велосипедной полосой"
+      },
+      "meaning": {
+        "uk": "Велосипедисти їдуть окремою смугою назустріч потоку.",
+        "ru": "Велосипедисты едут по отдельной полосе навстречу потоку."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.94.1",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-353",
+        "src": "media/ua/q/a9e53bded71f809c.webp",
+        "width": 102,
+        "height": 101
+      }
+    },
+    {
+      "id": "ua:sign:5.95",
+      "groupId": "ua:sg:information",
+      "code": "5.95",
+      "title": {
+        "uk": "Виїзд на дорогу із зустрічною велосипедною смугою",
+        "ru": "Выезд на дорогу со встречной велосипедной полосой"
+      },
+      "meaning": {
+        "uk": "На односторонній дорозі попереду велосипедисти можуть їхати назустріч.",
+        "ru": "На односторонней дороге впереди велосипедисты могут ехать навстречу."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.5.95.1",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-356",
+        "src": "media/ua/q/7b65c83aed891f69.webp",
+        "width": 99,
+        "height": 63
+      }
+    },
+    {
+      "id": "ua:sign:6.3",
+      "groupId": "ua:sg:service",
+      "code": "6.3",
+      "title": {
+        "uk": "Телефон для виклику аварійної служби",
+        "ru": "Телефон для вызова аварийной службы"
+      },
+      "meaning": {
+        "uk": "Звідси можна викликати аварійну службу.",
+        "ru": "Отсюда можно вызвать аварийную службу."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.6.3",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-102",
+        "src": "media/ua/q/6d13b248b924486e.webp",
+        "width": 66,
+        "height": 100
+      }
+    },
+    {
+      "id": "ua:sign:6.7.1",
+      "groupId": "ua:sg:service",
+      "code": "6.7.1",
+      "title": {
+        "uk": "Автозаправна станція",
+        "ru": "Автозаправочная станция"
+      },
+      "meaning": {
+        "uk": "Чорний символ — бензин і дизель, блакитний — газ.",
+        "ru": "Чёрный символ — бензин и дизель, голубой — газ."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.6.7.1",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-103",
+        "src": "media/ua/q/e4b7f13e41af01f0.webp",
+        "width": 63,
+        "height": 97
+      }
+    },
+    {
+      "id": "ua:sign:6.7.3",
+      "groupId": "ua:sg:service",
+      "code": "6.7.3",
+      "title": {
+        "uk": "Електрозарядна станція",
+        "ru": "Электрозарядная станция"
+      },
+      "meaning": {
+        "uk": "Зарядка для електромобілів, символ зелений.",
+        "ru": "Зарядка для электромобилей, символ зелёный."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.6.7.3",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-99",
+        "src": "media/ua/q/f8335ef61ff3e4fc.webp",
+        "width": 87,
+        "height": 120
+      }
+    },
+    {
+      "id": "ua:sign:6.7.6",
+      "groupId": "ua:sg:service",
+      "code": "6.7.6",
+      "title": {
+        "uk": "Автозаправна та електрозарядна станція",
+        "ru": "Автозаправочная и электрозарядная станция"
+      },
+      "meaning": {
+        "uk": "Є і паливо, і зарядка для електромобілів.",
+        "ru": "Есть и топливо, и зарядка для электромобилей."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.6.7.6",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-100",
+        "src": "media/ua/q/a74564ab155de3f4.webp",
+        "width": 86,
+        "height": 118
+      }
+    },
+    {
+      "id": "ua:sign:7.1.1",
+      "groupId": "ua:sg:plates",
+      "code": "7.1.1",
+      "title": {
+        "uk": "Відстань до об’єкта",
+        "ru": "Расстояние до объекта"
+      },
+      "meaning": {
+        "uk": "Скільки метрів від знака до небезпеки, обмеження або об’єкта.",
+        "ru": "Сколько метров от знака до опасности, ограничения или объекта."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.7.1.1",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-95",
+        "src": "media/ua/q/d6d696d18dc80ecb.webp",
+        "width": 152,
+        "height": 79
+      }
+    },
+    {
+      "id": "ua:sign:7.2.1",
+      "groupId": "ua:sg:plates",
+      "code": "7.2.1",
+      "title": {
+        "uk": "Зона дії",
+        "ru": "Зона действия"
+      },
+      "meaning": {
+        "uk": "Довжина небезпечної ділянки або зони дії знака.",
+        "ru": "Длина опасного участка или зоны действия знака."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.7.2.1",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-86",
+        "src": "media/ua/q/65e65dfd2dad005c.webp",
+        "width": 151,
+        "height": 78
+      }
+    },
+    {
+      "id": "ua:sign:7.3",
+      "groupId": "ua:sg:plates",
+      "code": "7.3",
+      "title": {
+        "uk": "Напрямок дії",
+        "ru": "Направление действия"
+      },
+      "meaning": {
+        "uk": "У якому напрямку від перехрестя діє знак.",
+        "ru": "В каком направлении от перекрёстка действует знак."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.7.3.1",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-88",
+        "src": "media/ua/q/5a617fee8f2259b2.webp",
+        "width": 135,
+        "height": 79
+      }
+    },
+    {
+      "id": "ua:sign:7.4.1",
+      "groupId": "ua:sg:plates",
+      "code": "7.4.1",
+      "title": {
+        "uk": "Час дії: суботні, недільні та святкові дні",
+        "ru": "Время действия: субботы, воскресенья и праздники"
+      },
+      "meaning": {
+        "uk": "Знак діє лише у вихідні та свята.",
+        "ru": "Знак действует только в выходные и праздники."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.7.4.1",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-89",
+        "src": "media/ua/q/087596bb4e590470.webp",
+        "width": 152,
+        "height": 86
+      }
+    },
+    {
+      "id": "ua:sign:7.5.1",
+      "groupId": "ua:sg:plates",
+      "code": "7.5.1",
+      "title": {
+        "uk": "Вид транспортного засобу: вантажні понад 3,5 т",
+        "ru": "Вид транспортного средства: грузовые свыше 3,5 т"
+      },
+      "meaning": {
+        "uk": "Знак стосується вантажівок із дозволеною максимальною масою понад 3,5 т.",
+        "ru": "Знак касается грузовиков с разрешённой максимальной массой свыше 3,5 т."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.7.5.1",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-91",
+        "src": "media/ua/q/552f388334dccd40.webp",
+        "width": 129,
+        "height": 65
+      }
+    },
+    {
+      "id": "ua:sign:7.5.8",
+      "groupId": "ua:sg:plates",
+      "code": "7.5.8",
+      "title": {
+        "uk": "Вид транспортного засобу: небезпечні вантажі",
+        "ru": "Вид транспортного средства: опасные грузы"
+      },
+      "meaning": {
+        "uk": "Знак стосується транспорту з небезпечними вантажами.",
+        "ru": "Знак касается транспорта с опасными грузами."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.7.5.8",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-105",
+        "src": "media/ua/q/af376740dcea8b88.webp",
+        "width": 129,
+        "height": 65
+      }
+    },
+    {
+      "id": "ua:sign:7.7",
+      "groupId": "ua:sg:plates",
+      "code": "7.7",
+      "title": {
+        "uk": "Стоянка з непрацюючим двигуном",
+        "ru": "Стоянка с неработающим двигателем"
+      },
+      "meaning": {
+        "uk": "На стоянці двигун має бути вимкнений.",
+        "ru": "На стоянке двигатель должен быть выключен."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.7.7",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-120",
+        "src": "media/ua/q/74d09b63773700fd.webp",
+        "width": 131,
+        "height": 66
+      }
+    },
+    {
+      "id": "ua:sign:7.9",
+      "groupId": "ua:sg:plates",
+      "code": "7.9",
+      "title": {
+        "uk": "Смуга руху",
+        "ru": "Полоса движения"
+      },
+      "meaning": {
+        "uk": "Знак або світлофор діє лише на вказану смугу.",
+        "ru": "Знак или светофор действует только на указанную полосу."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.7.9",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-122",
+        "src": "media/ua/q/ca5d6d302b271061.webp",
+        "width": 130,
+        "height": 66
+      }
+    },
+    {
+      "id": "ua:sign:7.14",
+      "groupId": "ua:sg:plates",
+      "code": "7.14",
+      "title": {
+        "uk": "Платні послуги",
+        "ru": "Платные услуги"
+      },
+      "meaning": {
+        "uk": "За стоянку або послугу треба платити.",
+        "ru": "За стоянку или услугу нужно платить."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.7.14",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-124",
+        "src": "media/ua/q/c199ff875ce70372.webp",
+        "width": 160,
+        "height": 86
+      }
+    },
+    {
+      "id": "ua:sign:7.24",
+      "groupId": "ua:sg:plates",
+      "code": "7.24",
+      "title": {
+        "uk": "Евакуатор",
+        "ru": "Эвакуатор"
+      },
+      "meaning": {
+        "uk": "Автомобіль можуть евакуювати без відома власника.",
+        "ru": "Автомобиль могут эвакуировать без ведома владельца."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.7.24",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-355",
+        "src": "media/ua/q/6138ec58ae8c9612.webp",
+        "width": 118,
+        "height": 60
+      }
+    },
+    {
+      "id": "ua:sign:7.25",
+      "groupId": "ua:sg:plates",
+      "code": "7.25",
+      "title": {
+        "uk": "Острівець безпеки",
+        "ru": "Островок безопасности"
+      },
+      "meaning": {
+        "uk": "Попереду острівець безпеки, проїзна частина звужується.",
+        "ru": "Впереди островок безопасности, проезжая часть сужается."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "33.7.25",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "picture": {
+        "questionId": "ua:q:33-354",
+        "src": "media/ua/q/27f51da953ba1dea.webp",
+        "width": 96,
+        "height": 95
+      }
+    },
+    {
+      "id": "ua:marking:1.1",
+      "groupId": "ua:mg:horizontal",
+      "code": "1.1",
+      "title": {
+        "uk": "Вузька суцільна лінія",
+        "ru": "Узкая сплошная линия"
+      },
+      "meaning": {
+        "uk": "Розділяє зустрічні потоки або смуги в небезпечних місцях і межі, куди в’їзд заборонено. Перетинати не можна, крім об’їзду перешкоди та обгону повільного транспорту (до 30 км/год).",
+        "ru": "Разделяет встречные потоки или полосы в опасных местах и границы, куда въезд запрещён. Пересекать нельзя, кроме объезда препятствия и обгона медленного транспорта (до 30 км/ч)."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "34.1.1",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "drawing": "solid"
+    },
+    {
+      "id": "ua:marking:1.2",
+      "groupId": "ua:mg:horizontal",
+      "code": "1.2",
+      "title": {
+        "uk": "Широка суцільна лінія",
+        "ru": "Широкая сплошная линия"
+      },
+      "meaning": {
+        "uk": "Позначає край проїзної частини, межі смуги маршрутного транспорту або велосипедної смуги.",
+        "ru": "Обозначает край проезжей части, границы полосы маршрутного транспорта или велосипедной полосы."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "34.1.2",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "drawing": "wide-solid"
+    },
+    {
+      "id": "ua:marking:1.3",
+      "groupId": "ua:mg:horizontal",
+      "code": "1.3",
+      "title": {
+        "uk": "Подвійна суцільна лінія",
+        "ru": "Двойная сплошная линия"
+      },
+      "meaning": {
+        "uk": "Розділяє зустрічні потоки на дорогах із чотирма і більше смугами. Перетинати заборонено.",
+        "ru": "Разделяет встречные потоки на дорогах с четырьмя и более полосами. Пересекать запрещено."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "34.1.3",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "drawing": "double-solid"
+    },
+    {
+      "id": "ua:marking:1.4",
+      "groupId": "ua:mg:horizontal",
+      "code": "1.4",
+      "title": {
+        "uk": "Жовта суцільна лінія",
+        "ru": "Жёлтая сплошная линия"
+      },
+      "meaning": {
+        "uk": "Зупинку заборонено з того боку, де нанесено лінію.",
+        "ru": "Остановка запрещена с той стороны, где нанесена линия."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "34.1.4",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "drawing": "yellow-solid"
+    },
+    {
+      "id": "ua:marking:1.5",
+      "groupId": "ua:mg:horizontal",
+      "code": "1.5",
+      "title": {
+        "uk": "Переривчаста лінія",
+        "ru": "Прерывистая линия"
+      },
+      "meaning": {
+        "uk": "Розділяє зустрічні потоки на дорозі з двома смугами або позначає межі смуг. Перетинати можна з будь-якого боку.",
+        "ru": "Разделяет встречные потоки на дороге с двумя полосами или обозначает границы полос. Пересекать можно с любой стороны."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "34.1.5",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "drawing": "dashed"
+    },
+    {
+      "id": "ua:marking:1.8",
+      "groupId": "ua:mg:horizontal",
+      "code": "1.8",
+      "title": {
+        "uk": "Широка переривчаста лінія",
+        "ru": "Широкая прерывистая линия"
+      },
+      "meaning": {
+        "uk": "Межа між основною смугою і смугою розгону чи гальмування, смугою для повороту ліворуч або велосипедною.",
+        "ru": "Граница между основной полосой и полосой разгона или торможения, полосой для поворота налево или велосипедной."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "34.1.8",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "drawing": "wide-dashed"
+    },
+    {
+      "id": "ua:marking:1.9",
+      "groupId": "ua:mg:horizontal",
+      "code": "1.9",
+      "title": {
+        "uk": "Подвійна переривчаста лінія",
+        "ru": "Двойная прерывистая линия"
+      },
+      "meaning": {
+        "uk": "Межі смуг із реверсивним рухом. Якщо реверсивні світлофори вимкнено, лінію ліворуч перетинати не можна.",
+        "ru": "Границы полос с реверсивным движением. Если реверсивные светофоры выключены, линию слева пересекать нельзя."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "34.1.9",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "drawing": "double-dashed"
+    },
+    {
+      "id": "ua:marking:1.10.1",
+      "groupId": "ua:mg:horizontal",
+      "code": "1.10.1",
+      "title": {
+        "uk": "Жовта переривчаста лінія",
+        "ru": "Жёлтая прерывистая линия"
+      },
+      "meaning": {
+        "uk": "Стоянку заборонено з того боку, де нанесено лінію.",
+        "ru": "Стоянка запрещена с той стороны, где нанесена линия."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "34.1.10.1",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "drawing": "yellow-dashed"
+    },
+    {
+      "id": "ua:marking:1.10.3",
+      "groupId": "ua:mg:horizontal",
+      "code": "1.10.3",
+      "title": {
+        "uk": "Жовта сітка на перехресті",
+        "ru": "Жёлтая сетка на перекрёстке"
+      },
+      "meaning": {
+        "uk": "Не можна в’їжджати на перехрестя, якщо попереду затор.",
+        "ru": "Нельзя въезжать на перекрёсток, если впереди затор."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "34.1.10.3",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "drawing": "yellow-box"
+    },
+    {
+      "id": "ua:marking:1.11",
+      "groupId": "ua:mg:horizontal",
+      "code": "1.11",
+      "title": {
+        "uk": "Суцільна з переривчастою",
+        "ru": "Сплошная с прерывистой"
+      },
+      "meaning": {
+        "uk": "Перетинати можна лише з боку переривчастої лінії. З боку суцільної — тільки щоб завершити обгін або об’їзд.",
+        "ru": "Пересекать можно только со стороны прерывистой линии. Со стороны сплошной — только чтобы завершить обгон или объезд."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "34.1.11",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "drawing": "solid-dashed"
+    },
+    {
+      "id": "ua:marking:1.12",
+      "groupId": "ua:mg:horizontal",
+      "code": "1.12",
+      "title": {
+        "uk": "Стоп-лінія",
+        "ru": "Стоп-линия"
+      },
+      "meaning": {
+        "uk": "Тут зупиняються перед знаком 2.2, а також на заборонний сигнал світлофора чи регулювальника.",
+        "ru": "Здесь останавливаются перед знаком 2.2, а также на запрещающий сигнал светофора или регулировщика."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "34.1.12",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
+      },
+      "drawing": "stop-line"
+    },
+    {
+      "id": "ua:marking:1.13",
+      "groupId": "ua:mg:horizontal",
+      "code": "1.13",
+      "title": {
+        "uk": "Лінія з трикутників",
+        "ru": "Линия из треугольников"
+      },
+      "meaning": {
+        "uk": "Тут за потреби зупиняються, щоб дати дорогу тим, хто їде дорогою, яку ви перетинаєте.",
+        "ru": "Здесь при необходимости останавливаются, чтобы уступить тем, кто едет по пересекаемой дороге."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "34.1.13",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
+      },
+      "drawing": "triangles"
+    },
+    {
+      "id": "ua:marking:1.15",
+      "groupId": "ua:mg:horizontal",
+      "code": "1.15",
+      "title": {
+        "uk": "Велосипедний переїзд",
+        "ru": "Велосипедный переезд"
+      },
+      "meaning": {
+        "uk": "Місце, де велосипедна доріжка перетинає проїзну частину.",
+        "ru": "Место, где велосипедная дорожка пересекает проезжую часть."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "34.1.15",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "drawing": "bike-crossing"
+    },
+    {
+      "id": "ua:marking:1.17.1",
+      "groupId": "ua:mg:horizontal",
+      "code": "1.17.1",
+      "title": {
+        "uk": "Жовта ламана лінія",
+        "ru": "Жёлтая ломаная линия"
+      },
+      "meaning": {
+        "uk": "Позначає зупинку маршрутного транспорту.",
+        "ru": "Обозначает остановку маршрутного транспорта."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "34.1.17.1",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "drawing": "yellow-zigzag"
+    },
+    {
+      "id": "ua:marking:1.18",
+      "groupId": "ua:mg:horizontal",
+      "code": "1.18",
+      "title": {
+        "uk": "Стрілки на смугах",
+        "ru": "Стрелки на полосах"
+      },
+      "meaning": {
+        "uk": "Показують, куди можна їхати зі смуги. Стрілка ліворуч із крайньої лівої смуги дозволяє і розворот.",
+        "ru": "Показывают, куда можно ехать с полосы. Стрелка налево из крайней левой полосы разрешает и разворот."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "34.1.18",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "drawing": "arrows"
+    },
+    {
+      "id": "ua:marking:1.19",
+      "groupId": "ua:mg:horizontal",
+      "code": "1.19",
+      "title": {
+        "uk": "Стрілка злиття",
+        "ru": "Стрелка слияния"
+      },
+      "meaning": {
+        "uk": "Проїзна частина звужується або закінчується смуга розгону.",
+        "ru": "Проезжая часть сужается или заканчивается полоса разгона."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "34.1.19",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "drawing": "merge"
+    },
+    {
+      "id": "ua:marking:1.20",
+      "groupId": "ua:mg:horizontal",
+      "code": "1.20",
+      "title": {
+        "uk": "Трикутник на смузі",
+        "ru": "Треугольник на полосе"
+      },
+      "meaning": {
+        "uk": "Попереджає, що попереду лінія 1.13, де треба дати дорогу.",
+        "ru": "Предупреждает, что впереди линия 1.13, где нужно уступить дорогу."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "34.1.20",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
+      },
+      "drawing": "yield"
+    },
+    {
+      "id": "ua:marking:1.21",
+      "groupId": "ua:mg:horizontal",
+      "code": "1.21",
+      "title": {
+        "uk": "Напис STOP",
+        "ru": "Надпись STOP"
+      },
+      "meaning": {
+        "uk": "Попереджає, що попереду стоп-лінія 1.12.",
+        "ru": "Предупреждает, что впереди стоп-линия 1.12."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "34.1.21",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
+      },
+      "drawing": "stop-word"
+    },
+    {
+      "id": "ua:marking:1.26",
+      "groupId": "ua:mg:horizontal",
+      "code": "1.26",
+      "title": {
+        "uk": "Номер дороги",
+        "ru": "Номер дороги"
+      },
+      "meaning": {
+        "uk": "Повторює на покритті номер дороги або маршруту.",
+        "ru": "Повторяет на покрытии номер дороги или маршрута."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "34.1.26",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      }
+    },
+    {
+      "id": "ua:marking:1.27",
+      "groupId": "ua:mg:horizontal",
+      "code": "1.27",
+      "title": {
+        "uk": "Смуга маршрутного транспорту",
+        "ru": "Полоса маршрутного транспорта"
+      },
+      "meaning": {
+        "uk": "Позначає смугу, виділену для маршрутного транспорту.",
+        "ru": "Обозначает полосу, выделенную для маршрутного транспорта."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "34.1.27",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      }
+    },
+    {
+      "id": "ua:marking:1.31",
+      "groupId": "ua:mg:horizontal",
+      "code": "1.31",
+      "title": {
+        "uk": "Обмеження швидкості на покритті",
+        "ru": "Ограничение скорости на покрытии"
+      },
+      "meaning": {
+        "uk": "Повторює на дорозі знак 3.29 «Обмеження максимальної швидкості».",
+        "ru": "Повторяет на дороге знак 3.29 «Ограничение максимальной скорости»."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "34.1.31",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
+      }
+    },
+    {
+      "id": "ua:marking:2.1",
+      "groupId": "ua:mg:vertical",
+      "code": "2.1",
+      "title": {
+        "uk": "Смуги на торцях споруд",
+        "ru": "Полосы на торцах сооружений"
+      },
+      "meaning": {
+        "uk": "Позначає торці мостів, тунелів, опор та інших масивних перешкод.",
+        "ru": "Обозначает торцы мостов, тоннелей, опор и других массивных препятствий."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "34.2.1",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "drawing": "stripes"
+    },
+    {
+      "id": "ua:marking:2.2",
+      "groupId": "ua:mg:vertical",
+      "code": "2.2",
+      "title": {
+        "uk": "Нижній край споруди",
+        "ru": "Нижний край сооружения"
+      },
+      "meaning": {
+        "uk": "Позначає нижній край мосту чи тунелю, якщо до дороги 5 м або менше.",
+        "ru": "Обозначает нижний край моста или тоннеля, если до дороги 5 м или меньше."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "34.2.2.1",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv#n1208"
+      },
+      "drawing": "stripes"
+    },
+    {
+      "id": "ua:marking:2.3",
+      "groupId": "ua:mg:vertical",
+      "code": "2.3",
+      "title": {
+        "uk": "Щити під знаками 4.7–4.9 і кінці огороджень",
+        "ru": "Щиты под знаками 4.7–4.9 и концы ограждений"
+      },
+      "meaning": {
+        "uk": "Попереджає про початок острівця або огородження.",
+        "ru": "Предупреждает о начале островка или ограждения."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "34.2.3",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      }
+    },
+    {
+      "id": "ua:marking:2.6",
+      "groupId": "ua:mg:vertical",
+      "code": "2.6",
+      "title": {
+        "uk": "Фарбований бордюр",
+        "ru": "Окрашенный бордюр"
+      },
+      "meaning": {
+        "uk": "Позначає бордюр на небезпечній ділянці: острівці безпеки, зупинці, крутому спуску.",
+        "ru": "Обозначает бордюр на опасном участке: у островка безопасности, остановки, на крутом спуске."
+      },
+      "officialRef": {
+        "sourceId": "ua:src:pdr-1306",
+        "point": "34.2.6",
+        "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+      },
+      "drawing": "curb"
+    }
+  ]
+}

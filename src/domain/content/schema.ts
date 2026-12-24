@@ -30,7 +30,10 @@ export const topicSchema = z.object({
   categoryIds: z.array(z.string()).min(1),
   kind: z.enum(["rules_chapter", "exam_block"]),
   number: z.number().int().positive().optional(),
+  /** The block of the exam its questions are drawn for. */
   examGroup: examGroupSchema.optional(),
+  /** True when no official source names the block: the project chose the closest one. */
+  examGroupAssumed: z.literal(true).optional(),
   title: localizedSchema,
   order: z.number().int(),
   officialRef: officialRefSchema.optional(),

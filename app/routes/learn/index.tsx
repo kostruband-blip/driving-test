@@ -15,11 +15,11 @@ export default function Learn() {
 
   const sections = [
     { id: "rules", icon: Scale, section: "learn/rules", status: "ready" },
-    { id: "topics", icon: BookOpen, section: "learn/topics", status: "preparing" },
-    { id: "signs", icon: Signpost, section: "learn/signs", status: "preparing" },
-    { id: "markings", icon: ArrowLeftRight, section: "learn/markings", status: "preparing" },
-    { id: "cards", icon: Layers, section: "learn/cards", status: "planned" },
-    { id: "scenarios", icon: RouteIcon, section: "scenarios", status: "planned" },
+    { id: "topics", icon: BookOpen, section: "learn/topics", status: "ready" },
+    { id: "signs", icon: Signpost, section: "learn/signs", status: "ready" },
+    { id: "markings", icon: ArrowLeftRight, section: "learn/markings", status: "ready" },
+    { id: "cards", icon: Layers, section: "learn/cards", status: "ready" },
+    { id: "scenarios", icon: RouteIcon, section: "scenarios", status: "preparing" },
   ] as const;
 
   return (

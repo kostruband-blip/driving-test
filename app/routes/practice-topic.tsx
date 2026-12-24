@@ -1,10 +1,10 @@
 import { ArrowLeft, ArrowRight, BookOpen, RotateCcw } from "lucide-react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "react-router";
 
 import { staticContent } from "@/data/static-content";
 import { slugOf } from "@/domain/content/common";
-import { isQuestionMastered } from "@/domain/progress/questions";
+import { isOpenMistake } from "@/domain/learning/cards";
 import { NotFound } from "~/components/NotFound";
 import { Quiz } from "~/components/learning/Quiz";
 import { EmptyState, LoadingState } from "~/components/ui/States";
@@ -12,7 +12,7 @@ import { ButtonLink } from "~/components/ui/Button";
 import { PageHeader } from "~/components/ui/PageHeader";
 import { useI18n } from "~/i18n/context";
 import { globalPath } from "~/navigation/paths";
-import { useAppState, useQuestionProgress } from "~/state/app-state";
+import { useAppState, useCardDeck, useTopicRuns } from "~/state/app-state";
 import { findScope } from "~/state/scope";
 import { useScope, useScopeLinks } from "~/state/scope-context";
 import type { Route } from "./+types/practice-topic";
@@ -24,13 +24,7 @@ export async function loader({ params }: Route.LoaderArgs) {
   const set = found
     ? await staticContent.getQuestions(found.scope, `${found.scope.jurisdictionId}:t:${params.topic}`)
     : null;
-  const explanations = found && set
-    ? await staticContent.getQuestionExplanations(found.scope, set.questions.map((question) => question.id))
-    : {};
-  const notes = found && set
-    ? await staticContent.getQuestionNotes(found.scope, set.questions.map((question) => question.id))
-    : {};
-  return { set, explanations, notes };
+  return { set };
 }
 
 export default function PracticeTopic({ loaderData }: Route.ComponentProps) {
@@ -45,22 +39,26 @@ export default function PracticeTopic({ loaderData }: Route.ComponentProps) {
   const topic = content.topics[index];
   const topicId = topic?.id;
   const { jurisdictionId, categoryCode } = scope;
-  const { recordTopicOpened, recordQuestionAnswer } = useAppState();
-  const questionProgress = useQuestionProgress(scope);
+  const { recordTopicOpened, recordQuestionAnswer, recordTopicAnswer, restartTopic } = useAppState();
+  const deck = useCardDeck(scope);
+  // Chosen once: a mistake that is put right must not leave the row while the learner answers it.
+  const [mistakes, setMistakes] = useState<{ topicId: string; ids: ReadonlySet<string> } | null>(null);
+  if (errorsOnly && deck && topicId && mistakes?.topicId !== topicId) {
+    setMistakes({ topicId, ids: new Set(Object.keys(deck.cards).filter((id) => isOpenMistake(deck.cards[id]))) });
+  }
+  const runs = useTopicRuns(scope);
+  const [restartFailed, setRestartFailed] = useState(false);
 
   useEffect(() => {
     if (topicId) recordTopicOpened({ jurisdictionId, categoryCode }, topicId);
   }, [jurisdictionId, categoryCode, topicId, recordTopicOpened]);
 
-  const { set, explanations } = loaderData;
+  const { set } = loaderData;
   if (!topic || set?.topicId !== topic.id) return <NotFound />;
-  if (errorsOnly && questionProgress === null) return <LoadingState label={t.errorsPage.loading} />;
+  if (errorsOnly && mistakes?.topicId !== topic.id) return <LoadingState label={t.errorsPage.loading} />;
 
   const questions = errorsOnly
-    ? set.questions.filter((question) => {
-        const record = questionProgress?.questions[question.id];
-        return record && record.incorrectAttempts > 0 && !isQuestionMastered(record);
-      })
+    ? set.questions.filter((question) => mistakes?.ids.has(question.id))
     : set.questions;
   const next = content.topics.slice(index + 1).find((item) => content.questions[item.id]);
 
@@ -91,18 +89,21 @@ export default function PracticeTopic({ loaderData }: Route.ComponentProps) {
 
       {jurisdiction.contentLanguage === "uk" && locale !== "uk" ? <p className="muted">{t.quiz.officialLanguage}</p> : null}
 
-      {/* The key starts the next topic from its first question. */}
+      {/* The key starts the next topic from its first question, and starts over once the saved pass has been read. */}
       <Quiz
-        key={`${set.topicId}:${errorsOnly ? "errors" : "all"}`}
+        key={`${set.topicId}:${errorsOnly ? "errors" : runs ? "saved" : "new"}`}
         questions={questions}
         language={jurisdiction.contentLanguage}
-        explanations={explanations}
-        notes={loaderData.notes}
         topicOf={() => topic}
+        initialAnswers={errorsOnly ? undefined : runs?.topics[topic.id]?.answers}
         finished={t.quiz.finished}
-        note={t.quiz.notSaved}
-        onAnswer={(questionId, choice, correct) => recordQuestionAnswer(scope, questionId, topic.id, choice, correct)}
+        note={errorsOnly ? t.quiz.errorsNote : t.quiz.savedNote}
+        onAnswer={(questionId, choice, correct) => errorsOnly
+          ? recordQuestionAnswer(scope, questionId, topic.id, choice, correct)
+          : recordTopicAnswer(scope, topic.id, questionId, choice, correct)}
+        onRestart={errorsOnly ? undefined : () => { restartTopic(scope, topic.id).then(() => setRestartFailed(false), () => setRestartFailed(true)); }}
       />
+      {restartFailed ? <p role="alert" className="error-text">{t.quiz.saveFailed}</p> : null}
 
       <div className={styles.source}>
         <p>{t.quiz.source}</p>

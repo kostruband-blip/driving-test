@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { Link, type LinkProps } from "react-router";
 
 import styles from "./Button.module.css";
@@ -14,7 +14,7 @@ interface Look {
 const className = ({ variant = "primary", size = "md" }: Look, extra?: string) =>
   [styles.button, styles[variant], size === "lg" ? styles.lg : undefined, extra].filter(Boolean).join(" ");
 
-export function Button({ variant, size, icon, children, type = "button", ...rest }: Look & ButtonHTMLAttributes<HTMLButtonElement>) {
+export function Button({ variant, size, icon, children, type = "button", ...rest }: Look & ComponentProps<"button">) {
   return (
     <button {...rest} type={type} className={className({ variant, size }, rest.className)}>
       {icon}

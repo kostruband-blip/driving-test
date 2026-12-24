@@ -25,11 +25,11 @@
 }
 
 .primary {
-  background: var(--c-primary);
+  background: var(--c-primary-fill);
   color: #fff;
 }
 .primary:hover {
-  background: var(--c-primary-strong);
+  background: var(--c-primary-fill-strong);
 }
 
 .secondary {
@@ -50,7 +50,7 @@
 }
 
 .danger {
-  background: var(--c-error);
+  background: var(--c-error-fill);
   color: #fff;
 }
 .danger:hover {

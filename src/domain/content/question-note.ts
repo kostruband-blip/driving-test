@@ -9,8 +9,8 @@ import { officialRefSchema } from "./schema.ts";
  */
 export const questionNoteSchema = z.object({
   questionId: z.string().regex(/^ua:q:\d+(?:\.\d+)?-\d+$/),
-  /** `key_clarified`: the key is defensible, but another option also looks right. */
-  kind: z.enum(["law_changed", "key_disputed", "key_clarified"]),
+  /** `key_clarified`: the key is defensible, but another option also looks right. `real_life_differs`: following the key in real life could do harm. */
+  kind: z.enum(["law_changed", "key_disputed", "key_clarified", "real_life_differs"]),
   /** `published`: shown by a decision of the project owner; it does not claim a specialist's review. */
   state: z.enum(["draft", "human_review_pending", "published", "approved", "rejected"]),
   draftedAt: isoDateSchema,

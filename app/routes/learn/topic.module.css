@@ -26,3 +26,18 @@
   font-size: var(--fs-xs);
   font-weight: 600;
 }
+.summary {
+  max-width: 44rem;
+}
+.essence {
+  font-weight: 600;
+}
+.claims {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding-left: 1.25rem;
+}
+.norm {
+  margin-inline-end: var(--s-2);
+}

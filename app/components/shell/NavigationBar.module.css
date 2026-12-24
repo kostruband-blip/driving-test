@@ -60,6 +60,18 @@
 .chip:hover {
   background: var(--c-surface-2);
 }
+.search {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--tap);
+  height: var(--tap);
+  border-radius: var(--r-pill);
+  color: var(--c-text);
+}
+.search:hover {
+  background: var(--c-surface-2);
+}
 .chipLanguage {
   display: none;
 }

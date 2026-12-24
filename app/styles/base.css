@@ -96,7 +96,7 @@ main:focus {
   z-index: 100;
   padding: var(--s-3) var(--s-4);
   border-radius: var(--r-s);
-  background: var(--c-text);
+  background: var(--c-inverse);
   color: #fff;
 }
 
@@ -169,4 +169,8 @@ main:focus {
     transition-property: none !important;
     scroll-behavior: auto !important;
   }
+}
+/* Text lists inside a column that puts gaps between its children. */
+.stack-s > ul:not([class]) {
+  padding-left: 1.25rem;
 }

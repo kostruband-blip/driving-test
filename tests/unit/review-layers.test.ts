@@ -38,7 +38,7 @@ describe("separate question review layers", () => {
     const clean = validateReviewLayers({
       reviewStatus: load("content/ua/review-status.json"),
       corrections: load("content/ua/question-corrections.json"),
-      languages: load("content/ua/question-languages.json"),
+      languages: { schemaVersion: 1, jurisdictionId: "ua", records: [] },
       questionIds,
       sourceIds,
     });

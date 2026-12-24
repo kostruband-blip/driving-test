@@ -12,6 +12,7 @@ export function AnswerOption({
   number,
   label,
   lang,
+  translation,
   state = "idle",
   stateLabel,
   locked,
@@ -22,6 +23,8 @@ export function AnswerOption({
   label: string;
   /** Language of the label when it differs from the interface. */
   lang?: string;
+  /** The label in the language of the interface, shown under it. */
+  translation?: string;
   state?: AnswerState;
   /** Words that accompany the colour and icon of a graded answer. */
   stateLabel?: string;
@@ -32,6 +35,7 @@ export function AnswerOption({
   return (
     <button
       type="button"
+      data-answer
       className={`${styles.option} ${styles[state]}`}
       aria-pressed={state === "selected" || undefined}
       aria-disabled={locked || undefined}
@@ -40,6 +44,7 @@ export function AnswerOption({
       <span className={styles.optionNumber}>{number}</span>
       <span className={styles.optionBody}>
         <span lang={lang}>{label}</span>
+        {translation ? <span className={styles.translated}>{translation}</span> : null}
         {stateLabel ? (
           <span className={styles.verdict}>
             {state === "correct" ? <Check size={16} aria-hidden /> : null}

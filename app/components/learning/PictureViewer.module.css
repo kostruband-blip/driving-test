@@ -1,0 +1,59 @@
+.trigger {
+  position: relative;
+  display: block;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-s);
+  background: none;
+  cursor: zoom-in;
+}
+/* A small sign alone is narrower than the badge, which then stands beside it. */
+.badge {
+  position: absolute;
+  right: var(--s-1);
+  bottom: var(--s-1);
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--r-s);
+  background: rgb(13 20 38 / 70%);
+  color: #fff;
+}
+.trigger:has(> img[data-small]) {
+  padding-right: 38px;
+}
+.stage {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  border-radius: var(--r-s);
+  background: #fff;
+  overscroll-behavior: contain;
+}
+/* The largest size that shows the whole picture, times the chosen scale. */
+.stage .large {
+  display: block;
+  width: calc(min(100cqw, 100cqh * var(--ratio)) * var(--scale));
+  max-width: none;
+  height: auto;
+  margin: auto;
+}
+.stage {
+  container-type: size;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-3);
+  padding-top: var(--s-3);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.controls span {
+  min-width: 5ch;
+  text-align: center;
+}

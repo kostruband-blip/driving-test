@@ -73,6 +73,11 @@ export function Modal(props: { open: boolean; onClose: () => void; title: string
   );
 }
 
+/** A plain dialog whose content fills it; `full` takes the whole screen. */
+export function Dialog({ size, children, ...rest }: { open: boolean; onClose: () => void; title: string; size: "full"; children: ReactNode }) {
+  return <NativeDialog {...rest} className={styles[size]}>{children}</NativeDialog>;
+}
+
 export function Drawer(props: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
   const { children, ...rest } = props;
   return (

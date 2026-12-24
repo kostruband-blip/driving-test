@@ -2,7 +2,7 @@ import { StatusBadge } from "~/components/ui/Badge";
 import { FeatureCard } from "~/components/ui/FeatureCard";
 import { PageHeader } from "~/components/ui/PageHeader";
 import { useI18n } from "~/i18n/context";
-import { SCENARIO_KINDS, featureById } from "~/navigation/features";
+import { type FeatureId, SCENARIO_KINDS, featureById } from "~/navigation/features";
 import { useScope, useScopeLinks } from "~/state/scope-context";
 import { useHashTarget } from "~/state/use-hydrated";
 
@@ -11,14 +11,17 @@ export default function Scenarios() {
   const { to, home } = useScopeLinks();
   const { content } = useScope();
   const isTarget = useHashTarget();
-  const destinations = {
-    intersections: "pdr-16",
+  /** Situations without schemes yet lead to the questions of a topic. */
+  const destinations: Partial<Record<FeatureId, string>> = {
     priorityCases: "pdr-16",
     overtakingCases: "pdr-14",
     hazards: "pdr-35",
-    diagrams: "pdr-33",
-    walkthroughs: "pdr-16",
-  } as const;
+  };
+  const targetOf = (id: FeatureId) => {
+    const topic = destinations[id];
+    if (topic === undefined) return content.topics.length > 0 ? to("scenarios/junctions") : undefined;
+    return content.questions[`ua:t:${topic}`] ? to(`practice/topics/${topic}`) : undefined;
+  };
   return (
     <div className="stack">
       <PageHeader title={t.scenarios.title} lead={t.scenarios.lead} crumbs={[home, { label: t.scenarios.title }]} />
@@ -37,7 +40,7 @@ export default function Scenarios() {
                 description={t.features[id].description}
                 badge={<StatusBadge status={featureById(id).status} />}
                 highlighted={isTarget(id)}
-                to={content.questions[`ua:t:${destinations[id]}`] ? to(`practice/topics/${destinations[id]}`) : undefined}
+                to={targetOf(id)}
               />
             </li>
           ))}

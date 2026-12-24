@@ -15,5 +15,9 @@ it("pre-renders every language, country and section exactly once", () => {
 });
 
 it("writes a question file only for the categories that have questions", () => {
-  expect(questionBankPaths()).toEqual(["/bank/ua-b.json"]);
+  const paths = questionBankPaths();
+  expect(paths.filter((path) => /^\/bank\/[a-z-]+\.json$/.test(path))).toEqual(["/bank/ua-b.json"]);
+  // Explanations are apart from the questions, one file per topic.
+  expect(paths.filter((path) => /^\/bank\/ua-b\.[a-z0-9-]+\.json$/.test(path))).toHaveLength(41);
+  expect(paths).toContain("/bank/ua-b.pdr-16.json");
 });

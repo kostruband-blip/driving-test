@@ -15,7 +15,7 @@
   max-width: 24rem;
   padding: var(--s-2) var(--s-2) var(--s-2) var(--s-4);
   border-radius: var(--r-m);
-  background: var(--c-text);
+  background: var(--c-inverse);
   color: #fff;
   font-size: var(--fs-s);
   box-shadow: var(--shadow-2);

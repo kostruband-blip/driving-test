@@ -2,7 +2,10 @@ import { Download, Trash2, Upload } from "lucide-react";
 import { useRef, useState } from "react";
 
 import { type Backup, parseBackup } from "@/data/backup";
+import { THEMES } from "@/domain/user/preferences";
 
+import { ChoiceGroup } from "~/components/learning/ChoiceGroup";
+import { OfflineCard } from "~/components/OfflineCard";
 import { CategorySelector, CountrySelector, JurisdictionSelector, LanguageSelector } from "~/components/shell/selectors";
 import { Button } from "~/components/ui/Button";
 import { Card } from "~/components/ui/Card";
@@ -18,7 +21,7 @@ import styles from "./settings.module.css";
 export default function Settings() {
   const { locale, t } = useI18n();
   const current = useCurrentScope();
-  const { clearData, exportBackup, restoreBackup } = useAppState();
+  const { preferences, savePreferences, clearData, exportBackup, restoreBackup } = useAppState();
   const toast = useToast();
   const [confirming, setConfirming] = useState(false);
 
@@ -80,6 +83,22 @@ export default function Settings() {
           <LanguageSelector current={current} variant="field" />
         </div>
       </Card>
+      <Card id="appearance">
+        <h2 className={styles.heading}>{t.appearance.title}</h2>
+        <div className="stack-s">
+          <ChoiceGroup
+            legend={t.appearance.theme}
+            choices={THEMES.map((id) => ({ id, label: t.appearance.themes[id] }))}
+            value={preferences?.theme ?? "system"}
+            onChange={(theme) => savePreferences({ theme })}
+          />
+          <label className={styles.check}>
+            <input type="checkbox" checked={preferences?.answerKeys !== false} onChange={(event) => savePreferences({ answerKeys: event.target.checked })} />
+            <span>{t.appearance.keys}<span className="muted small">{t.appearance.keysHint}</span></span>
+          </label>
+        </div>
+      </Card>
+      <OfflineCard />
       <Card>
         <h2 className={styles.heading}>{t.settings.data}</h2>
         <p className="muted">{t.settings.dataText}</p>

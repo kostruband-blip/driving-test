@@ -12,9 +12,13 @@ test("sign and marking trainers open the corresponding picture-based bank practi
   await expect(page.getByText("Питання 1 з 35")).toBeVisible();
 });
 
-test("visual scenario categories route to a topic exercise", async ({ page }) => {
+test("the schemes of junctions open from the situations and lead to the questions", async ({ page }) => {
   await visit(page, "/uk/ua/b/scenarios");
   await page.getByRole("link", { name: "Розбір перехресть" }).click();
+  await expect(h1(page)).toHaveText("Розбір перехресть");
+  await page.getByRole("link", { name: "Офіційні питання про перехрестя" }).click();
   await expect(h1(page)).toHaveText("Проїзд перехресть");
+  await visit(page, "/uk/ua/b/scenarios");
+  await page.getByRole("link", { name: "Обгін і маневри" }).click();
   await expect(page.getByRole("link", { name: "Про тему" })).toBeVisible();
 });

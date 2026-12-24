@@ -80,7 +80,7 @@
       "edition": "2026-11-19",
       "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF",
       "checkedAt": "2026-12-23",
-      "checkedExcerpt": "Якщо немає тротуарів, пішохідних доріжок або пересуватися по них неможливо, пішоходи можуть рухатися велосипедними доріжками, тримаючись правого боку і не утруднюючи рух на велосипедах, або в один ряд узбіччям, тримаючись якомога правіше, а у разі його відсутності або неможливості рухатися по ньому - по краю проїзної частини назустріч руху транспортних засобів.",
+      "checkedExcerpt": "Пішоходи повинні рухатися по тротуарах і пішохідних доріжках, тримаючись правого боку. Якщо немає тротуарів, пішохідних доріжок або пересуватися по них неможливо, пішоходи можуть рухатися велосипедними доріжками, тримаючись правого боку і не утруднюючи рух на велосипедах, або в один ряд узбіччям, тримаючись якомога правіше, а у разі його відсутності або неможливості рухатися по ньому - по краю проїзної частини назустріч руху транспортних засобів.",
       "checkedBy": "agent"
     },
     {
@@ -5489,7 +5489,7 @@
       "edition": "2022-03-09",
       "url": "https://zakon.rada.gov.ua/laws/show/z0356-22",
       "checkedAt": "2026-12-23",
-      "checkedExcerpt": "7) при потраплянні отруйної речовини в очі та/або на шкіру промити уражену ділянку великою кількістю чистої води кімнатної температури, протягом щонайменше 15-20 хвилин.",
+      "checkedExcerpt": "5) здійснити виклик екстреної медичної допомоги та дотримуватись вказівок диспетчера прийому виклику; 6) якщо постраждалий без свідомості, але у нього збережене нормальне дихання, перевести постраждалого в стабільне положення; 7) при потраплянні отруйної речовини в очі та/або на шкіру промити уражену ділянку великою кількістю чистої води кімнатної температури, протягом щонайменше 15-20 хвилин.",
       "checkedBy": "agent"
     },
     {
@@ -5529,381 +5529,102 @@
       "checkedBy": "agent"
     },
     {
-      "sourceId": "ua:src:unece-r121",
-      "point": "Правила ООН № 121 (таблиця 1)",
-      "edition": "2016-01-08",
-      "url": "https://eur-lex.europa.eu/eli/reg/2016/18/oj",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "2. Headlamp passing beams: Green. 3. Headlamp driving beams: Blue. 5. Direction indicator: Green. 6. Hazard warning signal: Red. 7. Front fog lamps: Green. 8. Rear fog lamp: Yellow. 9. Fuel level: Yellow. 10. Engine oil pressure: Red. 11. Engine coolant temperature: Red. 12. Electrical charging condition: Red. 21. Seat belt: Red. 25. Brake system malfunction. 26. Antilock brake system malfunction: Yellow. 28. Parking brake. 42a. Low tyre pressure: Yellow.",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:unece-r121",
-      "point": "Правила ООН № 121 (таблиця 1, примітка 4)",
-      "edition": "2016-01-08",
-      "url": "https://eur-lex.europa.eu/eli/reg/2016/18/oj",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "Not required when arrows of turn signal tell-tales that otherwise operate independently flash simultaneously as hazard warning tell-tale.",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:unece-r121",
-      "point": "Правила ООН № 121 (таблиця 1, примітка 9)",
-      "edition": "2016-01-08",
-      "url": "https://eur-lex.europa.eu/eli/reg/2016/18/oj",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "If a single tell-tale is used to indicate more than one brake system condition, the brake system malfunction symbol must be used.",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:uk-highway-code",
-      "point": "The Highway Code rule 91 (Велика Британія)",
-      "edition": "2026-12-23",
-      "url": "https://www.gov.uk/guidance/the-highway-code",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "Driving when you are tired greatly increases your risk of collision. [...] avoid undertaking long journeys between midnight and 6 am, when natural alertness is at a minimum; [...] A minimum break of at least 15 minutes after every two hours of driving is recommended",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:uk-highway-code",
-      "point": "The Highway Code rule 95 (Велика Британія)",
-      "edition": "2026-12-23",
-      "url": "https://www.gov.uk/guidance/the-highway-code",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "Alcohol will give a false sense of confidence; reduce co-ordination and slow down reactions; affect judgement of speed, distance and risk; reduce your driving ability, even if you’re below the legal limit",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:uk-highway-code",
-      "point": "The Highway Code rule 97 (Велика Британія)",
-      "edition": "2026-12-23",
-      "url": "https://www.gov.uk/guidance/the-highway-code",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "your mirrors and seat are adjusted correctly to ensure comfort, full control and maximum vision; head restraints are properly adjusted to reduce the risk of neck and spine injuries in the event of a collision.",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:uk-highway-code",
-      "point": "The Highway Code rule 98 (Велика Британія)",
-      "edition": "2026-12-23",
-      "url": "https://www.gov.uk/guidance/the-highway-code",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "You should not tow a weight greater than that recommended by the manufacturer of your vehicle [...] you should be aware that your stopping distance may increase significantly when towing",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:uk-highway-code",
-      "point": "The Highway Code rule 101 (Велика Британія)",
-      "edition": "2026-12-23",
-      "url": "https://www.gov.uk/guidance/the-highway-code",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "A rear-facing baby seat MUST NOT be fitted into a seat protected by an active frontal airbag, as in a crash it can cause serious injury or death to the child.",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:uk-highway-code",
-      "point": "The Highway Code rule 119 (Велика Британія)",
-      "edition": "2026-12-23",
-      "url": "https://www.gov.uk/guidance/the-highway-code",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "Skidding is usually caused by the driver braking, accelerating or steering too harshly or driving too fast for the road conditions. If skidding occurs, remove the cause by releasing the brake pedal fully or easing off the accelerator.",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:uk-highway-code",
-      "point": "The Highway Code rule 120 (Велика Британія)",
-      "edition": "2026-12-23",
-      "url": "https://www.gov.uk/guidance/the-highway-code",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "The ABS should ensure that steering control will be retained, but do not assume that a vehicle with ABS will stop in a shorter distance.",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:uk-highway-code",
-      "point": "The Highway Code rule 121 (Велика Британія)",
-      "edition": "2026-12-23",
-      "url": "https://www.gov.uk/guidance/the-highway-code",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "If you have driven through deep water your brakes may be less effective. Test them at the first safe opportunity by pushing gently on the brake pedal to make sure that they work. If they are not fully effective, gently apply light pressure while driving slowly. This will help to dry them out.",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:uk-highway-code",
-      "point": "The Highway Code rule 122 (Велика Британія)",
-      "edition": "2026-12-23",
-      "url": "https://www.gov.uk/guidance/the-highway-code",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "Coasting. This term describes a vehicle travelling in neutral or with the clutch pressed down. [...] engine braking is eliminated; vehicle speed downhill will increase quickly; increased use of the footbrake can reduce its effectiveness; steering response will be affected, particularly on bends and corners",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:uk-highway-code",
-      "point": "The Highway Code rule 125 (Велика Британія)",
-      "edition": "2026-12-23",
-      "url": "https://www.gov.uk/guidance/the-highway-code",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "You should always reduce your speed when [...] driving at night as it is more difficult to see other road users.",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:uk-highway-code",
-      "point": "The Highway Code rule 126 (Велика Британія)",
-      "edition": "2026-12-23",
-      "url": "https://www.gov.uk/guidance/the-highway-code",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "allow at least a two-second gap between you and the vehicle in front on high-speed roads and in tunnels [...]. The gap should be at least doubled on wet roads. Typical stopping distances (thinking + braking): 20 mph: 6 m + 6 m; 30 mph: 9 m + 14 m; 40 mph: 12 m + 24 m.",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:uk-highway-code",
-      "point": "The Highway Code rule 147 (Велика Британія)",
-      "edition": "2026-12-23",
-      "url": "https://www.gov.uk/guidance/the-highway-code",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "do not allow yourself to become agitated or involved if someone is behaving badly on the road. This will only make the situation worse. [...] slow down and hold back if a road user pulls out into your path at a junction. Allow them to get clear.",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:uk-highway-code",
-      "point": "The Highway Code rule 160 (Велика Британія)",
-      "edition": "2026-12-23",
-      "url": "https://www.gov.uk/guidance/the-highway-code",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "select a lower gear before you reach a long downhill slope. This will help to control your speed",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:uk-highway-code",
-      "point": "The Highway Code rule 161 (Велика Британія)",
-      "edition": "2026-12-23",
-      "url": "https://www.gov.uk/guidance/the-highway-code",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "use your mirrors frequently so that you always know what is behind and to each side of you; use them in good time before you signal or change direction or speed; be aware that mirrors do not cover all areas and there will be blind spots. You will need to look round and check.",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:uk-highway-code",
-      "point": "The Highway Code rule 206 (Велика Британія)",
-      "edition": "2026-12-23",
-      "url": "https://www.gov.uk/guidance/the-highway-code",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "Drive carefully and slowly when [...] driving past bus and tram stops; pedestrians may emerge suddenly into the road; passing parked vehicles",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:uk-highway-code",
-      "point": "The Highway Code rule 208 (Велика Британія)",
-      "edition": "2026-12-23",
-      "url": "https://www.gov.uk/guidance/the-highway-code",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "Near schools. Drive slowly and be particularly aware of young cyclists and pedestrians.",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:uk-highway-code",
-      "point": "The Highway Code rule 215 (Велика Британія)",
-      "edition": "2026-12-23",
-      "url": "https://www.gov.uk/guidance/the-highway-code",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "Always pass wide and slowly. [...] Be patient, do not sound your horn or rev your engine.",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:uk-highway-code",
-      "point": "The Highway Code rule 216 (Велика Британія)",
-      "edition": "2026-12-23",
-      "url": "https://www.gov.uk/guidance/the-highway-code",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "Older drivers. Their reactions may be slower than other drivers.",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:uk-highway-code",
-      "point": "The Highway Code rule 217 (Велика Британія)",
-      "edition": "2026-12-23",
-      "url": "https://www.gov.uk/guidance/the-highway-code",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "Learners and inexperienced drivers. They may not be so skilful at anticipating and responding to events.",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:uk-highway-code",
-      "point": "The Highway Code rule 221 (Велика Британія)",
-      "edition": "2026-12-23",
-      "url": "https://www.gov.uk/guidance/the-highway-code",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "If you are following a large vehicle, such as a bus or articulated lorry, be aware that the driver may not be able to see you in the mirrors.",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:uk-highway-code",
-      "point": "The Highway Code rule 227 (Велика Британія)",
-      "edition": "2026-12-23",
-      "url": "https://www.gov.uk/guidance/the-highway-code",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "In wet weather, stopping distances will be at least double those required for stopping on dry roads. [...] if the steering becomes unresponsive, it probably means that water is preventing the tyres from gripping the road. Ease off the accelerator and slow down gradually; the rain and spray from vehicles may make it difficult to see and be seen",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:uk-highway-code",
-      "point": "The Highway Code rule 228 (Велика Британія)",
-      "edition": "2026-12-23",
-      "url": "https://www.gov.uk/guidance/the-highway-code",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "Take an emergency kit of de-icer and ice scraper, torch, warm clothing and boots, first aid kit, jump leads and a shovel, together with a warm drink and emergency food in case you get stuck or your vehicle breaks down.",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:uk-highway-code",
-      "point": "The Highway Code rule 229 (Велика Британія)",
-      "edition": "2026-12-23",
-      "url": "https://www.gov.uk/guidance/the-highway-code",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "you MUST be able to see, so clear all snow and ice from all your windows; you MUST ensure that lights are clean and number plates are clearly visible and legible; [...] remove all snow that might fall off into the path of other road users",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:uk-highway-code",
-      "point": "The Highway Code rule 231 (Велика Британія)",
-      "edition": "2026-12-23",
-      "url": "https://www.gov.uk/guidance/the-highway-code",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "Avoid sudden actions as these could cause loss of control. You should [...] accelerate and brake very gently; drive particularly slowly on bends where loss of control is more likely. Brake progressively on the straight before you reach a bend. Having slowed down, steer smoothly round the bend, avoiding sudden actions",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:uk-highway-code",
-      "point": "The Highway Code rule 232 (Велика Британія)",
-      "edition": "2026-12-23",
-      "url": "https://www.gov.uk/guidance/the-highway-code",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "strong gusts can also blow a car, cyclist, motorcyclist or horse rider off course. This can happen on open stretches of road exposed to strong crosswinds, or when passing bridges or gaps in hedges.",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:uk-highway-code",
-      "point": "The Highway Code rule 237 (Велика Британія)",
-      "edition": "2026-12-23",
-      "url": "https://www.gov.uk/guidance/the-highway-code",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "Keep your vehicle well ventilated to avoid drowsiness.",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:uk-highway-code",
-      "point": "The Highway Code annex 6 (Велика Британія)",
-      "edition": "2026-12-23",
-      "url": "https://www.gov.uk/guidance/the-highway-code",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "Your brakes and steering will be adversely affected by under-inflated or over-inflated tyres.",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:ca-dmv-handbook",
-      "point": "California Driver’s Handbook розділ 8 (США): Skids",
-      "edition": "2026-12-23",
-      "url": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/safe-driving/",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "Avoid fast turns and quick stops. [...] If you start to skid, follow these steps: 1. Slowly remove your foot from the accelerator. 2. Do not use the brakes. [...] If your vehicle is not equipped with ABS and begins to skid, quickly pump your brakes until you are at a safe speed.",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:ca-dmv-handbook",
-      "point": "California Driver’s Handbook розділ 8 (США): Darkness",
-      "edition": "2026-12-23",
-      "url": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/safe-driving/",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "If another vehicle’s lights are too bright: Do not look directly into the oncoming headlights. Look toward the right edge of your lane. [...] Do not react to the other driver by keeping your high-beam headlights on.",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:ca-dmv-handbook",
-      "point": "California Driver’s Handbook розділ 8 (США): Fog",
-      "edition": "2026-12-23",
-      "url": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/safe-driving/",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "Use your low-beam headlights. High-beam headlights will reflect back and cause glare. Never drive using only your parking or fog lights.",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:ca-dmv-handbook",
-      "point": "California Driver’s Handbook розділ 8 (США): Slippery Roads",
-      "edition": "2026-12-23",
-      "url": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/safe-driving/",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "Slow down at the first sign of rain, drizzle, or snow on the road. This is especially true if it has been dry and hot for some time, because oil and dust on the road’s surface have not been washed away.",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:ca-dmv-handbook",
-      "point": "California Driver’s Handbook розділ 8 (США): Behind You",
-      "edition": "2026-12-23",
-      "url": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/safe-driving/",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "Check traffic behind you often by using your rearview mirror, side mirrors, and turning your head when you: Change lanes. [...] Reduce your speed. [...] Pull up to and away from the curb.",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:ca-dmv-handbook",
-      "point": "California Driver’s Handbook розділ 8 (США): Blind Spots",
-      "edition": "2026-12-23",
-      "url": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/safe-driving/",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "To check your blind spots, look over your right and left shoulders out of your side windows. [...] Check your blind spots before you: Change lanes. [...] Pull out from the curb.",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:ca-dmv-handbook",
-      "point": "California Driver’s Handbook розділ 8 (США): Tailgating",
-      "edition": "2026-12-23",
-      "url": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/safe-driving/",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "Create more space in front of your vehicle when: A tailgater is behind you. Maintain your course and speed. Then, when safe to do so, merge right to change into another lane and allow the tailgater to pass.",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:on-mto-handbook",
-      "point": "MTO Driver’s Handbook (Онтаріо): speed adaptation",
-      "edition": "2026-12-23",
-      "url": "https://www.ontario.ca/document/print/book/80362",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "You may not realize how fast you are going because you are used to the high speed of the freeway. Losing your ability to judge your speed accurately is sometimes called speed adaptation or velocitization.",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:on-mto-handbook",
-      "point": "MTO Driver’s Handbook (Онтаріо): Maintaining space",
-      "edition": "2026-12-23",
-      "url": "https://www.ontario.ca/document/print/book/80362",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "As a general rule, drive at the same speed as traffic around you without going over the speed limit.",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:us-fueleconomy",
-      "point": "fueleconomy.gov (США)",
-      "edition": "2026-12-23",
-      "url": "https://www.fueleconomy.gov/feg/factors.shtml",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "Aggressive driving (speeding, rapid acceleration and braking) can lower your gas mileage by roughly 15% to 30% at highway speeds and 10% to 40% in stop-and-go traffic. [...] Driving at higher speeds increases aerodynamic drag (wind resistance), reducing fuel economy. [...] Towing a trailer or carrying excessive weight decreases fuel economy. [...] Running electrical accessories (e.g., air conditioner) decreases fuel economy. [...] Improperly aligned or inflated tires can lower fuel economy by increasing rolling resistance.",
-      "checkedBy": "agent"
-    },
-    {
-      "sourceId": "ua:src:fr-securite-routiere",
-      "point": "Sécurité routière 2006 (Франція)",
-      "edition": "2006-07-06",
-      "url": "https://www.securite-routiere.gouv.fr/sites/default/files/press-kits/3677-sric_dp_vitesse130_2006_07_06.pdf",
-      "checkedAt": "2026-12-23",
-      "checkedExcerpt": "Plus on va vite, plus le champ de vision se rétrécit. [...] 100° à 40 km/h, 75° à 70 km/h, 45° à 100 km/h, 30° à 130 km/h",
-      "checkedBy": "agent"
-    },
-    {
       "sourceId": "ua:src:kuap",
       "point": "ст. 267 КУпАП",
       "edition": "2026-11-15",
       "url": "https://zakon.rada.gov.ua/laws/show/8073-10",
       "checkedAt": "2026-12-23",
       "checkedExcerpt": "Адміністративне затримання, особистий огляд, огляд речей і вилучення речей та документів, у тому числі посвідчення водія [...] може бути оскаржено заінтересованою особою у вищестоящий орган (вищестоящій посадовій особі) відносно органу (посадової особи), який застосував ці заходи, або до суду.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "4.12",
+      "edition": "2026-11-19",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "На трамвайних зупинках, не обладнаних посадковими майданчиками, пішоходам дозволяється виходити на проїзну частину лише з боку дверей і тільки після зупинки трамвая. Після висадки з трамвая необхідно залишити проїзну частину не затримуючись.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:hsc-order-225",
+      "point": "офіційний ключ іспиту (розділ 35)",
+      "edition": "2025-10-29",
+      "url": "https://hsc.gov.ua/index/poslugi/vidacha-posvidchennya-vodiya/pitannya-ta-ispit-z-pdr/",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Тестові питання до екзаменаційних білетів і номери правильних відповідей, розділ 35 (наказ ГСЦ МВС № 225)",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:hsc-order-225",
+      "point": "офіційний ключ іспиту (розділ 37)",
+      "edition": "2025-10-29",
+      "url": "https://hsc.gov.ua/index/poslugi/vidacha-posvidchennya-vodiya/pitannya-ta-ispit-z-pdr/",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Тестові питання до екзаменаційних білетів і номери правильних відповідей, розділ 37 (наказ ГСЦ МВС № 225)",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:hsc-order-225",
+      "point": "офіційний ключ іспиту (розділ 38)",
+      "edition": "2025-10-29",
+      "url": "https://hsc.gov.ua/index/poslugi/vidacha-posvidchennya-vodiya/pitannya-ta-ispit-z-pdr/",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Тестові питання до екзаменаційних білетів і номери правильних відповідей, розділ 38 (наказ ГСЦ МВС № 225)",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:hsc-order-225",
+      "point": "офіційний ключ іспиту (розділ 45)",
+      "edition": "2025-10-29",
+      "url": "https://hsc.gov.ua/index/poslugi/vidacha-posvidchennya-vodiya/pitannya-ta-ispit-z-pdr/",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Тестові питання до екзаменаційних білетів і номери правильних відповідей, розділ 45 (наказ ГСЦ МВС № 225)",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:hsc-order-225",
+      "point": "офіційний ключ іспиту (розділ 47)",
+      "edition": "2025-10-29",
+      "url": "https://hsc.gov.ua/index/poslugi/vidacha-posvidchennya-vodiya/pitannya-ta-ispit-z-pdr/",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Тестові питання до екзаменаційних білетів і номери правильних відповідей, розділ 47 (наказ ГСЦ МВС № 225)",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:moz-441",
+      "point": "наказ МОЗ № 441 (інфаркт, п. 4)",
+      "edition": "2022-03-09",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0356-22",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "3) здійснити виклик екстреної медичної допомоги [...]; 4) надати постраждалому максимально зручного для нього положення; 5) розстібнути стискаючі елементи одягу у постраждалого; 6) забезпечити надходження свіжого повітря в приміщення [...]; 7) при можливості дати постраждалому розжувати таблетку кислоти ацетилсаліцилової у дозі 162-325 мг [...] за умови відсутності у нього алергічної реакції",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:moz-441",
+      "point": "наказ МОЗ № 441 (тупа травма живота, п. 4)",
+      "edition": "2022-03-09",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0356-22",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "3) здійснити виклик екстреної медичної допомоги та дотримуватись вказівок диспетчера прийому виклику; 4) надати постраждалому максимально зручного для нього положення. За наявності ознак шоку надати протишокове положення; 5) вкрити постраждалого термопокривалом/ковдрою; 6) забезпечити постійний нагляд за постраждалим до приїзду бригади екстреної (швидкої) медичної допомоги",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:mtsbu-europrotocol",
+      "point": "інструкція МТСБУ (п. 2.4)",
+      "edition": "2026-09-18",
+      "url": "https://mtsbu.ua/storage/app/uploads/public/6ae/304/8ae/6ae3048ae625e645858344.pdf",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Повідомлення заповнюється чітко, розбірливо, від руки кульковою ручкою [...]. Вибір учасником колонки (жовта чи блакитна) не має значення.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:dsns-car-fire",
+      "point": "ДСНС: дії при пожежі в автомобілі",
+      "edition": "2025-08-26",
+      "url": "https://nmc.dsns.gov.ua/od/news/ostanni-novini/algoritm-dii-pri-pozezi-v-avtomobili",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Негайно з’їхати на узбіччя та вимкнути двигун, витягнути ключ із замка запалювання [...] Зателефонувати до служби порятунку за номером «101» [...] Не відкривайте капот повністю. Відчиніть його обережно й подайте засіб у щілину",
       "checkedBy": "agent"
     }
   ]

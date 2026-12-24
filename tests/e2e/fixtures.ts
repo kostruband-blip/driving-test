@@ -72,3 +72,9 @@ export async function expectAccessible(page: Page) {
   expect(violations.map((violation) => `${violation.id}: ${violation.nodes.map((node) => node.target.join(" ")).join(", ")}`)).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
 }
+
+const answers = (page: Page) => page.getByRole("group", { name: "Варіанти відповіді" }).getByRole("button");
+type Printed = { options: string[]; answer: number };
+/** Options stand in random order, so tests find them by their text. */
+export const rightOption = (page: Page, question: Printed) => answers(page).filter({ has: page.getByText(question.options[question.answer - 1]!, { exact: true }) });
+export const wrongOption = (page: Page, question: Printed) => answers(page).filter({ has: page.getByText(question.options[question.answer === 1 ? 1 : 0]!, { exact: true }) });

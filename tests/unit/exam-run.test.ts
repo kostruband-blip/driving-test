@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import { answerExamRun, createExamRun, finishExamRun, remainingExamSeconds, toggleExamReview } from "../../src/domain/exam/run.ts";
+import { flattenQuestionSets } from "../../src/domain/exam/run.ts";
+import { staticContent } from "../../src/data/static-content.ts";
 import type { Question } from "../../src/domain/content/schema.ts";
 
 const makeQuestion = (number: number, answer = 2): Question => ({
@@ -54,5 +56,20 @@ describe("practice exam engine", () => {
   it("refuses to fabricate the requested sample when the eligible pool is too small", () => {
     expect(() => createExamRun(pool.slice(0, 3), { id: "small", jurisdictionId: "ua", categoryCode: "B", questionCount: 20, timeLimitSec: 1200, maxMistakes: 2, now, random: () => 0.5 })).toThrow(/only 3 are eligible/);
     expect(() => createExamRun(pool, { id: "foreign", jurisdictionId: "br", categoryCode: "B", questionCount: 20, timeLimitSec: 1200, maxMistakes: 2, now, random: () => 0.5 })).toThrow(/only 0 are eligible/);
+  });
+
+  it("draws the official number of questions from every block of the real bank", async () => {
+    const scope = { jurisdictionId: "ua", categoryCode: "B" };
+    const { topics, examProfile } = await staticContent.getScopeContent(scope);
+    const bank = flattenQuestionSets(await staticContent.getQuestionSets(scope), "ua", "B", topics);
+    expect(bank.every((entry) => entry.group)).toBe(true);
+    const groups = new Map(bank.map((entry) => [entry.question.id, entry.group]));
+    const composition = examProfile!.composition!.groups!;
+    const args = { ...scope, questionCount: 20, timeLimitSec: 1200, maxMistakes: 2, now };
+    const run = createExamRun(bank, { ...args, id: "blocks", composition });
+    const drawn = composition.map(({ group }) => [group, run.items.filter((item) => groups.get(item.questionId) === group).length]);
+    expect(Object.fromEntries(drawn)).toEqual({ rules: 10, safety: 4, vehicle: 4, firstAid: 2 });
+    expect(new Set(run.items.map((item) => item.questionId)).size).toBe(20);
+    expect(() => createExamRun(bank, { ...args, id: "short", composition: [{ group: "firstAid", count: 1000 }] })).toThrow(/block "firstAid"/);
   });
 });

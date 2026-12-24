@@ -1,4 +1,4 @@
-import { Signpost, Target } from "lucide-react";
+import { GraduationCap, Signpost, Target } from "lucide-react";
 
 import { slugOf } from "@/domain/content/common";
 import { ButtonLink } from "~/components/ui/Button";
@@ -42,6 +42,9 @@ export default function Signs() {
             ))}
           </ul>
           <div className="actions">
+            <ButtonLink to={to("learn/signs/trainer")} icon={<GraduationCap size={18} aria-hidden />}>
+              {t.signTrainer.title}
+            </ButtonLink>
             <ButtonLink variant="secondary" to={to("practice/topics/pdr-33")} icon={<Target size={18} aria-hidden />}>
               {t.signs.practice}
             </ButtonLink>

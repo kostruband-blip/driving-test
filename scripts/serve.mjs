@@ -14,6 +14,7 @@ const types = {
   ".css": "text/css; charset=utf-8",
   ".json": "application/json",
   ".data": "text/x-script",
+  ".webmanifest": "application/manifest+json",
   ".svg": "image/svg+xml",
   ".png": "image/png",
   ".webp": "image/webp",

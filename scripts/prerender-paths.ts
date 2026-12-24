@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 
 import { UI_LOCALES, slugOf } from "../src/domain/content/common.ts";
-import { CONTEXT_SECTIONS, GLOBAL_SECTIONS, bankFile } from "../src/domain/navigation/sections.ts";
+import { CONTEXT_SECTIONS, GLOBAL_SECTIONS, bankFile, textsFile, translationFile } from "../src/domain/navigation/sections.ts";
 
 interface Item {
   id: string;
@@ -68,13 +68,26 @@ export function prerenderPaths(): string[] {
   return paths;
 }
 
-/** One data file per category that has questions; not a page, so it has no language. */
+/**
+ * Data files of every category that has questions: the questions themselves, and for each topic
+ * its explanations and its translations. Not pages.
+ */
 export function questionBankPaths(): string[] {
   return readdirSync(contentDir).flatMap((id) => {
     const { categories } = readJson<{ categories: { code: string }[] }>(`${id}/jurisdiction.json`, { categories: [] });
-    const withQuestions = new Set(questionSets(id).map((set) => set.categoryId));
+    const sets = questionSets(id);
+    const { records } = readJson<{ records: { language: string }[] }>(`${id}/question-languages.json`, { records: [] });
+    const languages = [...new Set(records.map((record) => record.language))];
     return categories
-      .filter(({ code }) => withQuestions.has(`${id}:${code}`))
-      .map(({ code }) => `/bank/${bankFile({ jurisdictionId: id, categoryCode: code })}`);
+      .flatMap(({ code }) => {
+        const scope = { jurisdictionId: id, categoryCode: code };
+        const topicIds = sets.filter((set) => set.categoryId === `${id}:${code}`).map((set) => set.topicId);
+        return topicIds.length === 0 ? [] : [
+          bankFile(scope),
+          ...topicIds.map((topicId) => textsFile(scope, topicId)),
+          ...topicIds.flatMap((topicId) => languages.map((language) => translationFile(scope, topicId, language))),
+        ];
+      })
+      .map((file) => `/bank/${file}`);
   });
 }

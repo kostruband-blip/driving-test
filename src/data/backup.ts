@@ -5,8 +5,10 @@ import { examRunSchema } from "../domain/exam/run.ts";
 import { cardDeckSchema } from "../domain/learning/cards.ts";
 import { trainingSessionSchema } from "../domain/learning/training.ts";
 import { activitySchema } from "../domain/progress/activity.ts";
+import { dayHistorySchema } from "../domain/progress/days.ts";
 import { favoritesSchema } from "../domain/progress/favorites.ts";
 import { questionProgressSchema } from "../domain/progress/questions.ts";
+import { topicRunsSchema } from "../domain/progress/topic-runs.ts";
 import { preferencesSchema } from "../domain/user/preferences.ts";
 import { STORAGE_PREFIX, StorageWriteError } from "./envelope.ts";
 import type { KeyValueStore } from "./key-value-store.ts";
@@ -26,6 +28,8 @@ const SCHEMAS: Readonly<Record<string, z.ZodType>> = {
   favorites: favoritesSchema,
   training: trainingSessionSchema.nullable(),
   cards: cardDeckSchema,
+  "topic-runs": topicRunsSchema,
+  days: dayHistorySchema,
 };
 
 const recordSchema = z.object({ schema: z.literal(1), updatedAt: z.string(), data: z.unknown() }).strict();

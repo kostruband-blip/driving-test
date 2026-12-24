@@ -1,4 +1,4 @@
-import { SlidersHorizontal } from "lucide-react";
+import { Search, SlidersHorizontal } from "lucide-react";
 import { Link } from "react-router";
 
 import { useI18n } from "~/i18n/context";
@@ -63,6 +63,9 @@ export function NavigationBar({
               {summary}
               <span className={styles.chipLanguage}>· {t.languageShort}</span>
             </button>
+            <Link to={contextPath(locale, current.scope, "search")} className={styles.search} aria-label={t.nav.search}>
+              <Search size={20} aria-hidden />
+            </Link>
             <UserMenu />
           </>
         )}

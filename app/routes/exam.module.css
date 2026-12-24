@@ -90,9 +90,12 @@
   gap: var(--s-2);
 }
 /* The size is known before the file arrives, so a loading picture moves nothing. */
+.pictures > button {
+  width: min(100%, var(--w), calc(var(--picture-h) * var(--ratio)));
+}
 .pictures img {
   display: block;
-  width: min(100%, var(--w), calc(var(--picture-h) * var(--ratio)));
+  width: 100%;
   height: auto;
   border-radius: var(--r-s);
 }
@@ -102,7 +105,7 @@
   align-items: center;
   padding: var(--s-5) var(--s-4) var(--s-2);
   border-radius: var(--r-l);
-  background: radial-gradient(ellipse at 50% 15%, #f2f4f8 0%, #e1e5ee 68%, #d5dae5 100%);
+  background: var(--c-stage);
 }
 /*
  * One size for every question: it depends on the screen only, never on the content.
@@ -253,7 +256,7 @@
   bottom: 0;
   flex: none;
   height: var(--s-5);
-  background: linear-gradient(rgb(255 255 255 / 0%), var(--c-surface));
+  background: linear-gradient(transparent, var(--c-surface));
   content: "";
   pointer-events: none;
 }

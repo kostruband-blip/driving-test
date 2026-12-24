@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import type { Page } from "@playwright/test";
 
 import type { Question, QuestionSet } from "../../src/domain/content/schema";
-import { expect, expectAccessible, h1, test, visit } from "./fixtures";
+import { expect, expectAccessible, h1, rightOption, test, visit, wrongOption } from "./fixtures";
 
 const bank = new Map<string, Question>(
   readdirSync("content/ua/questions").flatMap((file) =>
@@ -40,7 +40,7 @@ test("a training is built from chosen topics, survives a reload and repeats the 
   const [first, second] = questionsOf("pdr-12");
   await expect(question(page, first!.text)).toBeVisible();
   await expect(page.getByText("Питання 1 з 10")).toBeVisible();
-  await options(page).nth(first!.answer === 1 ? 1 : 0).click();
+  await wrongOption(page, first!).click();
   await expect(page.getByText("Правильно: 0 з 1")).toBeVisible();
 
   // The next visit goes on where this one stopped.
@@ -49,8 +49,8 @@ test("a training is built from chosen topics, survives a reload and repeats the 
   await expect(page.getByText("Правильно: 0 з 1")).toBeVisible();
   for (const [index, item] of questionsOf("pdr-12").slice(1, 10).entries()) {
     await expect(question(page, item.text)).toBeVisible();
-    await options(page).nth(item.answer - 1).click();
-    await expect(options(page).nth(item.answer - 1)).toContainText("Ваша відповідь правильна");
+    await rightOption(page, item).click();
+    await expect(rightOption(page, item)).toContainText("Ваша відповідь правильна");
     if (index < 8) await page.getByRole("button", { name: "Наступне" }).click();
   }
   await expect(page.getByText("Тренування завершено. Правильно: 9 з 10.")).toBeVisible();
@@ -88,23 +88,47 @@ test("a starred question appears in the favourites and can be trained", async ({
 });
 
 test("the published files carry notes and explanations for learners but no draft", async ({ page, request }) => {
-  const { explanations, notes } = (await (await request.get("/bank/ua-b.json")).json()) as Record<string, Record<string, { state: string }>>;
-  expect(Object.keys(explanations!)).toHaveLength(1721);
-  expect(explanations).not.toHaveProperty("ua:q:18-2");
-  expect(Object.values(explanations!).filter((item) => item.state !== "published")).toEqual([]);
-  expect(Object.keys(notes!).sort()).toEqual(["ua:q:36-8", "ua:q:4-8", "ua:q:46-2", "ua:q:46-3", "ua:q:46-4"]);
-  expect(Object.values(notes!).filter((item) => item.state !== "published")).toEqual([]);
+  const bankText = await (await request.get("/bank/ua-b.json")).text();
+  const { sets } = JSON.parse(bankText) as { sets: { topicId: string }[] };
+  // The questions are one light file; the texts about them wait in the files of their topics.
+  expect(bankText.length).toBeLessThan(1_000_000);
+  const explanations: Record<string, { state: string }> = {};
+  const notes: Record<string, { state: string }> = {};
+  for (const { topicId } of sets) {
+    const texts = (await (await request.get(`/bank/ua-b.${topicId.split(":").at(-1)}.json`)).json()) as { explanations: object; notes: object };
+    Object.assign(explanations, texts.explanations);
+    Object.assign(notes, texts.notes);
+  }
+  expect(Object.keys(explanations)).toHaveLength(1762);
+  expect(Object.values(explanations).filter((item) => item.state !== "published")).toEqual([]);
+  expect(Object.keys(notes)).toHaveLength(30);
+  expect(Object.keys(notes)).toEqual(expect.arrayContaining(["ua:q:36-8", "ua:q:37-25", "ua:q:47-3"]));
+  expect(Object.values(notes).filter((item) => item.state !== "published")).toEqual([]);
   // A note gives the key away, so it appears only after the answer.
   await visit(page, "/uk/ua/b/practice/topics/law#q-8");
   await expect(options(page).first()).toBeVisible();
   await expect(page.getByRole("heading", { name: "Закон змінився" })).toHaveCount(0);
+  // The options stand in random order; the texts name the number that is shown.
+  const place = (await rightOption(page, bank.get("ua:q:36-8")!).textContent())![0]!;
   await options(page).first().click();
   await expect(page.getByRole("heading", { name: "Закон змінився" })).toBeVisible();
   // The official key contradicts the law here, so the page does not call it correct.
   const explanation = page.getByRole("region", { name: "Пояснення відповіді" });
-  await expect(explanation).toContainText("Відповідь для іспиту (1):");
+  await expect(explanation).toContainText(`Відповідь для іспиту (${place}):`);
+  await expect(explanation).toContainText(`На іспиті обирайте варіант ${place}.`);
   await expect(explanation).not.toContainText("Правильний варіант");
   await expect(page.getByText("Чернетка.")).toHaveCount(0);
+  await expectAccessible(page);
+});
+
+test("a warning follows the exam answer when real life asks for something else", async ({ page }) => {
+  await visit(page, "/uk/ua/b/practice/topics/first-aid#q-25");
+  await options(page).nth(1).click();
+  const explanation = page.getByRole("region", { name: "Пояснення відповіді" });
+  await expect(explanation).toContainText("Відповідь для іспиту (2):");
+  const warning = page.getByRole("region", { name: "Увага: у житті дійте інакше" });
+  await expect(warning).toContainText("На іспиті обирайте варіант 2.");
+  await expect(warning).toContainText("щонайменше 20 хвилин");
   await expectAccessible(page);
 });
 
@@ -112,11 +136,13 @@ test("a published explanation follows the answer and says that no specialist che
   await visit(page, "/uk/ua/b/practice/topics/pdr-23#q-7");
   await expect(options(page).first()).toBeVisible();
   await expect(page.getByRole("heading", { name: "Пояснення відповіді" })).toHaveCount(0);
-  await options(page).first().click();
+  const wrong = wrongOption(page, bank.get("ua:q:23-7")!);
+  const place = (await wrong.textContent())![0]!;
+  await wrong.click();
   const explanation = page.getByRole("region", { name: "Пояснення відповіді" });
   await expect(explanation).toContainText("Спеціаліст цей текст ще не перевірив.");
   await expect(explanation).toContainText("В ожеледицю буксирувати на гнучкому зчепленні заборонено.");
-  await expect(explanation).toContainText("Ваш варіант (1): Швидкість не знімає заборони");
+  await expect(explanation).toContainText(`Ваш варіант (${place}): Швидкість не знімає заборони`);
   await expect(explanation).not.toContainText("Чернетка.");
   await expectAccessible(page);
 });
