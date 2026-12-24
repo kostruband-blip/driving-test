@@ -88,5 +88,121 @@
     "retrievedAt": "2026-12-23",
     "reliability": "verified",
     "notes": "Для переведення штрафів КУпАП у гривні: 1 неоподатковуваний мінімум = 17 грн."
+  },
+  {
+    "id": "ua:src:moz-441",
+    "jurisdictionId": "ua",
+    "type": "law",
+    "title": "Порядки надання домедичної допомоги (наказ МОЗ від 09.03.2022 № 441)",
+    "url": "https://zakon.rada.gov.ua/laws/show/z0356-22",
+    "publisher": "Верховна Рада України, zakon.rada.gov.ua",
+    "edition": "2022-03-09",
+    "retrievedAt": "2026-12-23",
+    "reliability": "verified"
+  },
+  {
+    "id": "ua:src:law-3720",
+    "jurisdictionId": "ua",
+    "type": "law",
+    "title": "Закон України «Про обов’язкове страхування цивільно-правової відповідальності власників наземних транспортних засобів» (№ 3720-IX)",
+    "url": "https://zakon.rada.gov.ua/laws/show/3720-20",
+    "publisher": "Верховна Рада України, zakon.rada.gov.ua",
+    "edition": "2026-01-01",
+    "retrievedAt": "2026-12-23",
+    "reliability": "verified"
+  },
+  {
+    "id": "ua:src:mvs-moz-1452",
+    "jurisdictionId": "ua",
+    "type": "law",
+    "title": "Інструкція про порядок виявлення у водіїв ознак сп’яніння (наказ МВС і МОЗ від 09.11.2015 № 1452/735)",
+    "url": "https://zakon.rada.gov.ua/laws/show/z1413-15",
+    "publisher": "Верховна Рада України, zakon.rada.gov.ua",
+    "edition": "2026-12-04",
+    "retrievedAt": "2026-12-23",
+    "reliability": "verified"
+  },
+  {
+    "id": "ua:src:kmu-229",
+    "jurisdictionId": "ua",
+    "type": "law",
+    "title": "Типова навчальна програма підготовки та перепідготовки водіїв (постанова КМУ від 02.03.2010 № 229)",
+    "url": "https://zakon.rada.gov.ua/laws/show/229-2010-%D0%BF",
+    "publisher": "Верховна Рада України, zakon.rada.gov.ua",
+    "edition": "2022-07-24",
+    "retrievedAt": "2026-12-23",
+    "reliability": "verified"
+  },
+  {
+    "id": "ua:src:unece-r121",
+    "jurisdictionId": "ua",
+    "type": "law",
+    "title": "Правила ООН № 121: органи керування, сигнали та індикатори транспортних засобів",
+    "url": "https://eur-lex.europa.eu/eli/reg/2016/18/oj",
+    "publisher": "Європейська економічна комісія ООН; Офіційний вісник ЄС",
+    "edition": "2016-01-08",
+    "retrievedAt": "2026-12-23",
+    "reliability": "verified",
+    "notes": "Міжнародний документ, не український закон. Застосовано до позначень на панелі приладів."
+  },
+  {
+    "id": "ua:src:uk-highway-code",
+    "jurisdictionId": "ua",
+    "type": "official_guide",
+    "title": "The Highway Code: офіційний посібник для водіїв (Велика Британія)",
+    "url": "https://www.gov.uk/guidance/the-highway-code",
+    "publisher": "Department for Transport, GOV.UK",
+    "edition": "2026-12-23",
+    "retrievedAt": "2026-12-23",
+    "reliability": "verified",
+    "notes": "Іноземний офіційний посібник, не український закон. Застосовано лише там, де ПДР не мають прямої норми. За дату редакції взято дату, коли сторінку прочитано."
+  },
+  {
+    "id": "ua:src:ca-dmv-handbook",
+    "jurisdictionId": "ua",
+    "type": "official_guide",
+    "title": "California Driver’s Handbook, розділ 8 Safe Driving (США)",
+    "url": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/safe-driving/",
+    "publisher": "California Department of Motor Vehicles",
+    "edition": "2026-12-23",
+    "retrievedAt": "2026-12-23",
+    "reliability": "verified",
+    "notes": "Іноземний офіційний посібник, не український закон. Застосовано лише там, де ПДР не мають прямої норми. За дату редакції взято дату, коли сторінку прочитано."
+  },
+  {
+    "id": "ua:src:on-mto-handbook",
+    "jurisdictionId": "ua",
+    "type": "official_guide",
+    "title": "The Official MTO Driver’s Handbook (Онтаріо, Канада)",
+    "url": "https://www.ontario.ca/document/print/book/80362",
+    "publisher": "Ministry of Transportation of Ontario",
+    "edition": "2026-12-23",
+    "retrievedAt": "2026-12-23",
+    "reliability": "verified",
+    "notes": "Іноземний офіційний посібник, не український закон. Застосовано лише там, де ПДР не мають прямої норми. За дату редакції взято дату, коли сторінку прочитано."
+  },
+  {
+    "id": "ua:src:us-fueleconomy",
+    "jurisdictionId": "ua",
+    "type": "official_guide",
+    "title": "Many Factors Affect Fuel Economy (США)",
+    "url": "https://www.fueleconomy.gov/feg/factors.shtml",
+    "publisher": "U.S. Department of Energy",
+    "edition": "2026-12-23",
+    "retrievedAt": "2026-12-23",
+    "reliability": "verified",
+    "notes": "Іноземний офіційний посібник, не український закон. Застосовано лише там, де ПДР не мають прямої норми. За дату редакції взято дату, коли сторінку прочитано."
+  },
+  {
+    "id": "ua:src:fr-securite-routiere",
+    "jurisdictionId": "ua",
+    "type": "official_guide",
+    "title": "Vitesse sur autoroute: матеріал служби безпеки руху (Франція)",
+    "url": "https://www.securite-routiere.gouv.fr/sites/default/files/press-kits/3677-sric_dp_vitesse130_2006_07_06.pdf",
+    "publisher": "Sécurité routière",
+    "edition": "2006-07-06",
+    "retrievedAt": "2026-12-23",
+    "reliability": "verified",
+    "notes": "Іноземний офіційний посібник, не український закон. Застосовано лише там, де ПДР не мають прямої норми."
   }
 ]

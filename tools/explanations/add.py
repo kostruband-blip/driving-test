@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Turn compact drafts into records of question-explanations.json and verified-norms.json.
 
-Norms file: one `point|excerpt` per line, copied from the text of the Rules.
+Norms file: one `point|excerpt` per line, copied from the text of the source.
+A line `#source <id>` in either file switches to another source of sources.json; the Rules are the default.
+All references of one question come from one source, because an explanation has one source edition.
 Draft file, one block per question ("uk || ru" on every text line):
 
   @6-1 6.5, 1.10 (дати дорогу)     question and the points it relies on, the main one first
@@ -19,9 +21,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CONTENT = ROOT / "content" / "ua"
-SOURCE, URL = "ua:src:pdr-1306", "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF"
+RULES = "ua:src:pdr-1306"
 FIELDS = {"c": "shortConclusion", "e": "explanation", "v": "visualAnalysis", "p": "practicalExample", "m": "commonMistake"}
 NO_PICTURE = {"uk": "До цього питання зображення немає.", "ru": "К этому вопросу изображения нет."}
+# What the correct option says when the source is not the Rules. A foreign guide is named as one.
+FOREIGN = {
+    "ua:src:uk-highway-code": ("посібник для водіїв Великої Британії", "руководство для водителей Великобритании"),
+    "ua:src:ca-dmv-handbook": ("посібник для водіїв штату Каліфорнія (США)", "руководство для водителей штата Калифорния (США)"),
+    "ua:src:on-mto-handbook": ("посібник для водіїв провінції Онтаріо (Канада)", "руководство для водителей провинции Онтарио (Канада)"),
+    "ua:src:us-fueleconomy": ("сайт уряду США про витрату пального", "сайт правительства США о расходе топлива"),
+    "ua:src:fr-securite-routiere": ("матеріал служби безпеки руху Франції", "материал службы безопасности движения Франции"),
+}
 PARTIAL = {"uk": "Вірно, але це лише частина відповіді.", "ru": "Верно, но это только часть ответа."}
 
 
@@ -46,7 +56,16 @@ def points_of(text):
     return [part.strip() for part in re.split(r",\s*(?![^()]*\))", text) if part.strip()]
 
 
-def matches(point):
+def matches(source, point):
+    if source in FOREIGN:
+        uk, ru = FOREIGN[source]
+        return {"uk": f"Так каже офіційний {uk}. У ПДР такої поради прямо немає.", "ru": f"Так говорит официальный источник: {ru}. В ПДД такого совета прямо нет."}
+    if source == "ua:src:moz-441":
+        return {"uk": "Відповідає порядку домедичної допомоги МОЗ (наказ № 441).", "ru": "Соответствует порядку домедицинской помощи МОЗ (приказ № 441)."}
+    if source == "ua:src:unece-r121":
+        return {"uk": "Відповідає Правилам ООН № 121 про сигнали на панелі приладів.", "ru": "Соответствует Правилам ООН № 121 о сигналах на панели приборов."}
+    if source != RULES:
+        return {"uk": f"Відповідає джерелу: {point}.", "ru": f"Соответствует источнику: {point}."}
     if "(" in point and point.startswith("1.10"):
         return {"uk": "Відповідає визначенню з пункту 1.10.", "ru": "Соответствует определению из пункта 1.10."}
     if match := re.fullmatch(r"33\.(\d\.\d.*)", point):
@@ -73,14 +92,20 @@ def main():
 
     register = load("verified-norms.json")
     known = {(ref["sourceId"], ref["point"], ref["edition"]): ref for ref in register["references"]}
+    sources = {source["id"]: source for source in load("sources.json")}
+    edition = lambda source: args.edition if source == RULES else sources[source]["edition"]
     if args.norms:
+        source = RULES
         for line in args.norms.read_text(encoding="utf-8").splitlines():
             if not line.strip():
                 continue
+            if line.startswith("#source "):
+                source = line.split()[1]
+                continue
             point, excerpt = line.split("|", 1)
-            key = (SOURCE, point.strip(), args.edition)
+            key = (source, point.strip(), edition(source))
             if key not in known:
-                known[key] = {"sourceId": SOURCE, "point": point.strip(), "edition": args.edition, "url": URL,
+                known[key] = {"sourceId": source, "point": point.strip(), "edition": edition(source), "url": sources[source]["url"],
                               "checkedAt": args.date, "checkedExcerpt": excerpt.strip(), "checkedBy": "agent"}
                 register["references"].append(known[key])
 
@@ -88,17 +113,23 @@ def main():
     index = {item["questionId"]: position for position, item in enumerate(target["explanations"])}
     added = 0
     for path in args.drafts:
-        for block in re.split(r"(?m)^@", path.read_text(encoding="utf-8"))[1:]:
-            head, *lines = [line for line in block.splitlines() if line.strip()]
+        source = RULES
+        for block in re.split(r"(?m)^(?=@|#source )", path.read_text(encoding="utf-8")):
+            if not block.strip():
+                continue
+            if block.startswith("#source "):
+                source = block.split()[1]
+                continue
+            head, *lines = [line for line in block.removeprefix("@").splitlines() if line.strip()]
             number, _, listed = head.partition(" ")
             question = questions[number]
             points = points_of(listed)
             refs = []
             for point in points:
-                norm = known.get((SOURCE, point, args.edition))
+                norm = known.get((source, point, edition(source)))
                 if not norm:
                     sys.exit(f"{number}: {point} is not in the register")
-                refs.append({"sourceId": SOURCE, "point": point, "url": norm["url"]})
+                refs.append({"sourceId": source, "point": point, "url": norm["url"]})
             texts, reasons = {}, {}
             for line in lines:
                 match = re.match(r"(~?)([cevpm1-5])(?::\s*(.*))?$", line.strip())
@@ -111,7 +142,7 @@ def main():
                     value = PARTIAL if partial and not text else pair(text, number)
                     reasons[int(key)] = ("incomplete" if partial else "incorrect", value)
             answer = question["answer"]
-            reasons[answer] = ("correct", reasons[answer][1] if answer in reasons else matches(points[0]))
+            reasons[answer] = ("correct", reasons[answer][1] if answer in reasons else matches(source, points[0]))
             if set(reasons) != set(range(1, len(question["options"]) + 1)):
                 sys.exit(f"{number}: options {sorted(reasons)} of {len(question['options'])}")
             if bool(question["images"]) != ("visualAnalysis" in texts):
@@ -124,7 +155,7 @@ def main():
             claims = [*FIELDS.values(), *(f"option-{option}" for option in sorted(reasons))]
             record = {
                 "questionId": question["id"], "state": "published", "version": 1,
-                "draftedAt": args.date, "publishedAt": args.date, "sourceEdition": args.edition,
+                "draftedAt": args.date, "publishedAt": args.date, "sourceEdition": edition(source),
                 **{field: texts[field] for field in FIELDS.values()},
                 "optionReasons": [{"option": option, "assessment": reasons[option][0], "reason": reasons[option][1]} for option in sorted(reasons)],
                 "references": refs,

@@ -26,7 +26,7 @@
       "edition": "2026-11-19",
       "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF/conv",
       "checkedAt": "2026-12-23",
-      "checkedExcerpt": "Знак 3.29 забороняє рух із швидкістю, що перевищує зазначену. Зона дії — від місця встановлення до найближчого перехрестя, а в населених пунктах, де немає перехресть, — до кінця населеного пункту. Зона може бути зменшена знаком 3.30 або знаком 3.29 з іншою величиною швидкості.",
+      "checkedExcerpt": "3.29 “Обмеження максимальної швидкості”. Забороняється рух із швидкістю, що перевищує зазначену на знаку. [...] Зона дії знаків 3.1-3.15, 3.19-3.21, 3.25, 3.27, 3.29, 3.33-3.37 - від місця встановлення до найближчого перехрестя за ним, а в населених пунктах, де немає перехресть, - до кінця населеного пункту. [...] Зона дії знаків може бути зменшена: для знаків 3.25, 3.27, 3.29, 3.31, 3.38 - установленням у кінці зони їх дії відповідно знаків 3.26, 3.28, 3.30, 3.32, 3.39; для знака 3.29 - зміною на знаку величини максимальної швидкості руху",
       "checkedBy": "agent"
     },
     {
@@ -5166,6 +5166,744 @@
       "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF",
       "checkedAt": "2026-12-23",
       "checkedExcerpt": "7.25 “Острівець безпеки”. Застосовується для інформування водіїв про наявність попереду острівця безпеки і звуження ширини проїзної частини.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "9.1",
+      "edition": "2026-11-19",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Попереджувальними сигналами є: а) сигнали, що подаються світловими покажчиками повороту або рукою; б) звукові сигнали; в) перемикання світла фар; г) увімкнення ближнього світла фар у світлу пору доби; ґ) увімкнення аварійної сигналізації, сигналів гальмування, ліхтаря заднього ходу, розпізнавального знака автопоїзда; д) увімкнення проблискового маячка оранжевого кольору.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:pdr-1306",
+      "point": "31.4.1",
+      "edition": "2026-11-19",
+      "url": "https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Примітки: 2. Гальмовий шлях вимірюється з моменту натискання на гальмову педаль (рукоятку) до повної зупинки транспортного засобу;",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:kuap",
+      "point": "ч. 2 ст. 122 КУпАП",
+      "edition": "2026-11-15",
+      "url": "https://zakon.rada.gov.ua/laws/show/8073-10",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Порушення правил проїзду перехресть, зупинок транспортних засобів загального користування, проїзд на заборонний сигнал світлофора або жест регулювальника [...] тягнуть за собою накладення штрафу в розмірі тридцяти неоподатковуваних мінімумів доходів громадян.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:kuap",
+      "point": "ч. 1 ст. 122 КУпАП",
+      "edition": "2026-11-15",
+      "url": "https://zakon.rada.gov.ua/laws/show/8073-10",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Перевищення встановлених обмежень швидкості руху транспортних засобів більш як на двадцять кілометрів на годину, порушення вимог дорожніх знаків та розмітки проїзної частини доріг [...] тягнуть за собою накладення штрафу в розмірі двадцяти неоподатковуваних мінімумів доходів громадян.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:kuap",
+      "point": "ч. 2 ст. 123 КУпАП",
+      "edition": "2026-11-15",
+      "url": "https://zakon.rada.gov.ua/laws/show/8073-10",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "В'їзд на залізничний переїзд у випадках, коли рух через переїзд заборонений, - тягне за собою накладення штрафу в розмірі п’ятдесяти неоподатковуваних мінімумів доходів громадян з оплатним вилученням транспортного засобу у його власника чи без такого або позбавлення права керування транспортними засобами на строк від шести місяців до одного року [...] або адміністративний арешт на строк від семи до десяти діб",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:kuap",
+      "point": "ст. 124 КУпАП",
+      "edition": "2026-11-15",
+      "url": "https://zakon.rada.gov.ua/laws/show/8073-10",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Порушення учасниками дорожнього руху правил дорожнього руху, що спричинило пошкодження транспортних засобів, вантажу, автомобільних доріг, вулиць, залізничних переїздів, дорожніх споруд чи іншого майна, - тягне за собою накладення штрафу в розмірі п’ятдесяти неоподатковуваних мінімумів доходів громадян або позбавлення права керування транспортними засобами на строк від шести місяців до одного року.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:kuap",
+      "point": "ч. 2 ст. 126 КУпАП",
+      "edition": "2026-11-15",
+      "url": "https://zakon.rada.gov.ua/laws/show/8073-10",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Керування транспортним засобом особою, яка не має права керування таким транспортним засобом, або передача керування транспортним засобом особі, яка не має права керування таким транспортним засобом, - тягнуть за собою накладення штрафу в розмірі двохсот неоподатковуваних мінімумів доходів громадян.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:kuap",
+      "point": "ч. 1 ст. 130 КУпАП",
+      "edition": "2026-11-15",
+      "url": "https://zakon.rada.gov.ua/laws/show/8073-10",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Керування транспортними засобами особами в стані алкогольного, наркотичного чи іншого сп’яніння або під впливом лікарських препаратів, що знижують їх увагу та швидкість реакції [...] тягнуть за собою накладення штрафу на водіїв у розмірі однієї тисячі неоподатковуваних мінімумів доходів громадян з позбавленням права керування транспортними засобами на строк один рік",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:kuap",
+      "point": "ст. 261 КУпАП",
+      "edition": "2026-11-15",
+      "url": "https://zakon.rada.gov.ua/laws/show/8073-10",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Про адміністративне затримання складається протокол, в якому зазначаються: дата і місце його складення; посада, прізвище, ім’я та по батькові особи, яка склала протокол; відомості про особу затриманого; час і мотиви затримання.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:kuap",
+      "point": "ст. 262 КУпАП",
+      "edition": "2026-11-15",
+      "url": "https://zakon.rada.gov.ua/laws/show/8073-10",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Адміністративне затримання провадиться: 1) органами внутрішніх справ (Національною поліцією) - при вчиненні дрібного хуліганства [...] при порушенні правил дорожнього руху",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:kuap",
+      "point": "ч. 1 ст. 263 КУпАП",
+      "edition": "2026-11-15",
+      "url": "https://zakon.rada.gov.ua/laws/show/8073-10",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Адміністративне затримання особи, яка вчинила адміністративне правопорушення, може тривати не більш як три години.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:kuap",
+      "point": "ч. 5 ст. 264 КУпАП",
+      "edition": "2026-11-15",
+      "url": "https://zakon.rada.gov.ua/laws/show/8073-10",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Про особистий огляд, огляд речей складається протокол або про це робиться відповідний запис у протоколі про адміністративне правопорушення або в протоколі про адміністративне затримання.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:kuap",
+      "point": "ч. 1 ст. 265 КУпАП",
+      "edition": "2026-11-15",
+      "url": "https://zakon.rada.gov.ua/laws/show/8073-10",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Речі і документи, що є знаряддям або безпосереднім об’єктом правопорушення, виявлені під час затримання, особистого огляду або огляду речей, вилучаються посадовими особами органів",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:kuap",
+      "point": "ч. 1 ст. 266 КУпАП",
+      "edition": "2026-11-15",
+      "url": "https://zakon.rada.gov.ua/laws/show/8073-10",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Особи, які керують транспортними засобами [...] і щодо яких є підстави вважати, що вони перебувають у стані алкогольного, наркотичного чи іншого сп’яніння або під впливом лікарських препаратів, що знижують їх увагу та швидкість реакції, підлягають відстороненню від керування цими транспортними засобами [...] та оглядові на стан алкогольного, наркотичного чи іншого сп’яніння",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:kuap",
+      "point": "ч. 3 ст. 266 КУпАП",
+      "edition": "2026-11-15",
+      "url": "https://zakon.rada.gov.ua/laws/show/8073-10",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "У разі незгоди особи [...] на проведення огляду [...] поліцейським з використанням спеціальних технічних засобів або в разі незгоди з його результатами огляд проводиться в закладах охорони здоров’я.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:mvs-moz-1452",
+      "point": "наказ № 1452/735 (розд. I, п. 6)",
+      "edition": "2026-12-04",
+      "url": "https://zakon.rada.gov.ua/laws/show/z1413-15",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Огляд на стан сп’яніння проводиться: поліцейським на місці зупинки транспортного засобу з використанням спеціальних технічних засобів [...]; лікарем закладу охорони здоров’я (у сільській місцевості за відсутності лікаря – фельдшером фельдшерсько-акушерського пункту, який пройшов спеціальну підготовку).",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:mvs-moz-1452",
+      "point": "наказ № 1452/735 (розд. II, п. 7)",
+      "edition": "2026-12-04",
+      "url": "https://zakon.rada.gov.ua/laws/show/z1413-15",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Установлення стану алкогольного сп’яніння здійснюється на підставі огляду, який проводиться згідно з вимогами цієї Інструкції поліцейським з використанням спеціальних технічних засобів, показники яких після проведення тесту мають цифровий показник більше 0,2 проміле алкоголю в крові.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:law-3720",
+      "point": "ч. 2 ст. 31 Закону № 3720-IX",
+      "edition": "2026-01-01",
+      "url": "https://zakon.rada.gov.ua/laws/show/3720-20",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "У разі настання контактної (наявне зіткнення) дорожньо-транспортної пригоди за участю лише двох забезпечених транспортних засобів, за умови заподіяння шкоди майну виключно у вигляді пошкодження (знищення) транспортного засобу, незаподіяння шкоди життю та здоров’ю фізичних осіб, відсутності у водіїв обох транспортних засобів ознак алкогольного, наркотичного чи іншого сп’яніння [...], а також за умови досягнення згоди таких водіїв щодо обставин скоєння дорожньо-транспортної пригоди, такі водії мають право без залучення відповідних підрозділів Національної поліції України спільно скласти [...] повідомлення про дорожньо-транспортну пригоду",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:kmu-229",
+      "point": "Типова навчальна програма № 229 (п. 1)",
+      "edition": "2022-07-24",
+      "url": "https://zakon.rada.gov.ua/laws/show/229-2010-%D0%BF",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Типова навчальна програма підготовки та перепідготовки водіїв транспортних засобів складається з типового навчального плану, типової тематичної програми і визначає мінімальну кількість навчальних годин, відведених для підготовки та перепідготовки водіїв транспортних засобів, з урахуванням відповідних категорій транспортних засобів.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:kmu-229",
+      "point": "Типова навчальна програма № 229 (п. 2)",
+      "edition": "2022-07-24",
+      "url": "https://zakon.rada.gov.ua/laws/show/229-2010-%D0%BF",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "У разі потреби заклад може збільшувати кількість навчальних годин та зміст тем відповідних навчальних розділів теоретичного або практичного модулів.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:kmu-229",
+      "point": "Типова навчальна програма № 229 (додаток 2)",
+      "edition": "2022-07-24",
+      "url": "https://zakon.rada.gov.ua/laws/show/229-2010-%D0%BF",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Керування транспортним засобом на майданчику [...] Рух заднім ходом з використанням різних способів стеження за дорогою (через заднє або бокове вікно, відкриті двері кабіни, за допомогою дзеркал заднього виду). [...] Керування транспортним засобом у темну пору доби. [...] * Кількість навчальних годин, відведених для проведення заняття з практичного керування транспортними засобами категорії В в темну пору доби.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:moz-441",
+      "point": "наказ МОЗ № 441 (реанімація, п. 3)",
+      "edition": "2022-03-09",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0356-22",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "1) перед наданням допомоги переконатися у відсутності небезпеки [...]; 5) якщо дорослий дихає нормально, при відсутності свідомості слід перевести його у стабільне бокове положення [...]; 6) якщо дихання відсутнє: а) здійснити виклик екстреної медичної допомоги [...]; б) виконати 30 натискань на середину грудної клітки глибиною не менше 5 см (не більше 6 см), з частотою 100 натискань (не більше 120) за хвилину; виконати 2 вдихи [...]; 8) припинити проведення серцево-легеневої реанімації [...] при появі у дорослого явних ознак життя; [...] виникненні загрози життю рятівнику та/або дорослому; неможливості проведення [...] внаслідок значного фізичного виснаження.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:moz-441",
+      "point": "наказ МОЗ № 441 (кровотеча, п. 3)",
+      "edition": "2022-03-09",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0356-22",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Ознаками масивної зовнішньої кровотечі є будь-що з нижченаведеного: 1) швидке, інтенсивне витікання крові з рани; 2) пульсуючий характер кровотечі (кров б’є фонтаном); 3) пляма крові біля постраждалого, яка швидко збільшується",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:moz-441",
+      "point": "наказ МОЗ № 441 (кровотеча, п. 4)",
+      "edition": "2022-03-09",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0356-22",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "4) при кровотечі з рани кінцівки та з можливістю її чіткої візуалізації: а) здійснити максимально можливий тиск на рану руками; б) накласти пов’язку, що тисне та оцінити її ефективність; [...] г) якщо кровотеча не зупинилась, накласти кровоспинний джгут: кровоспинний джгут [...] слід накладати на відстані 5-7 см вище рани; [...] якщо кровотеча не зупинилась, слід збільшити тиск кровоспинного джгута та/або накласти ще один кровоспинний джгут вище першого джгута [...]; 5) при кровотечі з рани кінцівки без можливості її чіткої візуалізації: а) накласти кровоспинний джгут максимально високо на кінцівку; [...] 6) при кровотечі з рани яка локалізована в пахвових, пахвинних ділянках, сідниць та основи шиї: а) здійснити максимально можливий тиск на рану",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:moz-441",
+      "point": "наказ МОЗ № 441 (інсульт, п. 3)",
+      "edition": "2022-03-09",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0356-22",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Ознаки гострого мозкового інсульту: 1) раптова зміна виразу обличчя, порушення його симетрії; 2) раптова слабкість та/або оніміння в руці чи нозі з одного боку; 3) раптове порушення мовлення / розуміння простих команд/запитань",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:moz-441",
+      "point": "наказ МОЗ № 441 (травма грудної клітки, п. 4)",
+      "edition": "2022-03-09",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0356-22",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "4) надати постраждалому максимально зручного для нього положення; [...] 6) якщо в рані грудної клітки знаходиться сторонній предмет, його слід залишити на місці та за можливості надійно зафіксувати.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:moz-441",
+      "point": "наказ МОЗ № 441 (проникна травма живота, п. 4)",
+      "edition": "2022-03-09",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0356-22",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "якщо в рані знаходиться фіксований сторонній предмет, не слід його виймати, необхідно надійно зафіксувати в рані. [...] 6) забезпечити постійний нагляд за постраждалим до приїзду бригади екстреної (швидкої) медичної допомоги",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:moz-441",
+      "point": "наказ МОЗ № 441 (тупа травма живота, п. 3)",
+      "edition": "2022-03-09",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0356-22",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Ознаки тупої травми органів черевної порожнини: 1) наявність забоїв та гематоми передньої та/або бокової стінки живота; 2) ознаки внутрішньої кровотечі [...]; 3) біль в ділянці живота",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:moz-441",
+      "point": "наказ МОЗ № 441 (хребет, п. 4)",
+      "edition": "2022-03-09",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0356-22",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Травму хребта слід підозрювати за таких обставин: 1) падіння з висоти; 2) стрибки у воду; 3) сильний удар по тулубу; 4) дорожньо-транспортні пригоди",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:moz-441",
+      "point": "наказ МОЗ № 441 (травма голови, п. 5)",
+      "edition": "2022-03-09",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0356-22",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "4) обмежити рухи постраждалого в області шийного відділу хребта [...]; 7) за наявності ран в області голови: накласти марлеву пов’язку та зафіксувати без створення надмірного тиску; не проводити пальпацію рани; не здійснювати тиск в рані; не використовувати антисептиків при обробці ран",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:moz-441",
+      "point": "наказ МОЗ № 441 (переломи, п. 2)",
+      "edition": "2022-03-09",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0356-22",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "відкритий перелом - часткове або повне порушення цілісності кістки з одночасним пошкодженням шкірних покровів у проєкції перелому; закритий перелом - часткове або повне порушення цілісності кістки без пошкодження шкірних покривів у проєкції перелому",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:moz-441",
+      "point": "наказ МОЗ № 441 (переломи, п. 3)",
+      "edition": "2022-03-09",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0356-22",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Ознаки відкритого перелому кісток кінцівки: 1) наявність рани в місці перелому; 2) кровотеча з рани; 3) біль в області рани; [...] 8) наявність уламків кістки в рані.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:moz-441",
+      "point": "наказ МОЗ № 441 (переломи, п. 5)",
+      "edition": "2022-03-09",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0356-22",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "в) накласти стерильну, чисту пов’язку на рану; г) допомогти постраждалому прийняти зручне положення (таке, яке завдає найменше болю); ґ) іммобілізувати (знерухомити) пошкоджену кінцівку за допомогою стандартного обладнання (шин) чи підручних засобів: здійснювати іммобілізацію тільки за умови проходження відповідного навчання",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:moz-441",
+      "point": "наказ МОЗ № 441 (шок, п. 4)",
+      "edition": "2022-03-09",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0356-22",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Причинами виникнення шоку можуть бути: 1) масивна зовнішня кровотеча; 2) внутрішня кровотеча; 3) травми різного ґенезу; 5) анафілаксія; 4) серцевий напад тощо.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:moz-441",
+      "point": "наказ МОЗ № 441 (шок, п. 5)",
+      "edition": "2022-03-09",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0356-22",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "3) здійснити виклик екстреної медичної допомоги та дотримуватись вказівок диспетчера прийому виклику; 4) за можливості виявити та усунути причину виникнення шоку; 5) надати постраждалому протишокове положення",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:moz-441",
+      "point": "наказ МОЗ № 441 (отруєння, п. 5)",
+      "edition": "2022-03-09",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0356-22",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "7) при потраплянні отруйної речовини в очі та/або на шкіру промити уражену ділянку великою кількістю чистої води кімнатної температури, протягом щонайменше 15-20 хвилин.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:moz-441",
+      "point": "наказ МОЗ № 441 (опіки, п. 2)",
+      "edition": "2022-03-09",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0356-22",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "термін «термічний опік» вживається у такому значенні - це невідкладний стан, спричинений дією високих температур, в результаті чого виникає пошкодження шкіри та м’яких тканин.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:moz-441",
+      "point": "наказ МОЗ № 441 (опіки, п. 3)",
+      "edition": "2022-03-09",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0356-22",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "При наданні домедичної допомоги враховувати ступінь пошкодження шкіри та м’яких тканин",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:moz-441",
+      "point": "наказ МОЗ № 441 (опіки, п. 4)",
+      "edition": "2022-03-09",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0356-22",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "2) припинити дію високої температури на постраждалого [...]; 6) охолодити місце опіку шляхом промивання протягом щонайменше 20 хвилин водою кімнатної температури, якщо площа опіку не перевищує 20 % у дорослих або 10 % у дітей; 7) після охолодження накласти на місце опіку чисту, стерильну суху марлеву пов’язку. Пов’язка не повинна здійснювати тиск на м’які тканини; 8) за наявності міхурів не слід їх пошкоджувати. При випадковому пошкодженні міхурів накласти пов’язки, як описано вище",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:moz-441",
+      "point": "наказ МОЗ № 441 (травма, п. 3)",
+      "edition": "2022-03-09",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0356-22",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "1) перед наданням допомоги переконатися у відсутності небезпеки для себе, оточуючих, постраждалого та тільки за її відсутності перейти до наступного кроку; [...] 3) перейти до первинного огляду: а) якщо постраждалий у свідомості та у нього є ознаки зовнішньої масивної кровотечі, зупинити кровотечу [...]; б) якщо постраждалий без свідомості, відновити прохідність дихальних шляхів методом висування нижньої щелепи та визначити наявність дихання.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:unece-r121",
+      "point": "Правила ООН № 121 (таблиця 1)",
+      "edition": "2016-01-08",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/18/oj",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "2. Headlamp passing beams: Green. 3. Headlamp driving beams: Blue. 5. Direction indicator: Green. 6. Hazard warning signal: Red. 7. Front fog lamps: Green. 8. Rear fog lamp: Yellow. 9. Fuel level: Yellow. 10. Engine oil pressure: Red. 11. Engine coolant temperature: Red. 12. Electrical charging condition: Red. 21. Seat belt: Red. 25. Brake system malfunction. 26. Antilock brake system malfunction: Yellow. 28. Parking brake. 42a. Low tyre pressure: Yellow.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:unece-r121",
+      "point": "Правила ООН № 121 (таблиця 1, примітка 4)",
+      "edition": "2016-01-08",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/18/oj",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Not required when arrows of turn signal tell-tales that otherwise operate independently flash simultaneously as hazard warning tell-tale.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:unece-r121",
+      "point": "Правила ООН № 121 (таблиця 1, примітка 9)",
+      "edition": "2016-01-08",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/18/oj",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "If a single tell-tale is used to indicate more than one brake system condition, the brake system malfunction symbol must be used.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:uk-highway-code",
+      "point": "The Highway Code rule 91 (Велика Британія)",
+      "edition": "2026-12-23",
+      "url": "https://www.gov.uk/guidance/the-highway-code",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Driving when you are tired greatly increases your risk of collision. [...] avoid undertaking long journeys between midnight and 6 am, when natural alertness is at a minimum; [...] A minimum break of at least 15 minutes after every two hours of driving is recommended",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:uk-highway-code",
+      "point": "The Highway Code rule 95 (Велика Британія)",
+      "edition": "2026-12-23",
+      "url": "https://www.gov.uk/guidance/the-highway-code",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Alcohol will give a false sense of confidence; reduce co-ordination and slow down reactions; affect judgement of speed, distance and risk; reduce your driving ability, even if you’re below the legal limit",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:uk-highway-code",
+      "point": "The Highway Code rule 97 (Велика Британія)",
+      "edition": "2026-12-23",
+      "url": "https://www.gov.uk/guidance/the-highway-code",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "your mirrors and seat are adjusted correctly to ensure comfort, full control and maximum vision; head restraints are properly adjusted to reduce the risk of neck and spine injuries in the event of a collision.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:uk-highway-code",
+      "point": "The Highway Code rule 98 (Велика Британія)",
+      "edition": "2026-12-23",
+      "url": "https://www.gov.uk/guidance/the-highway-code",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "You should not tow a weight greater than that recommended by the manufacturer of your vehicle [...] you should be aware that your stopping distance may increase significantly when towing",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:uk-highway-code",
+      "point": "The Highway Code rule 101 (Велика Британія)",
+      "edition": "2026-12-23",
+      "url": "https://www.gov.uk/guidance/the-highway-code",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "A rear-facing baby seat MUST NOT be fitted into a seat protected by an active frontal airbag, as in a crash it can cause serious injury or death to the child.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:uk-highway-code",
+      "point": "The Highway Code rule 119 (Велика Британія)",
+      "edition": "2026-12-23",
+      "url": "https://www.gov.uk/guidance/the-highway-code",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Skidding is usually caused by the driver braking, accelerating or steering too harshly or driving too fast for the road conditions. If skidding occurs, remove the cause by releasing the brake pedal fully or easing off the accelerator.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:uk-highway-code",
+      "point": "The Highway Code rule 120 (Велика Британія)",
+      "edition": "2026-12-23",
+      "url": "https://www.gov.uk/guidance/the-highway-code",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "The ABS should ensure that steering control will be retained, but do not assume that a vehicle with ABS will stop in a shorter distance.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:uk-highway-code",
+      "point": "The Highway Code rule 121 (Велика Британія)",
+      "edition": "2026-12-23",
+      "url": "https://www.gov.uk/guidance/the-highway-code",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "If you have driven through deep water your brakes may be less effective. Test them at the first safe opportunity by pushing gently on the brake pedal to make sure that they work. If they are not fully effective, gently apply light pressure while driving slowly. This will help to dry them out.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:uk-highway-code",
+      "point": "The Highway Code rule 122 (Велика Британія)",
+      "edition": "2026-12-23",
+      "url": "https://www.gov.uk/guidance/the-highway-code",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Coasting. This term describes a vehicle travelling in neutral or with the clutch pressed down. [...] engine braking is eliminated; vehicle speed downhill will increase quickly; increased use of the footbrake can reduce its effectiveness; steering response will be affected, particularly on bends and corners",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:uk-highway-code",
+      "point": "The Highway Code rule 125 (Велика Британія)",
+      "edition": "2026-12-23",
+      "url": "https://www.gov.uk/guidance/the-highway-code",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "You should always reduce your speed when [...] driving at night as it is more difficult to see other road users.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:uk-highway-code",
+      "point": "The Highway Code rule 126 (Велика Британія)",
+      "edition": "2026-12-23",
+      "url": "https://www.gov.uk/guidance/the-highway-code",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "allow at least a two-second gap between you and the vehicle in front on high-speed roads and in tunnels [...]. The gap should be at least doubled on wet roads. Typical stopping distances (thinking + braking): 20 mph: 6 m + 6 m; 30 mph: 9 m + 14 m; 40 mph: 12 m + 24 m.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:uk-highway-code",
+      "point": "The Highway Code rule 147 (Велика Британія)",
+      "edition": "2026-12-23",
+      "url": "https://www.gov.uk/guidance/the-highway-code",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "do not allow yourself to become agitated or involved if someone is behaving badly on the road. This will only make the situation worse. [...] slow down and hold back if a road user pulls out into your path at a junction. Allow them to get clear.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:uk-highway-code",
+      "point": "The Highway Code rule 160 (Велика Британія)",
+      "edition": "2026-12-23",
+      "url": "https://www.gov.uk/guidance/the-highway-code",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "select a lower gear before you reach a long downhill slope. This will help to control your speed",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:uk-highway-code",
+      "point": "The Highway Code rule 161 (Велика Британія)",
+      "edition": "2026-12-23",
+      "url": "https://www.gov.uk/guidance/the-highway-code",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "use your mirrors frequently so that you always know what is behind and to each side of you; use them in good time before you signal or change direction or speed; be aware that mirrors do not cover all areas and there will be blind spots. You will need to look round and check.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:uk-highway-code",
+      "point": "The Highway Code rule 206 (Велика Британія)",
+      "edition": "2026-12-23",
+      "url": "https://www.gov.uk/guidance/the-highway-code",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Drive carefully and slowly when [...] driving past bus and tram stops; pedestrians may emerge suddenly into the road; passing parked vehicles",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:uk-highway-code",
+      "point": "The Highway Code rule 208 (Велика Британія)",
+      "edition": "2026-12-23",
+      "url": "https://www.gov.uk/guidance/the-highway-code",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Near schools. Drive slowly and be particularly aware of young cyclists and pedestrians.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:uk-highway-code",
+      "point": "The Highway Code rule 215 (Велика Британія)",
+      "edition": "2026-12-23",
+      "url": "https://www.gov.uk/guidance/the-highway-code",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Always pass wide and slowly. [...] Be patient, do not sound your horn or rev your engine.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:uk-highway-code",
+      "point": "The Highway Code rule 216 (Велика Британія)",
+      "edition": "2026-12-23",
+      "url": "https://www.gov.uk/guidance/the-highway-code",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Older drivers. Their reactions may be slower than other drivers.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:uk-highway-code",
+      "point": "The Highway Code rule 217 (Велика Британія)",
+      "edition": "2026-12-23",
+      "url": "https://www.gov.uk/guidance/the-highway-code",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Learners and inexperienced drivers. They may not be so skilful at anticipating and responding to events.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:uk-highway-code",
+      "point": "The Highway Code rule 221 (Велика Британія)",
+      "edition": "2026-12-23",
+      "url": "https://www.gov.uk/guidance/the-highway-code",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "If you are following a large vehicle, such as a bus or articulated lorry, be aware that the driver may not be able to see you in the mirrors.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:uk-highway-code",
+      "point": "The Highway Code rule 227 (Велика Британія)",
+      "edition": "2026-12-23",
+      "url": "https://www.gov.uk/guidance/the-highway-code",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "In wet weather, stopping distances will be at least double those required for stopping on dry roads. [...] if the steering becomes unresponsive, it probably means that water is preventing the tyres from gripping the road. Ease off the accelerator and slow down gradually; the rain and spray from vehicles may make it difficult to see and be seen",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:uk-highway-code",
+      "point": "The Highway Code rule 228 (Велика Британія)",
+      "edition": "2026-12-23",
+      "url": "https://www.gov.uk/guidance/the-highway-code",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Take an emergency kit of de-icer and ice scraper, torch, warm clothing and boots, first aid kit, jump leads and a shovel, together with a warm drink and emergency food in case you get stuck or your vehicle breaks down.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:uk-highway-code",
+      "point": "The Highway Code rule 229 (Велика Британія)",
+      "edition": "2026-12-23",
+      "url": "https://www.gov.uk/guidance/the-highway-code",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "you MUST be able to see, so clear all snow and ice from all your windows; you MUST ensure that lights are clean and number plates are clearly visible and legible; [...] remove all snow that might fall off into the path of other road users",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:uk-highway-code",
+      "point": "The Highway Code rule 231 (Велика Британія)",
+      "edition": "2026-12-23",
+      "url": "https://www.gov.uk/guidance/the-highway-code",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Avoid sudden actions as these could cause loss of control. You should [...] accelerate and brake very gently; drive particularly slowly on bends where loss of control is more likely. Brake progressively on the straight before you reach a bend. Having slowed down, steer smoothly round the bend, avoiding sudden actions",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:uk-highway-code",
+      "point": "The Highway Code rule 232 (Велика Британія)",
+      "edition": "2026-12-23",
+      "url": "https://www.gov.uk/guidance/the-highway-code",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "strong gusts can also blow a car, cyclist, motorcyclist or horse rider off course. This can happen on open stretches of road exposed to strong crosswinds, or when passing bridges or gaps in hedges.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:uk-highway-code",
+      "point": "The Highway Code rule 237 (Велика Британія)",
+      "edition": "2026-12-23",
+      "url": "https://www.gov.uk/guidance/the-highway-code",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Keep your vehicle well ventilated to avoid drowsiness.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:uk-highway-code",
+      "point": "The Highway Code annex 6 (Велика Британія)",
+      "edition": "2026-12-23",
+      "url": "https://www.gov.uk/guidance/the-highway-code",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Your brakes and steering will be adversely affected by under-inflated or over-inflated tyres.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:ca-dmv-handbook",
+      "point": "California Driver’s Handbook розділ 8 (США): Skids",
+      "edition": "2026-12-23",
+      "url": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/safe-driving/",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Avoid fast turns and quick stops. [...] If you start to skid, follow these steps: 1. Slowly remove your foot from the accelerator. 2. Do not use the brakes. [...] If your vehicle is not equipped with ABS and begins to skid, quickly pump your brakes until you are at a safe speed.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:ca-dmv-handbook",
+      "point": "California Driver’s Handbook розділ 8 (США): Darkness",
+      "edition": "2026-12-23",
+      "url": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/safe-driving/",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "If another vehicle’s lights are too bright: Do not look directly into the oncoming headlights. Look toward the right edge of your lane. [...] Do not react to the other driver by keeping your high-beam headlights on.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:ca-dmv-handbook",
+      "point": "California Driver’s Handbook розділ 8 (США): Fog",
+      "edition": "2026-12-23",
+      "url": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/safe-driving/",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Use your low-beam headlights. High-beam headlights will reflect back and cause glare. Never drive using only your parking or fog lights.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:ca-dmv-handbook",
+      "point": "California Driver’s Handbook розділ 8 (США): Slippery Roads",
+      "edition": "2026-12-23",
+      "url": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/safe-driving/",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Slow down at the first sign of rain, drizzle, or snow on the road. This is especially true if it has been dry and hot for some time, because oil and dust on the road’s surface have not been washed away.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:ca-dmv-handbook",
+      "point": "California Driver’s Handbook розділ 8 (США): Behind You",
+      "edition": "2026-12-23",
+      "url": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/safe-driving/",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Check traffic behind you often by using your rearview mirror, side mirrors, and turning your head when you: Change lanes. [...] Reduce your speed. [...] Pull up to and away from the curb.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:ca-dmv-handbook",
+      "point": "California Driver’s Handbook розділ 8 (США): Blind Spots",
+      "edition": "2026-12-23",
+      "url": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/safe-driving/",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "To check your blind spots, look over your right and left shoulders out of your side windows. [...] Check your blind spots before you: Change lanes. [...] Pull out from the curb.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:ca-dmv-handbook",
+      "point": "California Driver’s Handbook розділ 8 (США): Tailgating",
+      "edition": "2026-12-23",
+      "url": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/safe-driving/",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Create more space in front of your vehicle when: A tailgater is behind you. Maintain your course and speed. Then, when safe to do so, merge right to change into another lane and allow the tailgater to pass.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:on-mto-handbook",
+      "point": "MTO Driver’s Handbook (Онтаріо): speed adaptation",
+      "edition": "2026-12-23",
+      "url": "https://www.ontario.ca/document/print/book/80362",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "You may not realize how fast you are going because you are used to the high speed of the freeway. Losing your ability to judge your speed accurately is sometimes called speed adaptation or velocitization.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:on-mto-handbook",
+      "point": "MTO Driver’s Handbook (Онтаріо): Maintaining space",
+      "edition": "2026-12-23",
+      "url": "https://www.ontario.ca/document/print/book/80362",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "As a general rule, drive at the same speed as traffic around you without going over the speed limit.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:us-fueleconomy",
+      "point": "fueleconomy.gov (США)",
+      "edition": "2026-12-23",
+      "url": "https://www.fueleconomy.gov/feg/factors.shtml",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Aggressive driving (speeding, rapid acceleration and braking) can lower your gas mileage by roughly 15% to 30% at highway speeds and 10% to 40% in stop-and-go traffic. [...] Driving at higher speeds increases aerodynamic drag (wind resistance), reducing fuel economy. [...] Towing a trailer or carrying excessive weight decreases fuel economy. [...] Running electrical accessories (e.g., air conditioner) decreases fuel economy. [...] Improperly aligned or inflated tires can lower fuel economy by increasing rolling resistance.",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:fr-securite-routiere",
+      "point": "Sécurité routière 2006 (Франція)",
+      "edition": "2006-07-06",
+      "url": "https://www.securite-routiere.gouv.fr/sites/default/files/press-kits/3677-sric_dp_vitesse130_2006_07_06.pdf",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Plus on va vite, plus le champ de vision se rétrécit. [...] 100° à 40 km/h, 75° à 70 km/h, 45° à 100 km/h, 30° à 130 km/h",
+      "checkedBy": "agent"
+    },
+    {
+      "sourceId": "ua:src:kuap",
+      "point": "ст. 267 КУпАП",
+      "edition": "2026-11-15",
+      "url": "https://zakon.rada.gov.ua/laws/show/8073-10",
+      "checkedAt": "2026-12-23",
+      "checkedExcerpt": "Адміністративне затримання, особистий огляд, огляд речей і вилучення речей та документів, у тому числі посвідчення водія [...] може бути оскаржено заінтересованою особою у вищестоящий орган (вищестоящій посадовій особі) відносно органу (посадової особи), який застосував ці заходи, або до суду.",
       "checkedBy": "agent"
     }
   ]
