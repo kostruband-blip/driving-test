@@ -1,5 +1,8 @@
 import type { ContentBundle, Direction, ElementGroup, QuestionSet, Source, Topic } from "../domain/content/schema.ts";
 import type { LearnerExplanation, QuestionExplanation } from "../domain/content/explanation.ts";
+import type { RoadElement } from "../domain/content/road-element.ts";
+import type { QuestionLanguageVersion } from "../domain/content/review-layers.ts";
+import type { TopicSummary } from "../domain/content/topic-summary.ts";
 import type { QuestionNote } from "../domain/content/question-note.ts";
 import type { ExamProfile } from "../domain/exam/profile.ts";
 import { type Scope, categoryId } from "../domain/jurisdiction/schema.ts";
@@ -15,6 +18,14 @@ export interface ScopeContent {
   sources: Source[];
   /** Per topic id. The questions themselves are loaded one topic at a time. */
   questions: Record<string, QuestionSummary>;
+  /** Languages the questions can be read in besides their own. */
+  translations: string[];
+}
+
+/** A question in another language: a help for reading, never the official text. */
+export interface QuestionTranslation {
+  text: string;
+  options: string[];
 }
 
 export interface QuestionSummary {
@@ -34,7 +45,19 @@ export interface ContentRepository {
   /** Approved or published material, unless the repository was created for a build with drafts. */
   getQuestionExplanations(scope: Scope, questionIds: readonly string[]): Promise<Record<string, LearnerExplanation>>;
   getQuestionNotes(scope: Scope, questionIds: readonly string[]): Promise<Record<string, LearnerNote>>;
+  /** Published translations of the scope's questions into one language. */
+  getQuestionTranslations(scope: Scope, language: string, questionIds: readonly string[]): Promise<Record<string, QuestionTranslation>>;
+  getTopicSummary(scope: Scope, topicId: string): Promise<TopicSummary | null>;
+  /** Signs and markings in the order of their numbers. */
+  getRoadElements(jurisdictionId: string): Promise<RoadElement[]>;
   getSources(jurisdictionId: string): Promise<Source[]>;
+}
+
+/** Study texts besides the bank, by jurisdiction. */
+export interface StudyMaterial {
+  summaries?: readonly TopicSummary[];
+  elements?: readonly RoadElement[];
+  translations?: readonly QuestionLanguageVersion[];
 }
 
 const byOrder = <T extends { order: number }>(items: T[]) => [...items].sort((a, b) => a.order - b.order);
@@ -45,11 +68,13 @@ export function createContentRepository(
   notesByJurisdiction: Readonly<Record<string, readonly QuestionNote[]>> = {},
   /** For the private build that shows unreviewed texts with a label; never for the public site. */
   { includeDrafts = false }: { includeDrafts?: boolean } = {},
+  materialByJurisdiction: Readonly<Record<string, StudyMaterial>> = {},
 ): ContentRepository {
   const visible = (state: string) => state === "approved" || state === "published" || (includeDrafts && state !== "rejected");
   const bundleFor = (jurisdictionId: string) => bundles.find((b) => b.jurisdictionId === jurisdictionId);
   const setsFor = (scope: Scope) =>
     (bundleFor(scope.jurisdictionId)?.questionSets ?? []).filter((s) => s.categoryId === categoryId(scope));
+  const material = (jurisdictionId: string): StudyMaterial => materialByJurisdiction[jurisdictionId] ?? {};
   return {
     async getScopeContent(scope) {
       const bundle = bundleFor(scope.jurisdictionId);
@@ -70,6 +95,9 @@ export function createContentRepository(
         questions: Object.fromEntries(
           setsFor(scope).map((s) => [s.topicId, { count: s.questions.length, sourceId: s.sourceId }]),
         ),
+        translations: setsFor(scope).length > 0
+          ? [...new Set((material(scope.jurisdictionId).translations ?? []).filter((t) => visible(t.reviewState)).map((t) => t.language))]
+          : [],
       };
     },
     async getQuestions(scope, topicId) {
@@ -95,6 +123,19 @@ export function createContentRepository(
           .filter((note) => visible(note.state) && requested.has(note.questionId))
           .map(({ questionId, kind, state, text, references }) => [questionId, { kind, state, text, references }]),
       );
+    },
+    async getQuestionTranslations(scope, language, questionIds) {
+      const requested = new Set(questionIds);
+      const versions = (material(scope.jurisdictionId).translations ?? [])
+        .filter((t) => t.language === language && visible(t.reviewState) && requested.has(t.questionId))
+        .sort((a, b) => a.version - b.version);
+      return Object.fromEntries(versions.map((t) => [t.questionId, { text: t.translatedText, options: t.translatedOptions }]));
+    },
+    async getTopicSummary(scope, topicId) {
+      return (material(scope.jurisdictionId).summaries ?? []).find((summary) => summary.topicId === topicId && visible(summary.state)) ?? null;
+    },
+    async getRoadElements(jurisdictionId) {
+      return [...(material(jurisdictionId).elements ?? [])].sort((a, b) => a.code.localeCompare(b.code, "en", { numeric: true }));
     },
     async getSources(jurisdictionId) {
       return bundleFor(jurisdictionId)?.sources ?? [];

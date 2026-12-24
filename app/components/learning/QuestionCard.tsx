@@ -12,7 +12,9 @@ export function QuestionCard({
   optionsLabel,
   media,
   action,
+  translation,
   children,
+  after,
   footer,
 }: {
   /** Left out where the page already shows the number, as the exam does. */
@@ -27,7 +29,11 @@ export function QuestionCard({
   media?: ReactNode;
   /** A small control in the corner, such as the star. */
   action?: ReactNode;
+  /** The question in the language of the interface, and the button that shows it. */
+  translation?: ReactNode;
   children: ReactNode;
+  /** What follows the answer. It stands before the footer, so that moving on does not mean passing it by. */
+  after?: ReactNode;
   footer?: ReactNode;
 }) {
   return (
@@ -40,11 +46,13 @@ export function QuestionCard({
       <h2 className={styles.text} lang={textLang} ref={textRef} tabIndex={-1}>
         {text}
       </h2>
+      {translation}
       {media}
       <fieldset className={styles.options}>
         <legend className="visually-hidden">{optionsLabel}</legend>
         {children}
       </fieldset>
+      {after}
       {footer ? <div className="actions">{footer}</div> : null}
     </article>
   );

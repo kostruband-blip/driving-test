@@ -8,6 +8,7 @@ import type { CardDeck, CardRating } from "@/domain/learning/cards";
 import type { TrainingSession } from "@/domain/learning/training";
 import type { Activity } from "@/domain/progress/activity";
 import type { Favorites } from "@/domain/progress/favorites";
+import type { TopicRuns } from "@/domain/progress/topic-runs";
 import type { QuestionProgress } from "@/domain/progress/questions";
 import { type Scope, scopeKey } from "@/domain/jurisdiction/schema";
 import type { Preferences } from "@/domain/user/preferences";
@@ -24,6 +25,9 @@ interface AppState {
   savePreferences: (changes: Preferences) => void;
   recordTopicOpened: (scope: Scope, topicId: string) => void;
   recordQuestionAnswer: (scope: Scope, questionId: string, topicId: string, choice: number, correct: boolean) => Promise<void>;
+  /** One answer of a pass through a topic: counted in the progress and kept for the next visit. */
+  recordTopicAnswer: (scope: Scope, topicId: string, questionId: string, choice: number, correct: boolean) => Promise<void>;
+  restartTopic: (scope: Scope, topicId: string) => Promise<void>;
   /** Saves an exam; the answers of a finished one also count for the progress and the mistakes, once. */
   saveExamRun: (scope: Scope, run: ExamRun, answers: readonly GradedAnswer[]) => Promise<void>;
   saveTraining: (scope: Scope, session: TrainingSession) => Promise<void>;
@@ -93,6 +97,20 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     [change],
   );
 
+  const recordTopicAnswer = useCallback(
+    (scope: Scope, topicId: string, questionId: string, choice: number, correct: boolean) =>
+      change(async () => {
+        const now = new Date();
+        await repositories.questionProgress.recordAnswer(scope, questionId, topicId, choice, correct, now);
+        await repositories.topicRuns.answer(scope, topicId, questionId, choice, now);
+      }),
+    [change],
+  );
+  const restartTopic = useCallback(
+    (scope: Scope, topicId: string) => change(() => repositories.topicRuns.restart(scope, topicId)),
+    [change],
+  );
+
   const saveExamRun = useCallback(
     (scope: Scope, run: ExamRun, answers: readonly GradedAnswer[]) =>
       change(async () => {
@@ -135,7 +153,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   );
 
   const value = {
-    preferences, corrupted, savePreferences, recordTopicOpened, recordQuestionAnswer, saveExamRun, saveTraining,
+    preferences, corrupted, savePreferences, recordTopicOpened, recordQuestionAnswer, recordTopicAnswer, restartTopic, saveExamRun, saveTraining,
     toggleFavorite, rateCard, revision, clearData, exportBackup, restoreBackup,
   };
   return <AppStateContext value={value}>{children}</AppStateContext>;
@@ -165,10 +183,13 @@ function useSaved<T>(scope: Scope, load: (scope: Scope) => Promise<{ value: T }>
   return loaded?.key === scopeKey(scope) ? loaded.value : null;
 }
 
-const { questionProgress, activity, favorites, cards } = repositories;
+const { questionProgress, activity, favorites, cards, topicRuns, examRuns } = repositories;
+const loadExamHistory = async (scope: Scope) => ({ value: await examRuns.history(scope) });
 export const useQuestionProgress = (scope: Scope): QuestionProgress | null => useSaved(scope, questionProgress.load);
 export const useActivity = (scope: Scope): Activity | null => useSaved(scope, activity.load);
 export const useFavorites = (scope: Scope): Favorites | null => useSaved(scope, favorites.load);
+export const useTopicRuns = (scope: Scope): TopicRuns | null => useSaved(scope, topicRuns.load);
+export const useExamHistory = (scope: Scope): ExamRun[] | null => useSaved(scope, loadExamHistory);
 export const useCardDeck = (scope: Scope): CardDeck | null => useSaved(scope, cards.load);
 
 /** The study context for pages whose address has no country (profile, settings). */

@@ -1,6 +1,7 @@
 import { type Activity, activitySchema, emptyActivity, markTopicOpened } from "../domain/progress/activity.ts";
 import { type QuestionProgress, emptyQuestionProgress, questionProgressSchema, recordQuestionAttempt } from "../domain/progress/questions.ts";
 import { type Favorites, emptyFavorites, favoritesSchema, toggleFavorite } from "../domain/progress/favorites.ts";
+import { type TopicRuns, answerInTopic, emptyTopicRuns, restartTopic, topicRunsSchema } from "../domain/progress/topic-runs.ts";
 import { type CardDeck, type CardRating, cardDeckSchema, emptyCardDeck, rateCard } from "../domain/learning/cards.ts";
 import { type TrainingSession, trainingSessionSchema } from "../domain/learning/training.ts";
 import { type ExamSession, examSessionSchema, isActiveExam } from "../domain/exam/session.ts";
@@ -22,6 +23,7 @@ export const KEYS = {
   examHistory: (scope: Scope) => `${STORAGE_PREFIX}v1/exam-history/${scopeKey(scope)}`,
   favorites: (scope: Scope) => `${STORAGE_PREFIX}v1/favorites/${scopeKey(scope)}`,
   training: (scope: Scope) => `${STORAGE_PREFIX}v1/training/${scopeKey(scope)}`,
+  topicRuns: (scope: Scope) => `${STORAGE_PREFIX}v1/topic-runs/${scopeKey(scope)}`,
   cards: (scope: Scope) => `${STORAGE_PREFIX}v1/cards/${scopeKey(scope)}`,
 };
 
@@ -69,6 +71,12 @@ export interface TrainingRepository {
   save(scope: Scope, session: TrainingSession): Promise<void>;
 }
 
+export interface TopicRunRepository {
+  load(scope: Scope): Promise<ReadResult<TopicRuns>>;
+  answer(scope: Scope, topicId: string, questionId: string, choice: number, at: Date): Promise<void>;
+  restart(scope: Scope, topicId: string): Promise<void>;
+}
+
 export interface CardRepository {
   load(scope: Scope): Promise<ReadResult<CardDeck>>;
   rate(scope: Scope, questionId: string, topicId: string, rating: CardRating, at: Date): Promise<void>;
@@ -89,6 +97,7 @@ export interface UserRepositories {
   examRuns: ExamRunRepository;
   favorites: FavoritesRepository;
   training: TrainingRepository;
+  topicRuns: TopicRunRepository;
   cards: CardRepository;
   localData: LocalDataRepository;
 }
@@ -99,6 +108,7 @@ export function createUserRepositories(store: KeyValueStore): UserRepositories {
   const loadActivity = (scope: Scope) => readRecord(store, KEYS.activity(scope), activitySchema, 1, emptyActivity);
   const loadFavorites = (scope: Scope) => readRecord(store, KEYS.favorites(scope), favoritesSchema, 1, emptyFavorites);
   const loadCards = (scope: Scope) => readRecord(store, KEYS.cards(scope), cardDeckSchema, 1, emptyCardDeck);
+  const loadTopicRuns = (scope: Scope) => readRecord(store, KEYS.topicRuns(scope), topicRunsSchema, 1, emptyTopicRuns);
   return {
     preferences: {
       load: async () => readRecord(store, KEYS.preferences, preferencesSchema, 1, (): Preferences => ({})),
@@ -158,6 +168,12 @@ export function createUserRepositories(store: KeyValueStore): UserRepositories {
     training: {
       load: async (scope) => readRecord(store, KEYS.training(scope), trainingSessionSchema.nullable(), 1, () => null),
       save: async (scope, session) => writeRecord(store, KEYS.training(scope), 1, session),
+    },
+    topicRuns: {
+      load: async (scope) => loadTopicRuns(scope),
+      answer: async (scope, topicId, questionId, choice, at) =>
+        writeRecord(store, KEYS.topicRuns(scope), 1, answerInTopic(loadTopicRuns(scope).value, topicId, questionId, choice, at)),
+      restart: async (scope, topicId) => writeRecord(store, KEYS.topicRuns(scope), 1, restartTopic(loadTopicRuns(scope).value, topicId)),
     },
     cards: {
       load: async (scope) => loadCards(scope),

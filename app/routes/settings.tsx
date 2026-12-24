@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 
 import { type Backup, parseBackup } from "@/data/backup";
 
+import { OfflineCard } from "~/components/OfflineCard";
 import { CategorySelector, CountrySelector, JurisdictionSelector, LanguageSelector } from "~/components/shell/selectors";
 import { Button } from "~/components/ui/Button";
 import { Card } from "~/components/ui/Card";
@@ -80,6 +81,7 @@ export default function Settings() {
           <LanguageSelector current={current} variant="field" />
         </div>
       </Card>
+      <OfflineCard />
       <Card>
         <h2 className={styles.heading}>{t.settings.data}</h2>
         <p className="muted">{t.settings.dataText}</p>

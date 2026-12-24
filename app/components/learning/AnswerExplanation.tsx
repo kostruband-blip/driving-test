@@ -1,10 +1,10 @@
 import { TriangleAlert } from "lucide-react";
 
-import type { LearnerNote } from "@/data/content-repository";
-import type { LearnerExplanation } from "@/domain/content/explanation";
 import type { OfficialRef, Question } from "@/domain/content/schema";
+import { Button } from "~/components/ui/Button";
 import { ExternalLink } from "~/components/ui/ExternalLink";
 import { useI18n } from "~/i18n/context";
+import { useTopicTexts } from "~/state/question-bank";
 import styles from "./learning.module.css";
 
 /**
@@ -12,16 +12,19 @@ import styles from "./learning.module.css";
  * line that there is none yet, and then a note when that answer is inexact or the law has changed.
  * The answer for the exam comes first: the learner is graded by the official key.
  */
-export function AnswerExplanation({ question, chosen, explanation, note, officialRef, heading: Heading = "h3" }: {
+export function AnswerExplanation({ question, chosen, topicId, officialRef, heading: Heading = "h3" }: {
   question: Question;
   /** 1-based chosen option; nothing when the learner only looked at the answer. */
   chosen?: number;
-  explanation?: LearnerExplanation;
-  note?: LearnerNote;
+  /** The texts are kept in one file per topic. */
+  topicId: string;
   officialRef?: OfficialRef;
   heading?: "h3" | "h4";
 }) {
   const { locale, t } = useI18n();
+  const { value: texts, failed, retry } = useTopicTexts(topicId);
+  const explanation = texts?.explanations[question.id];
+  const note = texts?.notes[question.id];
   const id = `explanation-${question.id}`;
   const reasonOf = (option: number) => explanation?.optionReasons.find((item) => item.option === option)?.reason[locale];
   const others = explanation?.optionReasons.filter((item) => item.option !== chosen && item.option !== question.answer) ?? [];
@@ -33,7 +36,12 @@ export function AnswerExplanation({ question, chosen, explanation, note, officia
     <>
       <section className={styles.explanation} aria-labelledby={id}>
         <Heading id={id}>{t.quiz.explanationTitle}</Heading>
-        {explanation ? (
+        {failed ? (
+          <div role="alert" className="stack-s">
+            <p>{t.quiz.explanationFailed}</p>
+            <div className="actions"><Button variant="secondary" onClick={retry}>{t.bank.retry}</Button></div>
+          </div>
+        ) : texts === null ? <p className="muted">{t.common.loading}</p> : explanation ? (
           <>
             {explanation.state === "published" ? <p className={styles.draft}>{t.quiz.publishedLabel}</p> : null}
             {explanation.state === "published" || explanation.state === "approved" ? null : draft}

@@ -74,7 +74,8 @@ export const languageVersionSchema = z.object({
   version: z.number().int().positive(),
   translatedAt: isoDateSchema,
   translator: z.string().min(1),
-  reviewState: z.enum(["draft", "review_pending", "approved", "rejected"]),
+  /** `published`: shown by a decision of the project owner; it does not claim a translator's or specialist's review. */
+  reviewState: z.enum(["draft", "review_pending", "published", "approved", "rejected"]),
   translatedText: z.string().min(1),
   translatedOptions: z.array(z.string().min(1)).min(2).max(5),
   sourceIds: z.array(z.string()).min(1),

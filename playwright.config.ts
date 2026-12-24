@@ -18,6 +18,8 @@ export default defineConfig({
   use: {
     baseURL: "http://localhost:4173",
     locale: "uk-UA",
+    // The worker would answer instead of the network that the tests watch; offline.spec.ts allows it.
+    serviceWorkers: "block",
     trace: "retain-on-failure",
     // Colours are measured by the accessibility checks: a button caught halfway through its fade fails them.
     contextOptions: { reducedMotion: "reduce" },

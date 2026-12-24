@@ -98,7 +98,7 @@ export default function Exam() {
 
   const start = async () => {
     if (!bank || !profile) return;
-    const pool = flattenQuestionSets(bank.sets, scope.jurisdictionId, scope.categoryCode);
+    const pool = flattenQuestionSets(bank.sets, scope.jurisdictionId, scope.categoryCode, content.topics);
     try {
       const next = createExamRun(pool, {
         id: crypto.randomUUID(),
@@ -108,6 +108,7 @@ export default function Exam() {
         timeLimitSec: profile.timeLimitSec,
         maxMistakes: profile.pass.kind === "maxMistakes" ? profile.pass.max : profile.questionCount - profile.pass.min,
         now: new Date(),
+        ...(profile.composition ? { composition: profile.composition.groups } : {}),
       });
       setPosition(0);
       setRemaining(remainingExamSeconds(next, new Date()));
@@ -166,7 +167,7 @@ export default function Exam() {
         <ShieldAlert size={22} aria-hidden />
         <p>{t.exam.lead}</p>
       </div>
-      <p className="muted">{t.exam.compositionUnverified}</p>
+      {profile?.composition?.mappingStatus === "unverified" ? <p className="muted">{t.exam.compositionUnverified}</p> : null}
       {profile?.status !== "published" ? (
         <p className={styles.verification}><Info size={18} aria-hidden />{t.exam.verified(formatDate(profile?.verifiedAt ?? "2026-12-22"))}</p>
       ) : null}

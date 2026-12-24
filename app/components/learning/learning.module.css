@@ -210,3 +210,30 @@
 .printedRight .verdict {
   color: var(--c-success);
 }
+.translated {
+  color: var(--c-text-muted);
+  font-size: var(--fs-s);
+}
+.translation {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-2);
+  margin-block: calc(-1 * var(--s-2));
+}
+.reportText {
+  width: 100%;
+  padding: var(--s-3);
+  border: 1px solid var(--c-border-strong);
+  border-radius: var(--r-m);
+  background: var(--c-surface);
+  font: inherit;
+  resize: vertical;
+}
+/* Inside the card of the question the text needs no second frame around it. */
+.question > :is(.explanation, .lawNote) {
+  max-width: none;
+}
+.question > .explanation {
+  background: var(--c-bg);
+}

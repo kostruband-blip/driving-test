@@ -1,12 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
 
-import type { LearnerNote } from "@/data/content-repository";
-import type { LearnerExplanation } from "@/domain/content/explanation";
+import type { QuestionTranslation } from "@/data/content-repository";
 import type { QuestionSet } from "@/domain/content/schema";
-import type { Scope } from "@/domain/jurisdiction/schema";
 import type { PoolItem } from "@/domain/learning/training";
-import { bankFile } from "@/domain/navigation/sections";
-import type { BankPayload } from "~/routes/bank";
+import { bankFile, textsFile, translationFile } from "@/domain/navigation/sections";
+import type { BankPayload, TextsPayload, TranslationPayload } from "~/routes/bank";
 import { useScope } from "./scope-context";
 
 export interface QuestionBank {
@@ -14,25 +12,22 @@ export interface QuestionBank {
   /** Every question in topic order. */
   pool: PoolItem[];
   byId: ReadonlyMap<string, PoolItem>;
-  explanations: Readonly<Record<string, LearnerExplanation>>;
-  notes: Readonly<Record<string, LearnerNote>>;
 }
 
-const toBank = ({ sets, explanations, notes }: BankPayload): QuestionBank => {
+const toBank = ({ sets }: BankPayload): QuestionBank => {
   const pool = sets.flatMap((set) => set.questions.map((question) => ({ question, topicId: set.topicId })));
-  return { sets, pool, byId: new Map(pool.map((item) => [item.question.id, item])), explanations, notes };
+  return { sets, pool, byId: new Map(pool.map((item) => [item.question.id, item])) };
 };
 
-const EMPTY = toBank({ sets: [], explanations: {}, notes: {} });
-const loaded = new Map<string, Promise<QuestionBank>>();
+const EMPTY = toBank({ sets: [] });
+const loaded = new Map<string, Promise<unknown>>();
 
-function loadBank(scope: Scope): Promise<QuestionBank> {
-  const file = bankFile(scope);
+function load<T, R>(file: string, read: (payload: T) => R): Promise<R> {
   const known = loaded.get(file);
-  if (known) return known;
+  if (known) return known as Promise<R>;
   const request = fetch(`${import.meta.env.BASE_URL}bank/${file}`).then(async (response) => {
-    if (!response.ok) throw new Error(`question bank: ${response.status}`);
-    return toBank((await response.json()) as BankPayload);
+    if (!response.ok) throw new Error(`${file}: ${response.status}`);
+    return read((await response.json()) as T);
   });
   loaded.set(file, request);
   // A lost connection must not be remembered as the answer.
@@ -40,30 +35,53 @@ function loadBank(scope: Scope): Promise<QuestionBank> {
   return request;
 }
 
-/** All questions of the current country and category, fetched once per visit. */
-export function useQuestionBank(): { bank: QuestionBank | null; failed: boolean; retry: () => void } {
-  const { scope, content } = useScope();
-  const { jurisdictionId, categoryCode } = scope;
-  const empty = Object.keys(content.questions).length === 0;
-  const [attempt, setAttempt] = useState(0);
-  const [state, setState] = useState<{ file: string; bank: QuestionBank | null; failed: boolean } | null>(null);
-  const file = bankFile(scope);
+interface Loaded<R> {
+  value: R | null;
+  failed: boolean;
+  retry: () => void;
+}
 
+/** One file of the bank, fetched once per visit; nothing while `file` is null. */
+function useBankFile<T, R>(file: string | null, read: (payload: T) => R): Loaded<R> {
+  const [attempt, setAttempt] = useState(0);
+  const [state, setState] = useState<{ file: string; value: R | null; failed: boolean } | null>(null);
   useEffect(() => {
-    if (empty) return;
+    if (file === null) return;
     let active = true;
-    const key = bankFile({ jurisdictionId, categoryCode });
-    loadBank({ jurisdictionId, categoryCode }).then(
-      (bank) => { if (active) setState({ file: key, bank, failed: false }); },
-      () => { if (active) setState({ file: key, bank: null, failed: true }); },
+    load(file, read).then(
+      (value) => { if (active) setState({ file, value, failed: false }); },
+      () => { if (active) setState({ file, value: null, failed: true }); },
     );
     return () => { active = false; };
-  }, [jurisdictionId, categoryCode, empty, attempt]);
-
+  }, [file, read, attempt]);
   const retry = useCallback(() => {
     setState(null);
     setAttempt((n) => n + 1);
   }, []);
-  const current = state?.file === file ? state : null;
-  return { bank: empty ? EMPTY : (current?.bank ?? null), failed: current?.failed ?? false, retry };
+  const current = state !== null && state.file === file ? state : null;
+  return { value: current?.value ?? null, failed: current?.failed ?? false, retry };
+}
+
+/** All questions of the current country and category. */
+export function useQuestionBank(): { bank: QuestionBank | null; failed: boolean; retry: () => void } {
+  const { scope, content } = useScope();
+  const empty = Object.keys(content.questions).length === 0;
+  const { value, failed, retry } = useBankFile(empty ? null : bankFile(scope), toBank);
+  return { bank: empty ? EMPTY : value, failed, retry };
+}
+
+const asIs = <T>(payload: T): T => payload;
+
+export type TopicTexts = Loaded<TextsPayload>;
+
+/** Explanations and notes of one topic. */
+export function useTopicTexts(topicId: string | undefined): TopicTexts {
+  const { scope } = useScope();
+  return useBankFile<TextsPayload, TextsPayload>(topicId ? textsFile(scope, topicId) : null, asIs);
+}
+
+/** Translations of one topic into `language`, fetched only once they are wanted. */
+export function useTopicTranslations(topicId: string | undefined, language: string, wanted: boolean): Loaded<Record<string, QuestionTranslation>> {
+  const { scope } = useScope();
+  return useBankFile<TranslationPayload, TranslationPayload>(wanted && topicId ? translationFile(scope, topicId, language) : null, asIs);
 }

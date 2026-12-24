@@ -23,6 +23,7 @@ export type TrainingConfig = z.infer<typeof trainingConfigSchema>;
 
 export const TRAINING_PRESETS = {
   random: { topicIds: [], source: "all", order: "random", count: 20 },
+  unseen: { topicIds: [], source: "unseen", order: "sequential", count: 20 },
   hard: { topicIds: [], source: "hard", order: "random", count: 20 },
   intensive: { topicIds: [], source: "all", order: "random", count: 100 },
   errors: { topicIds: [], source: "errors", order: "random", count: 20 },

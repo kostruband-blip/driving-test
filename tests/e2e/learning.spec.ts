@@ -88,12 +88,22 @@ test("a starred question appears in the favourites and can be trained", async ({
 });
 
 test("the published files carry notes and explanations for learners but no draft", async ({ page, request }) => {
-  const { explanations, notes } = (await (await request.get("/bank/ua-b.json")).json()) as Record<string, Record<string, { state: string }>>;
-  expect(Object.keys(explanations!)).toHaveLength(1762);
-  expect(Object.values(explanations!).filter((item) => item.state !== "published")).toEqual([]);
-  expect(Object.keys(notes!)).toHaveLength(30);
-  expect(Object.keys(notes!)).toEqual(expect.arrayContaining(["ua:q:36-8", "ua:q:37-25", "ua:q:47-3"]));
-  expect(Object.values(notes!).filter((item) => item.state !== "published")).toEqual([]);
+  const bankText = await (await request.get("/bank/ua-b.json")).text();
+  const { sets } = JSON.parse(bankText) as { sets: { topicId: string }[] };
+  // The questions are one light file; the texts about them wait in the files of their topics.
+  expect(bankText.length).toBeLessThan(1_000_000);
+  const explanations: Record<string, { state: string }> = {};
+  const notes: Record<string, { state: string }> = {};
+  for (const { topicId } of sets) {
+    const texts = (await (await request.get(`/bank/ua-b.${topicId.split(":").at(-1)}.json`)).json()) as { explanations: object; notes: object };
+    Object.assign(explanations, texts.explanations);
+    Object.assign(notes, texts.notes);
+  }
+  expect(Object.keys(explanations)).toHaveLength(1762);
+  expect(Object.values(explanations).filter((item) => item.state !== "published")).toEqual([]);
+  expect(Object.keys(notes)).toHaveLength(30);
+  expect(Object.keys(notes)).toEqual(expect.arrayContaining(["ua:q:36-8", "ua:q:37-25", "ua:q:47-3"]));
+  expect(Object.values(notes).filter((item) => item.state !== "published")).toEqual([]);
   // A note gives the key away, so it appears only after the answer.
   await visit(page, "/uk/ua/b/practice/topics/law#q-8");
   await expect(options(page).first()).toBeVisible();

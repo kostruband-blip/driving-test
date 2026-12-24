@@ -15,12 +15,8 @@ const previous = (page: Page) => page.getByRole("button", { name: "Попере�
 const question = (page: Page, text: string) => page.getByRole("heading", { level: 2, name: text, exact: true });
 
 test("a question without a published explanation says so", async ({ page }) => {
-  // Every question has one now, so the test takes them away from the file the cards read.
-  await page.route("**/bank/ua-b.json", async (route) => {
-    const response = await route.fetch();
-    const bank = (await response.json()) as object;
-    await route.fulfill({ response, json: { ...bank, explanations: {} } });
-  });
+  // Every question has one now, so the test takes them away from the files the cards read.
+  await page.route("**/bank/ua-b.*.json", (route) => route.fulfill({ json: { explanations: {}, notes: {} } }));
   await visit(page, "/uk/ua/b/learn/cards");
   await page.getByRole("button", { name: "Почати", exact: true }).click();
   await page.getByRole("button", { name: "Показати відповідь" }).click();
@@ -64,12 +60,23 @@ test("a question is graded at once and the next one follows", async ({ page }) =
   });
   expect(hidden).toBe(false);
 
-  // A reload keeps the place; answers are not saved and the page says so.
+  // A reload keeps the place and the answers.
   await page.reload({ waitUntil: "networkidle" });
   await expect(question(page, second!.text)).toBeVisible();
-  await expect(page.getByText("Ще немає відповідей")).toBeVisible();
+  await expect(page.getByText("Правильно: 0 з 1")).toBeVisible();
   await previous(page).click();
   await expect(question(page, first!.text)).toBeVisible();
+  await expect(wrong).toContainText("Ваша відповідь неправильна");
+
+  // Without a place in the address the topic opens at the first question that waits for an answer.
+  await visit(page, "/uk/ua/b/practice/topics/pdr-12");
+  await expect(question(page, second!.text)).toBeVisible();
+  await visit(page, "/uk/ua/b");
+  await page.getByRole("link", { name: /Продовжити: Швидкість руху/ }).click();
+  await expect(question(page, second!.text)).toBeVisible();
+  await page.getByRole("button", { name: "Почати спочатку" }).click();
+  await page.reload({ waitUntil: "networkidle" });
+  await expect(page.getByText("Ще немає відповідей")).toBeVisible();
 });
 
 test("a whole topic can be answered, revisited from the list and started again", async ({ page }) => {
@@ -112,6 +119,37 @@ test("answers persist locally and the error list clears only after two correct r
   await expect(page.getByText("У темі немає питань, які потребують повторення.")).toBeVisible();
   await visit(page, "/uk/ua/b/errors");
   await expect(page.getByText("Питань для повторення немає")).toBeVisible();
+});
+
+test("the explanation stands between the answer and the next question", async ({ page }) => {
+  await visit(page, "/uk/ua/b/practice/topics/pdr-12");
+  await options(page).first().click();
+  const explanation = (await page.getByRole("region", { name: "Пояснення відповіді" }).boundingBox())!;
+  const lastOption = (await options(page).last().boundingBox())!;
+  expect(explanation.y).toBeGreaterThan(lastOption.y);
+  expect((await next(page).boundingBox())!.y).toBeGreaterThan(explanation.y + explanation.height - 1);
+});
+
+test("explanations that did not load can be asked for again", async ({ page }) => {
+  await page.route("**/bank/ua-b.pdr-12.json", (route) => route.fulfill({ status: 200, contentType: "application/json", body: "{" }));
+  await visit(page, "/uk/ua/b/practice/topics/pdr-12");
+  await options(page).first().click();
+  await expect(page.getByRole("alert")).toContainText("Не вдалося завантажити пояснення.");
+  await page.unroute("**/bank/ua-b.pdr-12.json");
+  await page.getByRole("button", { name: "Спробувати ще раз" }).click();
+  await expect(page.getByRole("region", { name: "Пояснення відповіді" })).toContainText("Правильний варіант");
+});
+
+test("a mistake can be reported with the question already named", async ({ page }) => {
+  await visit(page, "/uk/ua/b/practice/topics/pdr-12");
+  await page.getByRole("button", { name: /Повідомити про помилку/ }).click();
+  const dialog = page.getByRole("dialog", { name: "Повідомити про помилку" });
+  await dialog.getByLabel("Що не так?").fill("Опечатка & питання");
+  const link = new URL((await dialog.getByRole("link", { name: /GitHub/ }).getAttribute("href"))!);
+  expect(link.origin + link.pathname).toBe("https://github.com/kostruband-blip/driving-test/issues/new");
+  expect(link.searchParams.get("title")).toContain(questionsOf("pdr-12")[0]!.id);
+  expect(link.searchParams.get("body")).toContain("Опечатка & питання");
+  await expectAccessible(page);
 });
 
 test("pictures load and a narrow screen never scrolls sideways", async ({ page }) => {

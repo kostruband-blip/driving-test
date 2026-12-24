@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import { slugOf } from "@/domain/content/common";
 import { recentTopics } from "@/domain/progress/activity";
 import { isQuestionMastered } from "@/domain/progress/questions";
+import { ReadinessCard } from "~/components/learning/StudyPlan";
 import { ButtonLink } from "~/components/ui/Button";
 import { Card } from "~/components/ui/Card";
 import { PageHeader } from "~/components/ui/PageHeader";
@@ -34,19 +35,12 @@ export default function Progress() {
   const masteredQuestions = records.filter(isQuestionMastered).length;
   const reviewQuestions = records.filter((record) => record.incorrectAttempts > 0 && !isQuestionMastered(record)).length;
   const masteredByTopic = new Map<string, number>();
-  const reviewByTopic = new Map<string, number>();
   for (const record of records) {
     if (isQuestionMastered(record)) masteredByTopic.set(record.topicId, (masteredByTopic.get(record.topicId) ?? 0) + 1);
-    if (record.incorrectAttempts > 0 && !isQuestionMastered(record)) reviewByTopic.set(record.topicId, (reviewByTopic.get(record.topicId) ?? 0) + 1);
   }
   const masteredTopics = Object.entries(content.questions).filter(([topicId, questionSet]) =>
     masteredByTopic.get(topicId) === questionSet.count,
   ).length;
-  const weakTopics = [...reviewByTopic.entries()]
-    .map(([topicId, count]) => ({ topic: byId.get(topicId), count }))
-    .filter((item): item is { topic: NonNullable<typeof item.topic>; count: number } => Boolean(item.topic))
-    .sort((a, b) => b.count - a.count || a.topic.order - b.topic.order)
-    .slice(0, 5);
 
   return (
     <div className="stack">
@@ -55,6 +49,7 @@ export default function Progress() {
         lead={`${t.progress.lead} ${jurisdiction.countryName[locale]} · ${t.context.categoryName(category.code)}.`}
         crumbs={[home, { label: t.progress.title }]}
       />
+      <ReadinessCard />
       {activity === null || questionProgress === null ? (
         <LoadingState label={t.common.loading} />
       ) : recent.length === 0 ? (
@@ -96,14 +91,6 @@ export default function Progress() {
             <p>{t.progress.attempts(attempts)} · {t.progress.accuracy(correct, attempts)}</p>
             <p>{t.progress.mastered(masteredQuestions)} · {t.progress.reviewQueue(reviewQuestions)}</p>
             <p>{t.progress.masteredTopics(masteredTopics, content.topics.length)}</p>
-            {weakTopics.length > 0 ? (
-              <section aria-labelledby="weak-topics-title">
-                <h3 id="weak-topics-title">{t.progress.reviewWeakest}</h3>
-                <ul>
-                  {weakTopics.map(({ topic, count }) => <li key={topic.id}>{topic.title[locale]} — {t.errorsPage.reviewCount(count)}</li>)}
-                </ul>
-              </section>
-            ) : null}
             {reviewQuestions > 0 ? <ButtonLink variant="secondary" to={to("errors")}>{t.progress.toErrors}</ButtonLink> : null}
           </div>
         )}

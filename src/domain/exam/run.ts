@@ -2,7 +2,8 @@ import { z } from "zod";
 
 import { jurisdictionIdSchema } from "../content/common.ts";
 import { hasLinkedOptions } from "../content/linked-options.ts";
-import type { Question, QuestionSet } from "../content/schema.ts";
+import type { Question, QuestionSet, Topic } from "../content/schema.ts";
+import type { ExamGroup } from "./profile.ts";
 
 export const examRunItemSchema = z.object({
   questionId: z.string().min(1),
@@ -57,17 +58,24 @@ export const examRunSchema = z.object({
 
 export type ExamRun = z.infer<typeof examRunSchema>;
 export type ExamRunItem = z.infer<typeof examRunItemSchema>;
-export type ExamQuestionPool = readonly { question: Question; jurisdictionId: string; categoryCode: string }[];
+export type ExamQuestionPool = readonly { question: Question; jurisdictionId: string; categoryCode: string; group?: ExamGroup }[];
+export type ExamComposition = readonly { group: ExamGroup; count: number }[];
 
 export function createExamRun(
   pool: ExamQuestionPool,
-  args: { id: string; jurisdictionId: string; categoryCode: string; questionCount: number; timeLimitSec: number; maxMistakes: number; now: Date; random?: () => number },
+  args: { id: string; jurisdictionId: string; categoryCode: string; questionCount: number; timeLimitSec: number; maxMistakes: number; now: Date; random?: () => number; composition?: ExamComposition },
 ): ExamRun {
   if (args.jurisdictionId.length === 0) throw new Error("An exam requires a jurisdiction.");
   const eligible = pool.filter((entry) => entry.jurisdictionId === args.jurisdictionId && entry.categoryCode === args.categoryCode);
   if (eligible.length < args.questionCount) throw new Error(`Need ${args.questionCount} questions; only ${eligible.length} are eligible.`);
   const random = args.random ?? Math.random;
-  const selected = shuffle([...eligible], random).slice(0, args.questionCount);
+  const selected = args.composition
+    ? shuffle(args.composition.flatMap(({ group, count }) => {
+        const block = eligible.filter((entry) => entry.group === group);
+        if (block.length < count) throw new Error(`Need ${count} questions of block "${group}"; only ${block.length} are eligible.`);
+        return shuffle(block, random).slice(0, count);
+      }), random)
+    : shuffle([...eligible], random).slice(0, args.questionCount);
   const items = selected.map(({ question }) => {
     const printed = question.options.map((_, index) => index + 1);
     return { questionId: question.id, optionOrder: hasLinkedOptions(question) ? printed : shuffle(printed, random) };
@@ -141,6 +149,10 @@ export function shuffle<T>(values: T[], random: () => number): T[] {
   return values;
 }
 
-export function flattenQuestionSets(sets: readonly QuestionSet[], jurisdictionId: string, categoryCode: string): ExamQuestionPool {
-  return sets.flatMap((set) => set.questions.map((question) => ({ question, jurisdictionId, categoryCode })));
+export function flattenQuestionSets(sets: readonly QuestionSet[], jurisdictionId: string, categoryCode: string, topics: readonly Topic[] = []): ExamQuestionPool {
+  const groups = new Map(topics.map((topic) => [topic.id, topic.examGroup]));
+  return sets.flatMap((set) => {
+    const group = groups.get(set.topicId);
+    return set.questions.map((question) => ({ question, jurisdictionId, categoryCode, ...(group ? { group } : {}) }));
+  });
 }

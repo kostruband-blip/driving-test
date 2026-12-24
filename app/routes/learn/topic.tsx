@@ -2,8 +2,11 @@ import { ArrowLeft, ArrowRight, ListChecks, Target } from "lucide-react";
 import { useEffect } from "react";
 import { useParams } from "react-router";
 
+import { staticContent } from "@/data/static-content";
 import { slugOf } from "@/domain/content/common";
+import type { TopicSummary } from "@/domain/content/topic-summary";
 import { NotFound } from "~/components/NotFound";
+import { Quiz } from "~/components/learning/Quiz";
 import { TopicList } from "~/components/learning/TopicList";
 import { ButtonLink } from "~/components/ui/Button";
 import { Card } from "~/components/ui/Card";
@@ -11,10 +14,23 @@ import { ExternalLink } from "~/components/ui/ExternalLink";
 import { PageHeader } from "~/components/ui/PageHeader";
 import { useI18n } from "~/i18n/context";
 import { useAppState } from "~/state/app-state";
+import { findScope } from "~/state/scope";
 import { useScope, useScopeLinks } from "~/state/scope-context";
+import type { Route } from "./+types/topic";
 import styles from "./topic.module.css";
 
-export default function TopicPage() {
+/** Runs while the site is built: the summary of the topic and the few questions that go with it. */
+export async function loader({ params }: Route.LoaderArgs) {
+  const found = findScope(params.jurisdiction, params.category);
+  if (!found) return { summary: null, questions: [] };
+  const topicId = `${found.scope.jurisdictionId}:t:${params.topic}`;
+  const summary = await staticContent.getTopicSummary(found.scope, topicId);
+  const set = summary ? await staticContent.getQuestions(found.scope, topicId) : null;
+  const byId = new Map(set?.questions.map((question) => [question.id, question]));
+  return { summary, questions: summary?.questionIds.flatMap((id) => byId.get(id) ?? []) ?? [] };
+}
+
+export default function TopicPage({ loaderData: { summary, questions: checks } }: Route.ComponentProps) {
   const { locale, t } = useI18n();
   const { topic: slug } = useParams();
   const { scope, content, jurisdiction } = useScope();
@@ -24,7 +40,7 @@ export default function TopicPage() {
   const topic = content.topics[index];
   const topicId = topic?.id;
   const { jurisdictionId, categoryCode } = scope;
-  const { recordTopicOpened } = useAppState();
+  const { recordTopicOpened, recordQuestionAnswer } = useAppState();
 
   useEffect(() => {
     if (topicId) recordTopicOpened({ jurisdictionId, categoryCode }, topicId);
@@ -62,11 +78,43 @@ export default function TopicPage() {
         ]}
       />
 
-      <div className={styles.columns}>
-        <Card>
-          <h2 className={styles.heading}>{t.topic.explanationTitle}</h2>
-          <p className="muted">{t.topic.explanationEmpty}</p>
+      {summary ? (
+        <Card className={`stack-s ${styles.summary}`}>
+          <h2 className={styles.heading}>{t.topic.summaryTitle}</h2>
+          <p className="muted small">{t.quiz.publishedLabel}</p>
+          <p className={styles.essence}>{summary.essence[locale]}</p>
+          <h3>{t.topic.points}</h3>
+          <Claims claims={summary.points} />
+          {summary.traps.length > 0 ? (
+            <>
+              <h3>{t.topic.traps}</h3>
+              <Claims claims={summary.traps} />
+            </>
+          ) : null}
         </Card>
+      ) : null}
+      {checks.length > 0 ? (
+        <section aria-labelledby="check-title" className="stack-s">
+          <h2 id="check-title">{t.topic.checkTitle(checks.length)}</h2>
+          <Quiz
+            key={topic.id}
+            questions={checks}
+            language={jurisdiction.contentLanguage}
+            topicOf={() => topic}
+            finished={t.topic.checked}
+            note={t.topic.checkNote}
+            onAnswer={(questionId, choice, correct) => recordQuestionAnswer(scope, questionId, topic.id, choice, correct)}
+          />
+        </section>
+      ) : null}
+
+      <div className={styles.columns}>
+        {summary ? null : (
+          <Card>
+            <h2 className={styles.heading}>{t.topic.summaryTitle}</h2>
+            <p className="muted">{t.topic.summaryEmpty}</p>
+          </Card>
+        )}
         <Card>
           <h2 className={styles.heading}>{t.topic.sourceTitle}</h2>
           {topic.officialRef ? (
@@ -132,5 +180,25 @@ export default function TopicPage() {
         ) : null}
       </nav>
     </div>
+  );
+}
+
+function Claims({ claims }: { claims: TopicSummary["points"] }) {
+  const { locale, t } = useI18n();
+  return (
+    <ul className={styles.claims}>
+      {claims.map((claim) => (
+        <li key={claim.text.uk}>
+          {claim.text[locale]}{" "}
+          <span className="small">
+            {claim.references.map((reference) => (
+              <ExternalLink key={reference.point} href={reference.url} className={styles.norm}>
+                {reference.sourceId.includes(":pdr-") ? t.topic.norm(reference.point) : <span lang="uk">{reference.point}</span>}
+              </ExternalLink>
+            ))}
+          </span>
+        </li>
+      ))}
+    </ul>
   );
 }

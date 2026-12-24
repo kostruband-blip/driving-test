@@ -2,17 +2,18 @@ import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 
-import type { LearnerNote } from "@/data/content-repository";
-import type { LearnerExplanation } from "@/domain/content/explanation";
 import type { Question, Topic } from "@/domain/content/schema";
 import { Button } from "~/components/ui/Button";
 import { useI18n } from "~/i18n/context";
+import { useTopicTexts } from "~/state/question-bank";
 import { useHydrated } from "~/state/use-hydrated";
 import { AnswerExplanation } from "./AnswerExplanation";
 import { AnswerOption, type AnswerState } from "./AnswerOption";
 import { FavoriteButton } from "./FavoriteButton";
 import { QuestionCard } from "./QuestionCard";
 import { QuestionPictures, pictureUrl } from "./QuestionPictures";
+import { QuestionTranslation, useTranslation } from "./QuestionTranslation";
+import { ReportQuestion } from "./ReportQuestion";
 import styles from "./Quiz.module.css";
 
 /**
@@ -20,11 +21,9 @@ import styles from "./Quiz.module.css";
  * `onAnswer`; whether an unfinished pass comes back after a reload is up to the caller
  * (`initialAnswers`). The address ("#q-12") keeps the place.
  */
-export function Quiz({ questions, language, explanations = {}, notes = {}, topicOf, initialAnswers = {}, finished, note, onAnswer, onRestart }: {
+export function Quiz({ questions, language, topicOf, initialAnswers = {}, finished, note, onAnswer, onRestart }: {
   questions: readonly Question[];
   language: string;
-  explanations?: Readonly<Record<string, LearnerExplanation>>;
-  notes?: Readonly<Record<string, LearnerNote>>;
   topicOf: (question: Question) => Topic | undefined;
   initialAnswers?: Readonly<Record<string, number>>;
   /** Said when every question is answered. */
@@ -81,12 +80,18 @@ export function Quiz({ questions, language, explanations = {}, notes = {}, topic
     heading.current?.focus({ preventScroll: true });
   }, [position]);
 
+  // The texts are on their way before the answer, those of the next question too.
+  const topic = topicOf(question);
+  const following = questions[position + 1];
+  useTopicTexts(topic?.id);
+  useTopicTexts(following ? topicOf(following)?.id : undefined);
+  const translation = useTranslation(question, topic?.id);
+
   // The next pictures are fetched ahead, so that moving on does not wait for them.
   useEffect(() => {
     for (const image of questions[position + 1]?.images ?? []) new Image().src = pictureUrl(image);
   }, [questions, position]);
 
-  const topic = topicOf(question);
   const stateOf = (option: number): AnswerState => {
     if (!answered) return "idle";
     if (option === question.answer) return "correct";
@@ -109,8 +114,12 @@ export function Quiz({ questions, language, explanations = {}, notes = {}, topic
         textLang={language}
         textRef={heading}
         optionsLabel={t.quiz.options}
+        translation={<QuestionTranslation translation={translation} />}
         media={<QuestionPictures question={question} />}
         action={topic ? <FavoriteButton questionId={question.id} topicId={topic.id} /> : null}
+        after={answered && topic ? (
+          <AnswerExplanation question={question} chosen={chosen} topicId={topic.id} officialRef={topic.officialRef} />
+        ) : null}
         footer={
           <>
             <Button variant="secondary" disabled={position === 0} onClick={() => goTo(position - 1)}>
@@ -134,6 +143,7 @@ export function Quiz({ questions, language, explanations = {}, notes = {}, topic
             number={index + 1}
             label={label}
             lang={language}
+            translation={translation.shown?.options[index]}
             state={stateOf(index + 1)}
             stateLabel={labelOf(index + 1)}
             locked={answered}
@@ -141,10 +151,6 @@ export function Quiz({ questions, language, explanations = {}, notes = {}, topic
           />
         ))}
       </QuestionCard>
-
-      {answered ? (
-        <AnswerExplanation question={question} chosen={chosen} explanation={explanations[question.id]} note={notes[question.id]} officialRef={topic?.officialRef} />
-      ) : null}
 
       {/* Present before an answer, so that its text is announced when it appears. */}
       <p role="status" className="visually-hidden">
@@ -189,6 +195,7 @@ export function Quiz({ questions, language, explanations = {}, notes = {}, topic
           </ol>
         ) : null}
       </details>
+      <ReportQuestion question={question} />
       <p className="muted small">{note}</p>
     </div>
   );

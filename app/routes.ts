@@ -28,6 +28,7 @@ export default [
           route("topics/:topic", "routes/learn/topic.tsx"),
           route("directions/:direction", "routes/learn/direction.tsx"),
           route("signs", "routes/learn/signs.tsx"),
+          route("signs/trainer", "routes/learn/sign-trainer.tsx"),
           route("signs/:group", "routes/learn/sign-group.tsx"),
           route("markings", "routes/learn/markings.tsx"),
           route("cards", "routes/learn/cards.tsx"),

@@ -3,6 +3,7 @@ import { Link } from "react-router";
 
 import { slugOf } from "@/domain/content/common";
 import { recentTopics } from "@/domain/progress/activity";
+import { TodayPlan } from "~/components/learning/StudyPlan";
 import { ButtonLink } from "~/components/ui/Button";
 import { FeatureCard } from "~/components/ui/FeatureCard";
 import { APP_NAME } from "~/components/ui/PageHeader";
@@ -12,7 +13,7 @@ import { useI18n } from "~/i18n/context";
 import { directionIcon, directionSection } from "~/navigation/directions";
 import { featureById } from "~/navigation/features";
 import { globalPath } from "~/navigation/paths";
-import { useActivity } from "~/state/app-state";
+import { useActivity, useQuestionProgress } from "~/state/app-state";
 import { useScope, useScopeLinks } from "~/state/scope-context";
 import styles from "./home.module.css";
 
@@ -21,6 +22,7 @@ export default function Home() {
   const { locale, t } = useI18n();
   const { to } = useScopeLinks();
   const activity = useActivity(scope);
+  const progress = useQuestionProgress(scope);
 
   const hasContent = content.topics.length > 0;
   const opened = activity ? recentTopics(activity).filter((id) => content.topics.some((topic) => topic.id === id)) : [];
@@ -65,6 +67,7 @@ export default function Home() {
 
       {hasContent ? (
         <>
+          <TodayPlan />
           <section aria-labelledby="quick-title">
             <div className="section-head">
               <h2 id="quick-title">{t.home.quickTitle}</h2>
@@ -142,7 +145,7 @@ export default function Home() {
                     to={to(`learn/topics/${slugOf(next.id)}`)}
                   />
                 ) : null}
-                <p className="muted small">{t.progress.answersEmpty}</p>
+                {progress && Object.keys(progress.questions).length === 0 ? <p className="muted small">{t.progress.answersEmpty}</p> : null}
               </div>
             )}
           </section>

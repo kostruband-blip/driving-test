@@ -99,8 +99,6 @@ export default function PracticeTraining() {
           key={session.id}
           questions={questions}
           language={jurisdiction.contentLanguage}
-          explanations={bank.explanations}
-          notes={bank.notes}
           topicOf={(question) => topics.get(bank.byId.get(question.id)?.topicId ?? "")}
           initialAnswers={session.answers}
           finished={t.training.finished}
