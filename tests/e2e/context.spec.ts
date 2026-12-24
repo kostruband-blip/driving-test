@@ -1,15 +1,10 @@
 import { KEYS } from "../../src/data/user-repositories";
-import { chooseCountry, expect, h1, isPhone, openSection, test, visit } from "./fixtures";
+import { chooseCountry, expect, h1, isPhone, openMenu, openSection, test, visit } from "./fixtures";
 
 test("a new language keeps the same page", async ({ page }) => {
   await visit(page, "/uk/ua/b/learn/topics/pdr-16");
-  if (isPhone(page)) {
-    await page.getByRole("button", { name: /Змінити країну/ }).click();
-    await page.getByRole("dialog").getByLabel("Мова інтерфейсу").selectOption("ru");
-  } else {
-    await page.getByRole("button", { name: /^Мова інтерфейсу/ }).click();
-    await page.getByRole("button", { name: "Русский" }).click();
-  }
+  await page.getByRole("button", { name: /Змінити країну/ }).click();
+  await page.getByRole("dialog").getByLabel("Мова інтерфейсу").selectOption("ru");
   await expect(page).toHaveURL(/\/ru\/ua\/b\/learn\/topics\/pdr-16\/?$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "ru");
   await expect(h1(page)).toHaveText("Проезд перекрёстков");
@@ -39,13 +34,13 @@ test("an unfinished exam asks before the country changes", async ({ page }) => {
   }, KEYS.currentExam({ jurisdictionId: "ua", categoryCode: "B" }));
   const warning = page.getByRole("dialog", { name: "Є незавершений іспит" });
 
-  await chooseCountry(page, "Україна", "Бразилія");
+  await chooseCountry(page, "Бразилія");
   await expect(warning).toBeVisible();
   await warning.getByRole("button", { name: "Залишитися" }).click();
   await expect(page).toHaveURL(/\/uk\/ua\/b\/learn\/?$/);
 
-  if (isPhone(page)) await page.getByRole("dialog").getByRole("button", { name: "Закрити" }).click();
-  await chooseCountry(page, "Україна", "Бразилія");
+  await page.getByRole("dialog").getByRole("button", { name: "Закрити" }).click();
+  await chooseCountry(page, "Бразилія");
   await warning.getByRole("button", { name: "Перейти" }).click();
   await expect(page).toHaveURL(/\/uk\/br\/b\/learn\/?$/);
 });
@@ -55,9 +50,9 @@ test("progress is kept apart for each country and can be erased", async ({ page 
   await openSection(page, "Мій прогрес");
   await expect(page.getByRole("main").getByText("1 з 41")).toBeVisible();
 
-  await chooseCountry(page, "Україна", "Бразилія");
+  await chooseCountry(page, "Бразилія");
   await expect(page.getByRole("heading", { name: "Ви ще не відкривали тем" })).toBeVisible();
-  await chooseCountry(page, "Бразилія", "Україна");
+  await chooseCountry(page, "Україна");
   await expect(page.getByRole("main").getByText("1 з 41")).toBeVisible();
 
   await openSection(page, "Налаштування");
@@ -69,31 +64,32 @@ test("progress is kept apart for each country and can be erased", async ({ page 
 });
 
 test("the navigation shows real progress and follows it", async ({ page }) => {
-  test.skip(isPhone(page), "the phone shows it inside More");
   await visit(page, "/uk/ua/b");
-  const progress = page.getByRole("navigation", { name: "Основна навігація" }).getByRole("link", { name: /^Мій прогрес/ });
+  const progress = page.getByRole("dialog", { name: "Меню" }).getByRole("link", { name: /^Мій прогрес/ });
+  await openMenu(page);
   await expect(progress).toHaveAccessibleName("Мій прогрес . Відкрито тем: 0 з 41");
+  await page.keyboard.press("Escape");
   await openSection(page, "Навчання");
   await page.getByRole("main").getByRole("link", { name: /^Теми/ }).click();
   await page.getByRole("main").getByRole("link", { name: /Загальні положення/ }).click();
+  await expect(page).toHaveURL(/pdr-1\/?$/);
+  await openMenu(page);
   await expect(progress).toHaveAccessibleName("Мій прогрес . Відкрито тем: 1 з 41");
 });
 
 test("the current section is marked", async ({ page }) => {
   await visit(page, "/uk/ua/b/learn/signs/warning");
-  const nav = page.getByRole("navigation", { name: isPhone(page) ? "Нижня навігація" : "Основна навігація" });
-  if (isPhone(page)) await expect(nav.getByRole("button", { name: "Ще" })).toHaveClass(/moreActive/);
-  else await expect(nav.getByRole("link", { name: "Дорожні знаки" })).toHaveAttribute("aria-current", "true");
+  const menu = await openMenu(page);
+  await expect(menu.getByRole("link", { name: "Дорожні знаки" })).toHaveAttribute("aria-current", "true");
+  await page.keyboard.press("Escape");
+  await visit(page, "/uk/ua/b/progress");
+  const bar = page.getByRole("navigation", { name: isPhone(page) ? "Нижня навігація" : "Основна навігація" });
+  await expect(bar.getByRole("link")).toHaveText(["Головна", "Прогрес", "Налаштування", "Допомога"]);
+  await expect(bar.getByRole("link", { name: "Прогрес" })).toHaveAttribute("aria-current", "page");
 });
 
-test("the country, jurisdiction and category are always in sight", async ({ page }) => {
+test("the country is always in sight, and its button names the whole choice", async ({ page }) => {
   await visit(page, "/uk/ua/b/errors");
-  if (isPhone(page)) {
-    await expect(page.getByRole("button", { name: /Україна, Категорія B/ })).toContainText("UA · B");
-  } else {
-    const header = page.getByRole("banner");
-    await expect(header.getByRole("button", { name: "Країна навчання: Україна" })).toBeVisible();
-    await expect(header.getByText("Вся країна")).toBeVisible();
-    await expect(header.getByRole("button", { name: /^Категорія/ })).toContainText("Категорія B");
-  }
+  await expect(page.getByRole("banner").getByRole("button", { name: /^UA: .*Україна, Категорія B, Українська/ })).toHaveText("UA");
+  await expect(page.getByRole("banner").getByText("ПДР України")).toBeVisible();
 });

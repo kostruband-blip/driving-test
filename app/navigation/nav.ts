@@ -1,17 +1,19 @@
 import {
   BookOpen,
+  CalendarCheck,
   ChartColumn,
   CircleQuestionMark,
   CircleUser,
-  ClipboardCheck,
   GraduationCap,
   House,
   Layers,
   LayoutGrid,
+  ListChecks,
   type LucideIcon,
   RotateCcw,
   Route,
   Scale,
+  Search,
   Settings,
   Signpost,
   Star,
@@ -22,7 +24,7 @@ import type { Scope } from "@/domain/jurisdiction/schema";
 import type { Locale, Messages } from "~/i18n/index";
 import { type ContextSection, type GlobalSection, contextPath, globalPath, parsePath } from "./paths";
 
-export type NavId = Exclude<keyof Messages["nav"], "search" | "more" | "main" | "bottom" | "moreTitle" | "groups">;
+export type NavId = Exclude<keyof Messages["nav"], "menu" | "main" | "bottom" | "groups" | "short">;
 export type NavGroup = keyof Messages["nav"]["groups"];
 
 export type NavItem = { id: NavId; icon: LucideIcon; group: NavGroup } & (
@@ -33,25 +35,28 @@ export type NavItem = { id: NavId; icon: LucideIcon; group: NavGroup } & (
 const local = (id: NavId, icon: LucideIcon, group: NavGroup, section: ContextSection): NavItem => ({ id, icon, group, global: false, section });
 const global = (id: NavId, icon: LucideIcon, group: NavGroup, section: GlobalSection): NavItem => ({ id, icon, group, global: true, section });
 
-/** The single source for every navigation menu of the app. */
+/** The single source for every navigation menu of the app, in the order of the menu. */
 export const NAV_ITEMS: readonly NavItem[] = [
   local("home", House, "main", ""),
-  local("study", GraduationCap, "main", "study"),
-  local("tools", LayoutGrid, "main", "tools"),
+  local("cards", Layers, "main", "learn/cards"),
+  local("training", ListChecks, "main", "practice/training"),
+  local("exam", GraduationCap, "main", "exam"),
   local("learn", BookOpen, "learning", "learn"),
   local("rules", Scale, "learning", "learn/rules"),
   local("signs", Signpost, "learning", "learn/signs"),
-  local("cards", Layers, "learning", "learn/cards"),
   local("scenarios", Route, "learning", "scenarios"),
-  local("practice", Target, "training", "practice"),
-  local("exam", ClipboardCheck, "training", "exam"),
-  local("errors", RotateCcw, "training", "errors"),
-  local("progress", ChartColumn, "mine", "progress"),
+  local("practice", Target, "learning", "practice"),
+  local("study", CalendarCheck, "learning", "study"),
+  local("errors", RotateCcw, "mine", "errors"),
   local("favorites", Star, "mine", "favorites"),
+  local("progress", ChartColumn, "mine", "progress"),
   global("profile", CircleUser, "mine", "profile"),
+  local("search", Search, "system", "search"),
+  local("tools", LayoutGrid, "system", "tools"),
   global("settings", Settings, "system", "settings"),
   global("help", CircleQuestionMark, "system", "help"),
 ];
+export const NAV_GROUPS: readonly NavGroup[] = ["main", "learning", "mine", "system"];
 
 export const navItem = (id: NavId): NavItem => {
   const item = NAV_ITEMS.find((i) => i.id === id);
@@ -73,38 +78,18 @@ export function activeNav(pathname: string): NavId | null {
   const [first = "", second = ""] = path.section.split("/");
   if (first === "") return "home";
   if (first === "learn") return second === "rules" || second === "signs" || second === "cards" ? second : "learn";
+  if (first === "practice" && second === "training") return "training";
   if (first === "results") return "exam";
   return NAV_ITEMS.some((item) => item.id === first) ? (first as NavId) : null;
 }
 
-/** Phones: four destinations plus "More". */
-export const BOTTOM_ITEMS = ["home", "learn", "practice", "exam"] as const satisfies readonly NavId[];
-export type BottomSlot = (typeof BOTTOM_ITEMS)[number] | "more";
+/** Always in sight: at the bottom of a phone, in the header of a wider screen. Everything else is in the menu. */
+export const BOTTOM_ITEMS = ["home", "progress", "settings", "help"] as const satisfies readonly NavId[];
 
-export function bottomSlot(active: NavId | null): BottomSlot | null {
-  if (active === null) return null;
-  if (active === "home" || active === "study") return "home";
-  if (active === "learn" || active === "rules" || active === "cards") return "learn";
-  if (active === "practice" || active === "errors") return "practice";
-  if (active === "exam") return "exam";
-  return "more";
+const FOCUS_SECTIONS = ["learn/cards", "practice/training", "exam"];
+
+/** Pages where the learner answers questions: nothing but the question and its buttons. */
+export function isFocusPage(pathname: string): boolean {
+  const path = parsePath(pathname);
+  return path.kind === "context" && FOCUS_SECTIONS.includes(path.section);
 }
-
-/** Tablets: a narrow rail with the most used destinations plus "More". */
-export const RAIL_ITEMS = ["home", "learn", "signs", "practice", "exam", "progress"] as const satisfies readonly NavId[];
-
-/** Everything the phone's "More" panel offers beyond the bottom bar. */
-export const MORE_ITEMS = [
-  "study",
-  "tools",
-  "signs",
-  "scenarios",
-  "rules",
-  "cards",
-  "errors",
-  "progress",
-  "favorites",
-  "profile",
-  "settings",
-  "help",
-] as const satisfies readonly NavId[];

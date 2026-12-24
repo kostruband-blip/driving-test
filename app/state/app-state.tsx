@@ -32,6 +32,7 @@ interface AppState {
   /** Saves an exam; the answers of a finished one also count for the progress and the mistakes, once. */
   saveExamRun: (scope: Scope, run: ExamRun, answers: readonly GradedAnswer[]) => Promise<void>;
   saveTraining: (scope: Scope, session: TrainingSession) => Promise<void>;
+  saveCardSitting: (scope: Scope, session: TrainingSession) => Promise<void>;
   toggleFavorite: (scope: Scope, questionId: string, topicId: string) => Promise<void>;
   rateCard: (scope: Scope, questionId: string, topicId: string, rating: CardRating) => Promise<void>;
   /** Grows with every change of the saved data, so that views read it again. */
@@ -126,6 +127,10 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     (scope: Scope, session: TrainingSession) => enqueue(() => repositories.training.save(scope, session)),
     [enqueue],
   );
+  const saveCardSitting = useCallback(
+    (scope: Scope, session: TrainingSession) => enqueue(() => repositories.cardSitting.save(scope, session)),
+    [enqueue],
+  );
   const toggleFavorite = useCallback(
     (scope: Scope, questionId: string, topicId: string) =>
       change(() => repositories.favorites.toggle(scope, questionId, topicId, new Date())),
@@ -154,7 +159,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   );
 
   const value = {
-    preferences, corrupted, savePreferences, recordTopicOpened, recordQuestionAnswer, recordTopicAnswer, restartTopic, saveExamRun, saveTraining,
+    preferences, corrupted, savePreferences, recordTopicOpened, recordQuestionAnswer, recordTopicAnswer, restartTopic, saveExamRun, saveTraining, saveCardSitting,
     toggleFavorite, rateCard, revision, clearData, exportBackup, restoreBackup,
   };
   return <AppStateContext value={value}>{children}</AppStateContext>;

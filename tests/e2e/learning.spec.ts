@@ -20,8 +20,8 @@ const start = (page: Page) => page.getByRole("button", { name: "Почати т�
 
 test("a training is built from chosen topics, survives a reload and repeats the mistakes", async ({ page }) => {
   await visit(page, "/uk/ua/b/practice");
-  await page.getByRole("main").getByRole("link", { name: "Конструктор тренування" }).click();
-  await expect(h1(page)).toHaveText("Конструктор тренування");
+  await page.getByRole("main").getByRole("link", { name: "Конструктор тренування" }).first().click();
+  await expect(h1(page)).toHaveText("Своє тренування");
   await expect(page.getByText(`Підходить питань: ${bank.size}. У тренуванні буде: 20.`)).toBeVisible();
 
   // Nothing was missed yet: the start is closed and the page says why.
@@ -41,29 +41,33 @@ test("a training is built from chosen topics, survives a reload and repeats the 
   await expect(question(page, first!.text)).toBeVisible();
   await expect(page.getByText("Питання 1 з 10")).toBeVisible();
   await wrongOption(page, first!).click();
-  await expect(page.getByText("Правильно: 0 з 1")).toBeVisible();
+  await expect(page.getByText("Правильно: 0", { exact: true })).toBeVisible();
 
   // The next visit goes on where this one stopped.
   await visit(page, "/uk/ua/b/practice/training");
   await expect(question(page, second!.text)).toBeVisible();
-  await expect(page.getByText("Правильно: 0 з 1")).toBeVisible();
+  await expect(page.getByText("Правильно: 0", { exact: true })).toBeVisible();
   for (const [index, item] of questionsOf("pdr-12").slice(1, 10).entries()) {
     await expect(question(page, item.text)).toBeVisible();
     await rightOption(page, item).click();
     await expect(rightOption(page, item)).toContainText("Ваша відповідь правильна");
-    if (index < 8) await page.getByRole("button", { name: "Наступне" }).click();
+    await page.getByRole("button", { name: index < 8 ? "Наступне питання" : "Результат" }).click();
   }
-  await expect(page.getByText("Тренування завершено. Правильно: 9 з 10.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Тренування завершено" })).toBeFocused();
+  await expect(page.getByText("Правильних відповідей: 9 з 10")).toBeVisible();
+  await expectAccessible(page);
   await page.getByRole("button", { name: "Повторити неправильні (1)" }).click();
   await expect(question(page, first!.text)).toBeVisible();
   await expect(page.getByText("Питання 1 з 1", { exact: true })).toBeVisible();
 
-  // The mistake is now known to the builder, and a preset offers the unfinished training first.
+  // A training without answers gives way to the one that is asked for; one with answers does not.
+  await visit(page, "/uk/ua/b/practice/training?preset=random");
+  await expect(page.getByText("Питання 1 з 20")).toBeVisible();
+  await options(page).first().click();
   await visit(page, "/uk/ua/b/practice/training?preset=errors");
   await expect(page.getByRole("heading", { name: "Є незавершене тренування" })).toBeVisible();
-  await expect(page.getByText("Підходить питань: 1. У тренуванні буде: 1.")).toBeVisible();
   await page.getByRole("button", { name: "Продовжити" }).click();
-  await expect(question(page, first!.text)).toBeVisible();
+  await expect(page.getByText("Питання 2 з 20")).toBeVisible();
 });
 
 test("a starred question appears in the favourites and can be trained", async ({ page }) => {
@@ -78,9 +82,8 @@ test("a starred question appears in the favourites and can be trained", async ({
   await expect(question(page, first!.text)).toBeVisible();
   await expectAccessible(page);
   await page.getByRole("link", { name: "Тренувати обране" }).click();
-  await expect(page.getByText("Підходить питань: 1. У тренуванні буде: 1.")).toBeVisible();
-  await start(page).click();
   await expect(question(page, first!.text)).toBeVisible();
+  await expect(page.getByText("Питання 1 з 1", { exact: true })).toBeVisible();
 
   await visit(page, "/uk/ua/b/favorites");
   await page.getByRole("button", { name: "Прибрати питання з обраного" }).click();
@@ -147,46 +150,57 @@ test("a published explanation follows the answer and says that no specialist che
   await expectAccessible(page);
 });
 
-test("cards hide the answer, come back after a failure and wait after a success", async ({ page }) => {
+test("cards start at once, go on where they stopped and bring mistakes back", async ({ page }) => {
   await visit(page, "/uk/ua/b/learn/cards");
-  await expect(page.getByText("Час повторити: 0. Нових: 10.")).toBeVisible();
+  await expect(page.getByText("Картка 1 з 20")).toBeVisible();
+  await page.getByRole("button", { name: "Вибрати інші картки" }).click();
+  await expect(page.getByText("Час повторити: 0. Нових: 20.")).toBeVisible();
   await expectAccessible(page);
-  await page.getByLabel("Тема", { exact: true }).selectOption({ label: "Швидкість руху" });
+  await page.getByLabel("Тема", { exact: true }).selectOption({ label: "Європротокол" });
   await page.getByRole("button", { name: "Почати", exact: true }).click();
 
-  const cards = questionsOf("pdr-12").slice(0, 10);
-  await expect(question(page, cards[0]!.text)).toBeFocused();
-  await expect(page.getByText("Картка 1 з 10")).toBeVisible();
-  await expect(page.getByText("Правильна відповідь")).toBeHidden();
-  await page.getByRole("button", { name: "Показати відповідь" }).click();
-  await expect(page.getByRole("listitem").filter({ hasText: "Правильна відповідь" })).toContainText(cards[0]!.options[cards[0]!.answer - 1]!);
+  const cards = questionsOf("europrotocol").slice(0, 20);
+  const next = page.getByRole("button", { name: "Далі" });
+  const explanation = page.getByRole("region", { name: "Пояснення відповіді" });
+  await expect(page.getByText(`Картка 1 з ${cards.length}`)).toBeVisible();
+  await wrongOption(page, cards[0]!).click();
+  await expect(page.getByRole("status").filter({ hasText: "Неправильно." })).toBeVisible();
+  // The explanation comes when it is asked for, and into sight.
+  await expect(explanation).toHaveCount(0);
+  await page.getByRole("button", { name: "Пояснення" }).click();
+  await expect(explanation).toBeInViewport();
   await expectAccessible(page);
-  await page.getByRole("button", { name: "Не пам'ятаю" }).click();
+  await next.click();
+  await expect(question(page, cards[1]!.text)).toBeFocused();
+  await page.getByRole("button", { name: "Показати відповідь" }).click();
+  await expect(rightOption(page, cards[1]!)).toContainText("Правильна відповідь");
 
-  for (const card of [...cards.slice(1), cards[0]!]) {
-    await expect(question(page, card.text)).toBeFocused();
-    await page.getByRole("button", { name: "Показати відповідь" }).click();
-    await page.getByRole("button", { name: "Пам'ятаю", exact: true }).click();
+  await visit(page, "/uk/ua/b");
+  await expect(page.getByRole("link", { name: /^Картки/ })).toContainText(`Продовжити: 2 з ${cards.length}`);
+  await page.getByRole("link", { name: /^Картки/ }).click();
+  for (const card of cards.slice(2)) {
+    await expect(question(page, card.text)).toBeVisible();
+    await rightOption(page, card).click();
+    await page.getByRole("button", { name: /^(Далі|Результат)$/ }).click();
   }
-  await expect(page.getByRole("heading", { name: "Підхід завершено" })).toBeFocused();
-  await expect(page.getByText("Згадали: 10. Важко: 0. Не згадали: 1.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Картки пройдено" })).toBeFocused();
+  await expect(page.getByText(`Правильних відповідей: ${cards.length - 2} з ${cards.length}`)).toBeVisible();
+  await expectAccessible(page);
 
-  // Nothing is due today, and the statistics of answers did not change.
-  await page.getByRole("button", { name: "До вибору карток" }).click();
-  await expect(page.getByText("Час повторити: 0. Нових: 10.")).toBeVisible();
-  const { cards: deck } = await saved<{ cards: Record<string, { lapses: number }> }>(page, "cards");
-  expect(Object.keys(deck)).toHaveLength(10);
-  expect(deck[cards[0]!.id]!.lapses).toBe(1);
-  await visit(page, "/uk/ua/b/progress");
-  await expect(page.getByText("Ви ще не відповіли на питання.")).toBeVisible();
+  // An answer counts, an answer that was only read does not; the mistake is due at once.
+  const progress = await saved<{ questions: Record<string, unknown> }>(page, "question-progress");
+  expect(Object.keys(progress.questions)).toHaveLength(cards.length - 1);
+  await page.getByRole("button", { name: "Наступні картки" }).click();
+  await expect(page.getByText("Картка 1 з 20")).toBeVisible();
+  await expect(question(page, cards[0]!.text)).toBeVisible();
 });
 
 test("a finished exam can be reviewed, and its mistakes go to the error list once", async ({ page }) => {
   await visit(page, "/uk/ua/b/exam");
-  await page.getByRole("button", { name: "Почати тренувальну симуляцію" }).click();
+  await page.getByRole("button", { name: "Почати іспит" }).click();
   await expect(options(page).first()).toBeVisible();
   const run = await saved<{ items: { questionId: string; optionOrder: number[] }[] }>(page, "exam-run");
-  const next = page.getByRole("button", { name: "Наступне питання" });
+  const next = page.getByRole("button", { name: "Відповісти" });
 
   // One mistake, one right answer, the rest is left open.
   const [first, second] = run.items.map((item) => ({ ...item, question: bank.get(item.questionId)! }));
@@ -194,8 +208,9 @@ test("a finished exam can be reviewed, and its mistakes go to the error list onc
   await options(page).nth(wrong).click();
   await next.click();
   await options(page).nth(second!.optionOrder.indexOf(second!.question.answer)).click();
-  await page.getByRole("button", { name: "Завершити симуляцію" }).click();
-  await page.getByRole("button", { name: "Завершити попри пропущені питання" }).click();
+  await next.click();
+  await page.getByRole("button", { name: "Завершити іспит достроково" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Завершити іспит" }).click();
 
   await page.getByRole("link", { name: "Розібрати відповіді" }).click();
   await expect(h1(page)).toHaveText("Розбір спроби");
@@ -213,10 +228,10 @@ test("a finished exam can be reviewed, and its mistakes go to the error list onc
   await page.reload({ waitUntil: "networkidle" });
   await expect(h1(page)).toHaveText("Розбір спроби");
   await page.getByRole("link", { name: "Тренувати помилки" }).click();
-  await expect(page.getByText("Підходить питань: 1. У тренуванні буде: 1.")).toBeVisible();
-  // Opening the finished attempt again must not count its answers twice.
+  await expect(page.getByText("Питання 1 з 1", { exact: true })).toBeVisible();
+  // Opening the exam again must not count its answers twice.
   await visit(page, "/uk/ua/b/exam");
-  await expect(page.getByRole("link", { name: "Розібрати відповіді" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Почати іспит" })).toBeVisible();
   const progress = await saved<{ questions: Record<string, { attempts: number }> }>(page, "question-progress");
   expect(Object.values(progress.questions).map((record) => record.attempts)).toEqual([1, 1]);
 });
@@ -230,7 +245,7 @@ test("the progress moves to a file and back, and a foreign file changes nothing"
   const waiting = page.waitForEvent("download");
   await page.getByRole("button", { name: "Зберегти у файл" }).click();
   const download = await waiting;
-  expect(download.suggestedFilename()).toMatch(/^global-driving-test-\d{4}-\d{2}-\d{2}\.json$/);
+  expect(download.suggestedFilename()).toMatch(/^megacatalog-\d{4}-\d{2}-\d{2}\.json$/);
   const path = await download.path();
 
   await page.getByRole("button", { name: "Стерти локальні дані" }).click();
@@ -257,7 +272,7 @@ test.describe("without the question bank", () => {
     await expect(page.getByRole("alert")).toContainText("Не вдалося завантажити питання.");
     await page.unroute("**/bank/*.json");
     await page.getByRole("button", { name: "Спробувати ще раз" }).click();
-    await expect(start(page)).toBeEnabled();
+    await expect(page.getByText("Питання 1 з 20")).toBeVisible();
   });
 });
 

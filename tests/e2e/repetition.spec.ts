@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 
 import type { Question } from "../../src/domain/content/schema";
-import { expect, expectAccessible, h1, isPhone, rightOption, test, visit } from "./fixtures";
+import { expect, expectAccessible, h1, isPhone, openSection, rightOption, test, visit } from "./fixtures";
 
 const questionsOf = (topic: string) => (JSON.parse(readFileSync(`content/ua/questions/${topic}.json`, "utf8")) as { questions: Question[] }).questions;
 const answers = (page: Parameters<typeof visit>[0]) => page.getByRole("group", { name: "Варіанти відповіді" }).getByRole("button");
@@ -10,7 +10,7 @@ const answers = (page: Parameters<typeof visit>[0]) => page.getByRole("group", {
 test("a lesson mixes questions by itself and the next one takes the mistakes along", async ({ page }) => {
   await visit(page, "/uk/ua/b/study");
   await expect(page.getByText("У цьому занятті: повторення — 0, зі слабких тем — 0, нові — 20.")).toBeVisible();
-  const next = page.getByRole("button", { name: "Наступне", exact: true });
+  const next = page.getByRole("button", { name: "Наступне питання", exact: true });
   for (let round = 1; round <= 20; round += 1) {
     await expect(page.getByText(`Питання ${round} з 20`)).toBeVisible();
     await answers(page).first().click();
@@ -31,7 +31,7 @@ test("a lesson mixes questions by itself and the next one takes the mistakes alo
 
 test("the plan up to the exam names the number of new questions a day", async ({ page }) => {
   await page.clock.setFixedTime(new Date(2027, 0, 1, 12));
-  await visit(page, "/uk/ua/b");
+  await visit(page, "/uk/ua/b/progress");
   await page.getByLabel("Дата іспиту").fill("2027-02-01");
   await expect(page.getByText("До іспиту 31 день. Нових питань лишилося: 1762.")).toBeVisible();
   await expect(page.getByText("Нових питань на день: 63. Сьогодні вже: 0.")).toBeVisible();
@@ -79,7 +79,7 @@ test.describe("with motion", () => {
 
 test("search finds topics, signs and questions, and Back returns to the list", async ({ page }) => {
   await visit(page, "/uk/ua/b");
-  await page.getByRole("banner").getByRole("link", { name: "Пошук" }).click();
+  await openSection(page, "Пошук");
   await expect(h1(page)).toHaveText("Пошук");
   await page.getByRole("searchbox").fill("3.34");
   await expect(page.getByRole("link", { name: /^3\.34 / })).toBeVisible();
@@ -114,7 +114,7 @@ test("keys answer and go on, and can be switched off", async ({ page }) => {
   await page.getByRole("checkbox", { name: /Відповідати клавішами/ }).uncheck();
   await visit(page, "/uk/ua/b/practice/topics/pdr-12#q-2");
   await page.keyboard.press("1");
-  await expect(page.getByText("Правильно: 1 з 1")).toBeVisible();
+  await expect(page.getByText("Правильно: 1", { exact: true })).toBeVisible();
 });
 
 test("a picture opens large and closes back to the question", async ({ page }) => {
@@ -144,7 +144,7 @@ test("the dark theme is chosen in the settings and stays after a reload", async 
   await expect(page.getByRole("region", { name: "Пояснення відповіді" })).toBeVisible();
   await expectAccessible(page);
   await visit(page, "/uk/ua/b/exam");
-  await page.getByRole("button", { name: "Почати тренувальну симуляцію" }).click();
+  await page.getByRole("button", { name: "Почати іспит" }).click();
   await answers(page).first().click();
   await expectAccessible(page);
 });

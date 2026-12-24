@@ -5,7 +5,7 @@ import { useI18n } from "~/i18n/context";
 import { type NavItem, navHref } from "~/navigation/nav";
 import styles from "./NavigationItem.module.css";
 
-export type NavVariant = "sidebar" | "rail" | "bottom" | "tile";
+export type NavVariant = "top" | "bottom" | "tile";
 
 export function NavigationItem({
   item,
@@ -36,8 +36,8 @@ export function NavigationItem({
       onClick={onClick}
       prefetch="intent"
     >
-      <Icon size={variant === "sidebar" ? 20 : 22} aria-hidden />
-      <span className={styles.label}>{t.nav[item.id]}</span>
+      <Icon size={variant === "top" ? 20 : 24} aria-hidden />
+      <span className={styles.label}>{variant === "tile" ? t.nav[item.id] : t.nav.short[item.id as keyof typeof t.nav.short] ?? t.nav[item.id]}</span>
       {meta ? (
         <>
           <span className={styles.meta} aria-hidden>

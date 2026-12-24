@@ -4,99 +4,86 @@
   top: 0;
   display: flex;
   align-items: center;
-  gap: var(--s-3);
+  justify-content: space-between;
+  gap: var(--s-2);
   height: calc(var(--header-h) + env(safe-area-inset-top));
-  padding: env(safe-area-inset-top) max(var(--s-3), env(safe-area-inset-right)) 0 max(var(--s-3), env(safe-area-inset-left));
-  border-bottom: 1px solid var(--c-border);
+  padding: env(safe-area-inset-top) max(var(--s-3), env(safe-area-inset-right)) 0 max(var(--s-4), env(safe-area-inset-left));
   background: var(--c-surface);
+  box-shadow: 0 1px 0 var(--c-border);
+}
+.overlay {
+  /* The colour of the sky at the top of the picture. */
+  background: color-mix(in srgb, var(--c-browser-bar) 80%, transparent);
+  box-shadow: none;
+  backdrop-filter: blur(10px);
 }
 .logo {
   display: flex;
-  flex: none;
   align-items: center;
   gap: var(--s-2);
+  min-width: 0;
   min-height: var(--tap);
   color: var(--c-text);
   text-decoration: none;
 }
-.logoName {
+.links {
   display: none;
-}
-.section {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  font-weight: 700;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.spacer {
-  flex: 1;
+  gap: var(--s-1);
 }
 .tools {
   display: flex;
+  flex: none;
   align-items: center;
-  gap: var(--s-2);
-}
-.selectors {
-  display: none;
-  align-items: center;
-  gap: var(--s-2);
 }
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: var(--s-1);
+  gap: 6px;
   min-height: var(--tap);
-  padding: 0 var(--s-3);
+  margin-inline-end: var(--s-1);
+  padding: 0 10px;
   border: 1px solid var(--c-border);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-m);
   background: var(--c-surface);
-  font-size: var(--fs-s);
-  font-weight: 650;
-  white-space: nowrap;
+  font-weight: 600;
   cursor: pointer;
 }
-.chip:hover {
-  background: var(--c-surface-2);
-}
-.search {
+.icon {
   display: grid;
   place-items: center;
-  flex: none;
   width: var(--tap);
   height: var(--tap);
-  border-radius: var(--r-pill);
+  border: 0;
+  border-radius: var(--r-m);
+  background: transparent;
   color: var(--c-text);
+  cursor: pointer;
 }
-.search:hover {
+.homeButton {
+  color: var(--c-primary);
+}
+.chip:hover,
+.icon:hover {
   background: var(--c-surface-2);
 }
-.chipLanguage {
-  display: none;
-}
-
-@media (min-width: 420px) {
-  .chipLanguage {
-    display: inline;
+@media (max-width: 359.98px) {
+  /* Beside the home button there is no room for the name. */
+  .short > span:first-of-type {
+    display: none;
+  }
+  .chip svg:last-child {
+    display: none;
   }
 }
 @media (min-width: 768px) {
-  .logoName {
-    display: inline;
+  .bar {
+    padding-inline: max(var(--s-5), calc((100vw - var(--content-max)) / 2));
   }
-}
-@media (min-width: 1100px) {
-  .logo {
-    width: calc(var(--sidebar-w) - var(--s-3));
-  }
-  .section {
-    padding-left: var(--s-3);
-  }
-  .selectors {
+  .links {
     display: flex;
+    margin-inline-start: auto;
   }
-  .chip {
+  .homeButton {
     display: none;
   }
 }

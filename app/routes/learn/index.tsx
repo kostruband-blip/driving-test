@@ -1,16 +1,23 @@
-import { ArrowLeftRight, BookOpen, Layers, Route as RouteIcon, Scale, Signpost } from "lucide-react";
+import { ArrowLeftRight, ArrowRight, BookOpen, Layers, Route as RouteIcon, Scale, Signpost } from "lucide-react";
 
+import { recentTopics } from "@/domain/progress/activity";
+import { slugOf } from "@/domain/content/common";
 import { StatusBadge } from "~/components/ui/Badge";
+import { ButtonLink } from "~/components/ui/Button";
 import { FeatureCard } from "~/components/ui/FeatureCard";
 import { PageHeader } from "~/components/ui/PageHeader";
 import { EmptyState } from "~/components/ui/States";
 import { useI18n } from "~/i18n/context";
 import { directionIcon, directionSection } from "~/navigation/directions";
+import { useActivity } from "~/state/app-state";
 import { useScope, useScopeLinks } from "~/state/scope-context";
 
 export default function Learn() {
   const { locale, t } = useI18n();
-  const { content } = useScope();
+  const { scope, content } = useScope();
+  const activity = useActivity(scope);
+  const [latest] = activity ? recentTopics(activity) : [];
+  const last = content.topics.find((topic) => topic.id === latest);
   const { to, home } = useScopeLinks();
 
   const sections = [
@@ -31,6 +38,14 @@ export default function Learn() {
         </EmptyState>
       ) : (
         <>
+          {last ? (
+            <div className="actions">
+              <ButtonLink size="lg" to={to(`learn/topics/${slugOf(last.id)}`)}>
+                {t.learn.goOn(last.title[locale])}
+                <ArrowRight size={18} aria-hidden />
+              </ButtonLink>
+            </div>
+          ) : null}
           <ul className="grid">
             {sections.map(({ id, icon, section, status }) => (
               <li key={id}>
@@ -47,8 +62,8 @@ export default function Learn() {
           </ul>
           <section aria-labelledby="directions-title">
             <div className="section-head">
-              <h2 id="directions-title">{t.home.directionsTitle}</h2>
-              <p className="muted small">{t.home.directionsLead}</p>
+              <h2 id="directions-title">{t.learn.directionsTitle}</h2>
+              <p className="muted small">{t.learn.directionsLead}</p>
             </div>
             <ul className="grid grid-compact">
               {content.directions.map((direction) => (
@@ -56,7 +71,7 @@ export default function Learn() {
                   <FeatureCard
                     icon={directionIcon(direction)}
                     title={direction.title[locale]}
-                    description={t.home.topicsCount(direction.topicIds.length)}
+                    description={t.learn.topicsCount(direction.topicIds.length)}
                     to={to(directionSection(direction))}
                   />
                 </li>

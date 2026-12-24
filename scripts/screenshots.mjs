@@ -67,7 +67,7 @@ for (const [name, path] of [
   await save(desktop, name, { fullPage: true });
 }
 await go(desktop, `${SITE}/uk/ua/b`);
-await desktop.getByRole("button", { name: /^Країна навчання/ }).click();
+await desktop.getByRole("button", { name: /Змінити країну/ }).click();
 await save(desktop, "15-switch-country-desktop");
 
 const phone = await open(PHONE);
@@ -75,7 +75,7 @@ await go(phone, `${SITE}/uk/ua/b`);
 await save(phone, "13-home-phone");
 await study(phone);
 await go(phone, `${SITE}/uk/ua/b`);
-await phone.getByRole("button", { name: "Ще" }).click();
+await phone.getByRole("button", { name: "Меню" }).click();
 await save(phone, "14-menu-phone");
 await phone.keyboard.press("Escape");
 await phone.getByRole("button", { name: /Змінити країну/ }).click();

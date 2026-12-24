@@ -54,7 +54,7 @@ for (const width of WIDTHS) {
 
 test("the bottom bar never covers the end of a page", async ({ page }, info) => {
   test.skip(info.project.name !== "phone", "phone only");
-  for (const path of ["/uk/ua/b", "/uk/ua/b/learn/topics", "/uk/ua/b/exam", "/uk/settings"]) {
+  for (const path of ["/uk/ua/b", "/uk/ua/b/learn/topics", "/uk/ua/b/results", "/uk/settings"]) {
     await visit(page, path);
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     const lastLink = page.getByRole("contentinfo").getByRole("link").last();
@@ -64,13 +64,17 @@ test("the bottom bar never covers the end of a page", async ({ page }, info) => 
   }
 });
 
-test("tablets get a narrow rail instead of the sidebar", async ({ page }, info) => {
+test("the three ways to study fit the first screen of a phone and stand side by side on a tablet", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop", "viewport sizes are set by the test");
-  await page.setViewportSize({ width: 834, height: 1112 });
+  const mode = (name: string) => page.getByRole("main").getByRole("link", { name: new RegExp(`^${name}`) });
+  await page.setViewportSize({ width: 390, height: 844 });
   await visit(page, "/uk/ua/b");
-  const rail = page.getByRole("navigation", { name: "Основна навігація" });
-  await expect(rail.getByRole("link")).toHaveText([/Головна/, /Навчання/, /Дорожні знаки/, /Практика/, /Іспит/, /Мій прогрес/]);
-  await rail.getByRole("button", { name: "Ще" }).click();
-  await expect(page.getByRole("dialog", { name: "Усі розділи" })).toBeVisible();
+  for (const name of ["Картки", "Тренування", "Іспит", "Робота над помилками"]) await expect(mode(name)).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole("navigation", { name: "Нижня навігація" })).toBeVisible();
+
+  await page.setViewportSize({ width: 834, height: 1112 });
+  const [cards, exam] = [(await mode("Картки").boundingBox())!, (await mode("Іспит").boundingBox())!];
+  expect(cards.y).toBe(exam.y);
   await expect(page.getByRole("navigation", { name: "Нижня навігація" })).toBeHidden();
+  await expect(page.getByRole("navigation", { name: "Основна навігація" }).getByRole("link")).toHaveCount(4);
 });

@@ -11,14 +11,16 @@
 /* A small sign alone is narrower than the badge, which then stands beside it. */
 .badge {
   position: absolute;
-  right: var(--s-1);
-  bottom: var(--s-1);
+  /* Hangs over the corner, so that it hides as little of the picture as it can. */
+  right: -6px;
+  bottom: -10px;
   display: grid;
   place-items: center;
   width: 30px;
   height: 30px;
-  border-radius: var(--r-s);
-  background: rgb(13 20 38 / 70%);
+  border: 2px solid var(--c-surface);
+  border-radius: 50%;
+  background: #3a4560;
   color: #fff;
 }
 .trigger:has(> img[data-small]) {

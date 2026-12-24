@@ -1,4 +1,4 @@
-import { Globe, Languages, MapPin } from "lucide-react";
+import { Languages, MapPin } from "lucide-react";
 import { type ReactNode, useId } from "react";
 
 import { JURISDICTIONS } from "@/data/registry";
@@ -21,7 +21,6 @@ interface Choice {
 }
 
 function Selector({
-  variant,
   label,
   value,
   choices,
@@ -30,12 +29,12 @@ function Selector({
   triggerText,
   note,
 }: {
-  variant: SelectorVariant;
   label: string;
   value: string;
   choices: Choice[];
   onChange: (value: string) => void;
-  trigger: ReactNode;
+  /** What the compact form shows; without it the control is a full-width form field. */
+  trigger?: ReactNode;
   /** Short visible text of the trigger when the accessible name would not contain it (WCAG 2.5.3). */
   triggerText?: string;
   note?: string;
@@ -43,7 +42,7 @@ function Selector({
   const id = useId();
   const current = choices.find((c) => c.value === value);
 
-  if (variant === "field") {
+  if (!trigger) {
     return (
       <div className={styles.field}>
         <label htmlFor={id}>{label}</label>
@@ -91,7 +90,7 @@ function Selector({
 /** One entry per country; its jurisdictions are chosen with JurisdictionSelector. */
 const countries = JURISDICTIONS.filter((j, i) => JURISDICTIONS.findIndex((o) => o.countryCode === j.countryCode) === i);
 
-export function CountrySelector({ current, variant = "menu" }: { current: ScopeInfo; variant?: SelectorVariant }) {
+export function CountrySelector({ current }: { current: ScopeInfo }) {
   const { locale, t } = useI18n();
   const switchContext = useContextSwitch();
   const choose = (countryCode: string) => {
@@ -101,7 +100,6 @@ export function CountrySelector({ current, variant = "menu" }: { current: ScopeI
   };
   return (
     <Selector
-      variant={variant}
       label={t.context.country}
       value={current.jurisdiction.countryCode}
       choices={countries.map((j) => ({
@@ -110,17 +108,11 @@ export function CountrySelector({ current, variant = "menu" }: { current: ScopeI
         hint: j.status === "planned" ? t.context.preparing : undefined,
       }))}
       onChange={choose}
-      trigger={
-        <>
-          <Globe size={16} aria-hidden />
-          {current.jurisdiction.countryName[locale]}
-        </>
-      }
     />
   );
 }
 
-export function JurisdictionSelector({ current, variant = "menu" }: { current: ScopeInfo; variant?: SelectorVariant }) {
+export function JurisdictionSelector({ current }: { current: ScopeInfo }) {
   const { locale, t } = useI18n();
   const switchContext = useContextSwitch();
   const regions: Jurisdiction[] = JURISDICTIONS.filter((j) => j.countryCode === current.jurisdiction.countryCode);
@@ -128,12 +120,8 @@ export function JurisdictionSelector({ current, variant = "menu" }: { current: S
   // A single jurisdiction is a fact, not a choice: show it without a control.
   if (regions.length === 1) {
     return (
-      <p className={variant === "field" ? styles.staticField : styles.staticChip} title={t.context.singleJurisdiction}>
-        {variant === "field" ? (
-          <span className={styles.staticLabel}>{t.context.jurisdiction}</span>
-        ) : (
-          <span className="visually-hidden">{t.context.jurisdiction}: </span>
-        )}
+      <p className={styles.staticField} title={t.context.singleJurisdiction}>
+        <span className={styles.staticLabel}>{t.context.jurisdiction}</span>
         <MapPin size={16} aria-hidden />
         {current.jurisdiction.regionName[locale]}
       </p>
@@ -142,7 +130,6 @@ export function JurisdictionSelector({ current, variant = "menu" }: { current: S
 
   return (
     <Selector
-      variant={variant}
       label={t.context.jurisdiction}
       value={current.jurisdiction.id}
       choices={regions.map((j) => ({ value: j.id, label: j.regionName[locale] }))}
@@ -150,23 +137,16 @@ export function JurisdictionSelector({ current, variant = "menu" }: { current: S
         const jurisdiction = regions.find((j) => j.id === id);
         if (jurisdiction) switchContext(current.scope, { scope: scopeInJurisdiction(jurisdiction, current.scope.categoryCode) });
       }}
-      trigger={
-        <>
-          <MapPin size={16} aria-hidden />
-          {current.jurisdiction.regionName[locale]}
-        </>
-      }
     />
   );
 }
 
-export function CategorySelector({ current, variant = "menu" }: { current: ScopeInfo; variant?: SelectorVariant }) {
+export function CategorySelector({ current }: { current: ScopeInfo }) {
   const { locale, t } = useI18n();
   const switchContext = useContextSwitch();
   const categories = current.jurisdiction.categories;
   return (
     <Selector
-      variant={variant}
       label={t.context.category}
       value={current.category.code}
       note={categories.length === 1 ? t.context.moreCategories : undefined}
@@ -178,7 +158,6 @@ export function CategorySelector({ current, variant = "menu" }: { current: Scope
       onChange={(categoryCode) =>
         switchContext(current.scope, { scope: { jurisdictionId: current.jurisdiction.id, categoryCode } })
       }
-      trigger={<>{t.context.categoryName(current.category.code)}</>}
     />
   );
 }
@@ -188,7 +167,6 @@ export function LanguageSelector({ current, variant = "menu" }: { current: Scope
   const switchContext = useContextSwitch();
   return (
     <Selector
-      variant={variant}
       label={t.context.language}
       value={locale}
       choices={[
@@ -197,12 +175,12 @@ export function LanguageSelector({ current, variant = "menu" }: { current: Scope
       ]}
       onChange={(value) => switchContext(current.scope, { locale: value as Locale })}
       triggerText={t.languageShort}
-      trigger={
+      trigger={variant === "menu" ? (
         <>
           <Languages size={16} aria-hidden />
           {t.languageShort}
         </>
-      }
+      ) : undefined}
     />
   );
 }

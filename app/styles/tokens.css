@@ -1,22 +1,22 @@
 /* Design tokens. Colours carry meaning; meaning is never conveyed by colour alone. */
 :root {
   color-scheme: light;
-  --c-primary: #2346d6;
-  --c-primary-strong: #1a36a8;
-  --c-primary-soft: #e9eefd;
+  --c-primary: #0b5fe0;
+  --c-primary-strong: #084bb5;
+  --c-primary-soft: #e1eeff;
   --c-secondary: #0b6e66;
   --c-secondary-soft: #e2f3f0;
   --c-accent: #f2a900;
   --c-accent-soft: #fff4d6;
 
-  --c-bg: #f4f6fb;
+  --c-bg: #f0f6ff;
   --c-surface: #ffffff;
-  --c-surface-2: #eef1f8;
-  --c-border: #dce2ee;
-  --c-border-strong: #aab4c8;
+  --c-surface-2: #e9f1fd;
+  --c-border: #d3e1f5;
+  --c-border-strong: #a3b8d8;
 
-  --c-text: #121a2c;
-  --c-text-muted: #485266;
+  --c-text: #0a1744;
+  --c-text-muted: #44506f;
 
   --c-success: #166a2d;
   --c-success-soft: #e4f4e8;
@@ -27,15 +27,16 @@
   --c-disabled-bg: #e9ecf2;
   --c-disabled-text: #586074;
 
-  --c-exam: #14213d;
-  --c-focus: #2346d6;
+  --c-focus: #0b5fe0;
   /* Backgrounds under white text; the colours above are for text and lines. */
-  --c-primary-fill: #2346d6;
-  --c-primary-fill-strong: #1a36a8;
+  --c-primary-fill: #0b5fe0;
+  --c-primary-fill-strong: #084bb5;
   --c-error-fill: #ae2219;
-  --c-inverse: #121a2c;
-  --c-stage: radial-gradient(ellipse at 50% 15%, #f2f4f8 0%, #e1e5ee 68%, #d5dae5 100%);
-  --c-browser-bar: #2346d6;
+  --c-inverse: #0a1744;
+  /* The empty part of a progress bar, and the glow under text over a picture. */
+  --c-track: #d3e1f5;
+  --c-halo: #eaf4ff;
+  --c-browser-bar: #cfe6fd;
 
   --font: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
   --fs-xs: 0.75rem;
@@ -62,8 +63,6 @@
   --shadow-2: 0 16px 40px rgb(18 26 44 / 18%);
 
   --header-h: 64px;
-  --sidebar-w: 256px;
-  --rail-w: 92px;
   --bottom-h: 64px;
   --content-max: 1120px;
   --tap: 44px;
@@ -98,13 +97,13 @@
   --c-disabled-bg: #2a3348;
   --c-disabled-text: #a3adc2;
 
-  --c-exam: #1d2b4d;
   --c-focus: #a3b7ff;
-  --c-primary-fill: #3f5ee0;
-  --c-primary-fill-strong: #304dcb;
+  --c-primary-fill: #2b6be6;
+  --c-primary-fill-strong: #1f57c4;
   --c-error-fill: #c23a30;
   --c-inverse: #34415f;
-  --c-stage: radial-gradient(ellipse at 50% 15%, #2a3347 0%, #1c2434 68%, #151c2a 100%);
+  --c-track: #35415c;
+  --c-halo: #0f1522;
   --c-browser-bar: #182032;
 
   --shadow-1: 0 1px 2px rgb(0 0 0 / 35%);

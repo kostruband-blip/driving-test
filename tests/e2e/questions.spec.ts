@@ -10,7 +10,7 @@ const questionsOf = (topic: string) =>
   (JSON.parse(readFileSync(`content/ua/questions/${topic}.json`, "utf8")) as QuestionSet).questions;
 
 const options = (page: Page) => page.getByRole("group", { name: "Варіанти відповіді" }).getByRole("button");
-const next = (page: Page) => page.getByRole("button", { name: "Наступне" });
+const next = (page: Page) => page.getByRole("button", { name: "Наступне питання" });
 const previous = (page: Page) => page.getByRole("button", { name: "Попереднє" });
 const question = (page: Page, text: string) => page.getByRole("heading", { level: 2, name: text, exact: true });
 
@@ -18,8 +18,8 @@ test("a question without a published explanation says so", async ({ page }) => {
   // Every question has one now, so the test takes them away from the files the cards read.
   await page.route("**/bank/ua-b.*.json", (route) => route.fulfill({ json: { explanations: {}, notes: {} } }));
   await visit(page, "/uk/ua/b/learn/cards");
-  await page.getByRole("button", { name: "Почати", exact: true }).click();
   await page.getByRole("button", { name: "Показати відповідь" }).click();
+  await page.getByRole("button", { name: "Пояснення" }).click();
   await expect(page.getByText("Пояснення до цього питання ще не підготовлено.")).toBeVisible();
 });
 
@@ -44,12 +44,12 @@ test("a question is graded at once and the next one follows", async ({ page }) =
   await expect(right).toContainText("Правильна відповідь");
   await expect(page.getByRole("region", { name: "Пояснення відповіді" })).toContainText("Спеціаліст цей текст ще не перевірив.");
   await expect(page.getByRole("status").filter({ hasText: "Неправильно" })).toHaveText(
-    `Неправильно. Правильна відповідь — варіант ${shown.findIndex((text) => text.slice(1) === first!.options[first!.answer - 1]) + 1}.`,
+    `Неправильно. Правильна відповідь: ${shown.findIndex((text) => text.slice(1) === first!.options[first!.answer - 1]) + 1}`,
   );
   // The first answer counts: a second click changes nothing.
-  await right.click({ force: true });
+  await right.evaluate((node: HTMLElement) => node.click());
   await expect(wrong).toContainText("Ваша відповідь неправильна");
-  await expect(page.getByText("Правильно: 0 з 1")).toBeVisible();
+  await expect(page.getByText("Правильно: 0", { exact: true })).toBeVisible();
 
   await next(page).click();
   await expect(page).toHaveURL(/#q-2$/);
@@ -66,7 +66,7 @@ test("a question is graded at once and the next one follows", async ({ page }) =
   // A reload keeps the place and the answers.
   await page.reload({ waitUntil: "networkidle" });
   await expect(question(page, second!.text)).toBeVisible();
-  await expect(page.getByText("Правильно: 0 з 1")).toBeVisible();
+  await expect(page.getByText("Правильно: 0", { exact: true })).toBeVisible();
   await previous(page).click();
   await expect(question(page, first!.text)).toBeVisible();
   await expect(wrong).toContainText("Ваша відповідь неправильна");
@@ -74,12 +74,12 @@ test("a question is graded at once and the next one follows", async ({ page }) =
   // Without a place in the address the topic opens at the first question that waits for an answer.
   await visit(page, "/uk/ua/b/practice/topics/pdr-12");
   await expect(question(page, second!.text)).toBeVisible();
-  await visit(page, "/uk/ua/b");
+  await visit(page, "/uk/ua/b/progress");
   await page.getByRole("link", { name: /Продовжити: Швидкість руху/ }).click();
   await expect(question(page, second!.text)).toBeVisible();
   await page.getByRole("button", { name: "Почати спочатку" }).click();
   await page.reload({ waitUntil: "networkidle" });
-  await expect(page.getByText("Ще немає відповідей")).toBeVisible();
+  await expect(page.getByText("Оберіть відповідь")).toBeVisible();
 });
 
 test("a whole topic can be answered, revisited from the list and started again", async ({ page }) => {
@@ -92,6 +92,7 @@ test("a whole topic can be answered, revisited from the list and started again",
     if (index < set.length - 1) await next(page).click();
   }
   await expect(next(page)).toBeDisabled();
+  await expect(page.getByText(`Правильно: ${set.length}`, { exact: true })).toBeVisible();
   await expect(page.getByText(`Тему пройдено. Правильно: ${set.length} з ${set.length}.`)).toBeVisible();
 
   await page.getByText(`Усі питання (${set.length})`).click();
@@ -102,7 +103,7 @@ test("a whole topic can be answered, revisited from the list and started again",
 
   await page.getByRole("button", { name: "Почати спочатку" }).click();
   await expect(question(page, set[0]!.text)).toBeVisible();
-  await expect(page.getByText("Ще немає відповідей")).toBeVisible();
+  await expect(page.getByText("Оберіть відповідь")).toBeVisible();
 });
 
 test("a mistake comes back today and leaves the list after right answers on two days", async ({ page }) => {
@@ -129,13 +130,17 @@ test("a mistake comes back today and leaves the list after right answers on two 
   await expect(page.getByText("Питань для повторення немає")).toBeVisible();
 });
 
-test("the explanation stands between the answer and the next question", async ({ page }) => {
+test("the explanation stands under the answers, and the way on is always in sight", async ({ page }) => {
   await visit(page, "/uk/ua/b/practice/topics/pdr-12");
   await options(page).first().click();
   const explanation = (await page.getByRole("region", { name: "Пояснення відповіді" }).boundingBox())!;
   const lastOption = (await options(page).last().boundingBox())!;
   expect(explanation.y).toBeGreaterThan(lastOption.y);
-  expect((await next(page).boundingBox())!.y).toBeGreaterThan(explanation.y + explanation.height - 1);
+  await expect(next(page)).toBeInViewport({ ratio: 1 });
+  // The details wait until they are asked for.
+  await expect(page.getByText("Типова помилка:")).toBeHidden();
+  await page.getByText("Докладніше").click();
+  await expect(page.getByText("Типова помилка:")).toBeVisible();
 });
 
 test("explanations that did not load can be asked for again", async ({ page }) => {

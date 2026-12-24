@@ -34,7 +34,7 @@ export default function Settings() {
     const url = URL.createObjectURL(new Blob([JSON.stringify(backup)], { type: "application/json" }));
     const link = document.createElement("a");
     link.href = url;
-    link.download = `global-driving-test-${backup.exportedAt.slice(0, 10)}.json`;
+    link.download = `megacatalog-${backup.exportedAt.slice(0, 10)}.json`;
     link.click();
     // The browser needs the address for a moment after the click.
     window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
@@ -72,9 +72,9 @@ export default function Settings() {
       <Card id="study">
         <h2 className={styles.heading}>{t.settings.study}</h2>
         <div className={styles.fields}>
-          <CountrySelector current={current} variant="field" />
-          <JurisdictionSelector current={current} variant="field" />
-          <CategorySelector current={current} variant="field" />
+          <CountrySelector current={current} />
+          <JurisdictionSelector current={current} />
+          <CategorySelector current={current} />
         </div>
       </Card>
       <Card>

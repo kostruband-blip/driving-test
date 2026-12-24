@@ -57,14 +57,14 @@ test("the trainer asks ten signs, explains each and names the missed ones", asyn
     } else {
       await right.click();
     }
-    await page.getByRole("button", { name: round === 10 ? "До результату" : "Наступне" }).click();
+    await page.getByRole("button", { name: round === 10 ? "До результату" : "Наступне питання" }).click();
   }
   await expect(page.getByRole("heading", { name: "Правильно: 9 з 10" })).toBeFocused();
   await expect(page.getByRole("listitem").filter({ hasText: missed })).toBeVisible();
 });
 
 test("the plan for today follows what was answered", async ({ page }) => {
-  await visit(page, "/uk/ua/b");
+  await visit(page, "/uk/ua/b/progress");
   const plan = page.getByRole("region", { name: "Що вчити сьогодні" });
   await expect(plan.getByRole("link", { name: /Виправити помилки/ })).toHaveCount(0);
   await plan.getByRole("link", { name: "Вчитися" }).click();

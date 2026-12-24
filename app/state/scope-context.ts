@@ -23,7 +23,7 @@ export function useScope(): ScopeValue {
 export function useScopeLinks() {
   const { locale, t } = useI18n();
   const { scope } = useScope();
-  const to = (section: ContextSection | `learn/${string}` | `practice/topics/${string}` | `practice/training?${string}` | `search?${string}` | `results?${string}` | `practice#${string}` | `scenarios#${string}` = "") =>
+  const to = (section: ContextSection | `learn/${string}` | `practice/topics/${string}` | `practice/training?${string}` | `learn/cards?${string}` | `search?${string}` | `results?${string}` | `practice#${string}` | `scenarios#${string}` = "") =>
     contextPath(locale, scope, section);
   return { to, home: { label: t.nav.home, to: to() } };
 }

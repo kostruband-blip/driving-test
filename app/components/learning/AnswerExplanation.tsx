@@ -1,4 +1,4 @@
-import { TriangleAlert } from "lucide-react";
+import { Info, TriangleAlert } from "lucide-react";
 
 import { type OptionOrder, renumberOptions, shownNumber } from "@/domain/content/option-order";
 import type { OfficialRef, Question } from "@/domain/content/schema";
@@ -9,11 +9,10 @@ import { useTopicTexts } from "~/state/question-bank";
 import styles from "./learning.module.css";
 
 /**
- * Shown only once the question is answered: the explanation of the official answer, or an honest
- * line that there is none yet, and then a note when that answer is inexact or the law has changed.
- * The answer for the exam comes first: the learner is graded by the official key.
+ * Shown only once the question is answered: the point of the explanation, the rest of it for those
+ * who ask, and a note when the official answer is inexact or the law has changed.
  */
-export function AnswerExplanation({ question, chosen, order, topicId, officialRef, heading: Heading = "h3" }: {
+export function AnswerExplanation({ question, chosen, order, topicId, officialRef, heading: Heading = "h3", noteOnly }: {
   question: Question;
   /** 1-based chosen option; nothing when the learner only looked at the answer. */
   chosen?: number;
@@ -23,6 +22,8 @@ export function AnswerExplanation({ question, chosen, order, topicId, officialRe
   topicId: string;
   officialRef?: OfficialRef;
   heading?: "h3" | "h4";
+  /** The learner has not asked for the explanation. A note is shown all the same: it warns. */
+  noteOnly?: boolean;
 }) {
   const { locale, t } = useI18n();
   const { value: texts, failed, retry } = useTopicTexts(topicId);
@@ -43,42 +44,49 @@ export function AnswerExplanation({ question, chosen, order, topicId, officialRe
   const draft = <p className={styles.draft}>{t.quiz.draftLabel}</p>;
   return (
     <>
-      <section className={styles.explanation} aria-labelledby={id}>
-        <Heading id={id}>{t.quiz.explanationTitle}</Heading>
-        {failed ? (
-          <div role="alert" className="stack-s">
-            <p>{t.quiz.explanationFailed}</p>
-            <div className="actions"><Button variant="secondary" onClick={retry}>{t.bank.retry}</Button></div>
+      {noteOnly ? null : (
+        <section className={styles.explanation} aria-labelledby={id}>
+          <Info size={22} aria-hidden />
+          <div>
+            <Heading id={id} className="visually-hidden">{t.quiz.explanationTitle}</Heading>
+            {failed ? (
+              <div role="alert" className="stack-s">
+                <p>{t.quiz.explanationFailed}</p>
+                <div className="actions"><Button variant="secondary" onClick={retry}>{t.bank.retry}</Button></div>
+              </div>
+            ) : texts === null ? <p className="muted">{t.common.loading}</p> : explanation ? (
+              <>
+                <p>{say(explanation.shortConclusion)}</p>
+                {chosen !== undefined && chosen !== question.answer ? <p><strong>{t.quiz.selectedReason} ({shownNumber(chosen, order)}):</strong> {reasonOf(chosen)}</p> : null}
+                <details>
+                  <summary>{t.quiz.more}</summary>
+                  <p><strong>{keyLabel} ({shownNumber(question.answer, order)}):</strong> {reasonOf(question.answer)}</p>
+                  <p>{say(explanation.explanation)}</p>
+                  <p><strong>{t.quiz.commonMistake}:</strong> {say(explanation.commonMistake)}</p>
+                  <p><strong>{t.quiz.practicalExample}:</strong> {say(explanation.practicalExample)}</p>
+                  {others.length > 0 ? (
+                    <>
+                      <p><strong>{t.quiz.otherOptions}:</strong></p>
+                      <dl>
+                        {others.map((item) => (
+                          <div key={item.number}><dt>{item.number}.</dt><dd>{item.reason}</dd></div>
+                        ))}
+                      </dl>
+                    </>
+                  ) : null}
+                  <References references={explanation.references} />
+                </details>
+                {explanation.state === "published" ? <p className={styles.draft}>{t.quiz.publishedLabel}</p> : explanation.state === "approved" ? null : draft}
+              </>
+            ) : (
+              <p className="muted">
+                {t.quiz.explanationPending}{" "}
+                {officialRef ? <ExternalLink href={officialRef.url}>{t.quiz.explanationSource}: {officialRef.point}</ExternalLink> : null}
+              </p>
+            )}
           </div>
-        ) : texts === null ? <p className="muted">{t.common.loading}</p> : explanation ? (
-          <>
-            {explanation.state === "published" ? <p className={styles.draft}>{t.quiz.publishedLabel}</p> : null}
-            {explanation.state === "published" || explanation.state === "approved" ? null : draft}
-            <p><strong>{say(explanation.shortConclusion)}</strong></p>
-            {chosen !== undefined && chosen !== question.answer ? <p><strong>{t.quiz.selectedReason} ({shownNumber(chosen, order)}):</strong> {reasonOf(chosen)}</p> : null}
-            <p><strong>{keyLabel} ({shownNumber(question.answer, order)}):</strong> {reasonOf(question.answer)}</p>
-            <p>{say(explanation.explanation)}</p>
-            <p><strong>{t.quiz.commonMistake}:</strong> {say(explanation.commonMistake)}</p>
-            <p><strong>{t.quiz.practicalExample}:</strong> {say(explanation.practicalExample)}</p>
-            {others.length > 0 ? (
-              <details>
-                <summary>{t.quiz.otherOptions}</summary>
-                <dl>
-                  {others.map((item) => (
-                    <div key={item.number}><dt>{item.number}.</dt><dd>{item.reason}</dd></div>
-                  ))}
-                </dl>
-              </details>
-            ) : null}
-            <References references={explanation.references} />
-          </>
-        ) : (
-          <p className="muted">
-            {t.quiz.explanationPending}{" "}
-            {officialRef ? <ExternalLink href={officialRef.url}>{t.quiz.explanationSource}: {officialRef.point}</ExternalLink> : null}
-          </p>
-        )}
-      </section>
+        </section>
+      )}
       {note ? (
         <section className={styles.lawNote} aria-labelledby={`note-${question.id}`}>
           <Heading id={`note-${question.id}`}><TriangleAlert size={18} aria-hidden />{t.quiz.noteTitle[note.kind]}</Heading>

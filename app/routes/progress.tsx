@@ -6,7 +6,7 @@ import { recentTopics } from "@/domain/progress/activity";
 import { isMastered, openMistakes } from "@/domain/learning/cards";
 import { DayHistoryCard } from "~/components/learning/DayHistory";
 import { ExamPlanCard } from "~/components/learning/ExamPlanCard";
-import { ReadinessCard } from "~/components/learning/StudyPlan";
+import { ReadinessCard, TodayPlan } from "~/components/learning/StudyPlan";
 import { ButtonLink } from "~/components/ui/Button";
 import { Card } from "~/components/ui/Card";
 import { PageHeader } from "~/components/ui/PageHeader";
@@ -55,12 +55,26 @@ export default function Progress() {
         lead={`${t.progress.lead} ${jurisdiction.countryName[locale]} · ${t.context.categoryName(category.code)}.`}
         crumbs={[home, { label: t.progress.title }]}
       />
+      <Card>
+        <h2 className={styles.heading}>{t.progress.answers}</h2>
+        {attempts === 0 ? (
+          <p className="muted">{t.progress.answersEmpty}</p>
+        ) : (
+          <div className="stack-s">
+            <p>{t.progress.attempts(attempts)} · {t.progress.accuracy(correct, attempts)}</p>
+            <p>{t.progress.mastered(masteredQuestions)} · {t.progress.reviewQueue(reviewQuestions)}</p>
+            <p>{t.progress.masteredTopics(masteredTopics, content.topics.length)}</p>
+            {reviewQuestions > 0 ? <div className="actions"><ButtonLink variant="secondary" to={to("errors")}>{t.progress.toErrors}</ButtonLink></div> : null}
+          </div>
+        )}
+      </Card>
       <ReadinessCard />
+      {content.topics.length > 0 ? <TodayPlan /> : null}
       <ExamPlanCard />
       <DayHistoryCard />
       {activity === null || questionProgress === null ? (
         <LoadingState label={t.common.loading} />
-      ) : recent.length === 0 ? (
+      ) : recent.length === 0 ? attempts > 0 ? null : (
         <EmptyState
           icon={ChartColumn}
           title={t.progress.emptyTitle}
@@ -90,19 +104,6 @@ export default function Progress() {
           </section>
         </>
       )}
-      <Card>
-        <h2 className={styles.heading}>{t.progress.answers}</h2>
-        {attempts === 0 ? (
-          <p className="muted">{t.progress.answersEmpty}</p>
-        ) : (
-          <div className="stack-s">
-            <p>{t.progress.attempts(attempts)} · {t.progress.accuracy(correct, attempts)}</p>
-            <p>{t.progress.mastered(masteredQuestions)} · {t.progress.reviewQueue(reviewQuestions)}</p>
-            <p>{t.progress.masteredTopics(masteredTopics, content.topics.length)}</p>
-            {reviewQuestions > 0 ? <ButtonLink variant="secondary" to={to("errors")}>{t.progress.toErrors}</ButtonLink> : null}
-          </div>
-        )}
-      </Card>
     </div>
   );
 }

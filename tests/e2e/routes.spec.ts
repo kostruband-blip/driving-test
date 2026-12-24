@@ -1,5 +1,5 @@
 import { prerenderPaths } from "../../scripts/prerender-paths";
-import { expect, h1, isPhone, test, visit } from "./fixtures";
+import { expect, h1, openMenu, openSection, test, visit } from "./fixtures";
 
 /** Every pre-rendered page answers, and every internal link and anchor on it works. */
 test("no page is missing and no internal link is broken", async ({ request }, info) => {
@@ -81,16 +81,16 @@ test("the filter of all functions narrows the list, by pointer and by arrow keys
   await expect(page.getByRole("tab", { name: "Візуальне навчання" })).toBeFocused();
 });
 
-test("every section of the navigation opens", async ({ page }) => {
-  test.skip(isPhone(page), "the sidebar lists every section");
+test("every section of the menu opens", async ({ page }) => {
   await visit(page, "/uk/ua/b");
-  const nav = page.getByRole("navigation", { name: "Основна навігація" });
-  const names = await nav.getByRole("link").locator("span:first-of-type").allTextContents();
-  expect(names).toHaveLength(16);
+  const names = await (await openMenu(page)).getByRole("listitem").getByRole("link").locator("span:first-of-type").allTextContents();
+  expect(names).toHaveLength(18);
+  await page.keyboard.press("Escape");
   for (const name of names) {
-    await nav.getByRole("link", { name: new RegExp(`^${name}`) }).click();
-    await expect(h1(page)).toBeVisible();
+    await openSection(page, name);
+    await expect(h1(page)).toHaveCount(1);
     await expect(page.getByText("Сторінку не знайдено")).toBeHidden();
-    await expect(nav.getByRole("link", { name: new RegExp(`^${name}`) })).toHaveAttribute("aria-current", "page");
+    await expect((await openMenu(page)).getByRole("link", { name: new RegExp(`^${name}`) })).toHaveAttribute("aria-current", "page");
+    await page.keyboard.press("Escape");
   }
 });
