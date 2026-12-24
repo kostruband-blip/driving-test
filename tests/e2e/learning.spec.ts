@@ -89,10 +89,10 @@ test("a starred question appears in the favourites and can be trained", async ({
 
 test("the published files carry notes and explanations for learners but no draft", async ({ page, request }) => {
   const { explanations, notes } = (await (await request.get("/bank/ua-b.json")).json()) as Record<string, Record<string, { state: string }>>;
-  expect(Object.keys(explanations!)).toHaveLength(1721);
-  expect(explanations).not.toHaveProperty("ua:q:18-2");
+  expect(Object.keys(explanations!)).toHaveLength(1762);
   expect(Object.values(explanations!).filter((item) => item.state !== "published")).toEqual([]);
-  expect(Object.keys(notes!).sort()).toEqual(["ua:q:36-8", "ua:q:4-8", "ua:q:46-2", "ua:q:46-3", "ua:q:46-4"]);
+  expect(Object.keys(notes!)).toHaveLength(30);
+  expect(Object.keys(notes!)).toEqual(expect.arrayContaining(["ua:q:36-8", "ua:q:37-25", "ua:q:47-3"]));
   expect(Object.values(notes!).filter((item) => item.state !== "published")).toEqual([]);
   // A note gives the key away, so it appears only after the answer.
   await visit(page, "/uk/ua/b/practice/topics/law#q-8");
@@ -105,6 +105,17 @@ test("the published files carry notes and explanations for learners but no draft
   await expect(explanation).toContainText("Відповідь для іспиту (1):");
   await expect(explanation).not.toContainText("Правильний варіант");
   await expect(page.getByText("Чернетка.")).toHaveCount(0);
+  await expectAccessible(page);
+});
+
+test("a warning follows the exam answer when real life asks for something else", async ({ page }) => {
+  await visit(page, "/uk/ua/b/practice/topics/first-aid#q-25");
+  await options(page).nth(1).click();
+  const explanation = page.getByRole("region", { name: "Пояснення відповіді" });
+  await expect(explanation).toContainText("Відповідь для іспиту (2):");
+  const warning = page.getByRole("region", { name: "Увага: у житті дійте інакше" });
+  await expect(warning).toContainText("На іспиті обирайте варіант 2.");
+  await expect(warning).toContainText("щонайменше 20 хвилин");
   await expectAccessible(page);
 });
 

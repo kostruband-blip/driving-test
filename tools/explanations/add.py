@@ -4,6 +4,7 @@
 Norms file: one `point|excerpt` per line, copied from the text of the source.
 A line `#source <id>` in either file switches to another source of sources.json; the Rules are the default.
 All references of one question come from one source, because an explanation has one source edition.
+Only Ukrainian sources are used: the learner takes the Ukrainian exam.
 Draft file, one block per question ("uk || ru" on every text line):
 
   @6-1 6.5, 1.10 (дати дорогу)     question and the points it relies on, the main one first
@@ -24,14 +25,8 @@ CONTENT = ROOT / "content" / "ua"
 RULES = "ua:src:pdr-1306"
 FIELDS = {"c": "shortConclusion", "e": "explanation", "v": "visualAnalysis", "p": "practicalExample", "m": "commonMistake"}
 NO_PICTURE = {"uk": "До цього питання зображення немає.", "ru": "К этому вопросу изображения нет."}
-# What the correct option says when the source is not the Rules. A foreign guide is named as one.
-FOREIGN = {
-    "ua:src:uk-highway-code": ("посібник для водіїв Великої Британії", "руководство для водителей Великобритании"),
-    "ua:src:ca-dmv-handbook": ("посібник для водіїв штату Каліфорнія (США)", "руководство для водителей штата Калифорния (США)"),
-    "ua:src:on-mto-handbook": ("посібник для водіїв провінції Онтаріо (Канада)", "руководство для водителей провинции Онтарио (Канада)"),
-    "ua:src:us-fueleconomy": ("сайт уряду США про витрату пального", "сайт правительства США о расходе топлива"),
-    "ua:src:fr-securite-routiere": ("матеріал служби безпеки руху Франції", "материал службы безопасности движения Франции"),
-}
+# The official questions and their key. Cited when no Ukrainian norm covers the question: the exam follows the key.
+KEY = "ua:src:hsc-order-225"
 PARTIAL = {"uk": "Вірно, але це лише частина відповіді.", "ru": "Верно, но это только часть ответа."}
 
 
@@ -57,13 +52,12 @@ def points_of(text):
 
 
 def matches(source, point):
-    if source in FOREIGN:
-        uk, ru = FOREIGN[source]
-        return {"uk": f"Так каже офіційний {uk}. У ПДР такої поради прямо немає.", "ru": f"Так говорит официальный источник: {ru}. В ПДД такого совета прямо нет."}
+    if source == KEY and point.endswith("(розділ 45)"):
+        return {"uk": "Так в офіційному ключі іспиту.", "ru": "Так в официальном ключе экзамена."}
+    if source == KEY:
+        return {"uk": "Так в офіційному ключі іспиту. У ПДР про це окремо не сказано.", "ru": "Так в официальном ключе экзамена. В ПДД об этом отдельно не сказано."}
     if source == "ua:src:moz-441":
         return {"uk": "Відповідає порядку домедичної допомоги МОЗ (наказ № 441).", "ru": "Соответствует порядку домедицинской помощи МОЗ (приказ № 441)."}
-    if source == "ua:src:unece-r121":
-        return {"uk": "Відповідає Правилам ООН № 121 про сигнали на панелі приладів.", "ru": "Соответствует Правилам ООН № 121 о сигналах на панели приборов."}
     if source != RULES:
         return {"uk": f"Відповідає джерелу: {point}.", "ru": f"Соответствует источнику: {point}."}
     if "(" in point and point.startswith("1.10"):

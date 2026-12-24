@@ -56,14 +56,13 @@ describe("repository content", () => {
     }
     const pictures = new Set(all.flatMap((question) => question.images.map((image) => image.src)));
     expect([...pictures].filter((src) => !existsSync(`public/${src}`))).toEqual([]);
-    // Skipped until a specialist answers, so they have no explanation at all.
-    expect(await staticContent.getQuestionExplanations(UA_B, ["ua:q:4-14", "ua:q:23-16"])).toEqual({});
-    // Its picture does not settle the lane of the car, so this explanation stays a draft.
-    expect(await staticContent.getQuestionExplanations(UA_B, ["ua:q:18-2"])).toEqual({});
-    // No draft reaches a learner.
+    // Every question has an explanation, and no draft reaches a learner.
     const ids = all.map((question) => question.id);
     const explanations = Object.values(await staticContent.getQuestionExplanations(UA_B, ids));
-    expect(explanations).toHaveLength(1721);
+    expect(explanations).toHaveLength(ids.length);
+    // The learner takes the Ukrainian exam: only Ukrainian sources.
+    const cited = [...explanations, ...Object.values(await staticContent.getQuestionNotes(UA_B, ids))].flatMap((item) => item.references);
+    expect([...new Set(cited.map((ref) => new URL(ref.url).hostname))].filter((host) => !/\.ua$/.test(host))).toEqual([]);
     expect(explanations.filter((item) => item.state !== "approved" && item.state !== "published")).toEqual([]);
     expect(Object.values(await staticContent.getQuestionNotes(UA_B, ids)).filter((item) => item.state !== "approved" && item.state !== "published")).toEqual([]);
     expect(readdirSync("public/media/ua/q")).toHaveLength(pictures.size);

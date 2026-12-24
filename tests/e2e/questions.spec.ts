@@ -15,10 +15,15 @@ const previous = (page: Page) => page.getByRole("button", { name: "Попере�
 const question = (page: Page, text: string) => page.getByRole("heading", { level: 2, name: text, exact: true });
 
 test("a question without a published explanation says so", async ({ page }) => {
-  // 18-2 stays a draft: its picture does not settle the lane of the car.
-  await visit(page, "/uk/ua/b/practice/topics/pdr-18#q-2");
-  await expect(options(page).first()).toBeVisible();
-  await options(page).first().click();
+  // Every question has one now, so the test takes them away from the file the cards read.
+  await page.route("**/bank/ua-b.json", async (route) => {
+    const response = await route.fetch();
+    const bank = (await response.json()) as object;
+    await route.fulfill({ response, json: { ...bank, explanations: {} } });
+  });
+  await visit(page, "/uk/ua/b/learn/cards");
+  await page.getByRole("button", { name: "Почати", exact: true }).click();
+  await page.getByRole("button", { name: "Показати відповідь" }).click();
   await expect(page.getByText("Пояснення до цього питання ще не підготовлено.")).toBeVisible();
 });
 

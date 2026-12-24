@@ -8,8 +8,9 @@ import { useI18n } from "~/i18n/context";
 import styles from "./learning.module.css";
 
 /**
- * Shown only once the question is answered: a note about the law, if there is one, and the
- * explanation of the answer, or an honest line that there is none yet.
+ * Shown only once the question is answered: the explanation of the official answer, or an honest
+ * line that there is none yet, and then a note when that answer is inexact or the law has changed.
+ * The answer for the exam comes first: the learner is graded by the official key.
  */
 export function AnswerExplanation({ question, chosen, explanation, note, officialRef, heading: Heading = "h3" }: {
   question: Question;
@@ -30,14 +31,6 @@ export function AnswerExplanation({ question, chosen, explanation, note, officia
   const draft = <p className={styles.draft}>{t.quiz.draftLabel}</p>;
   return (
     <>
-      {note ? (
-        <section className={styles.lawNote} aria-labelledby={`note-${question.id}`}>
-          <Heading id={`note-${question.id}`}><TriangleAlert size={18} aria-hidden />{t.quiz.noteTitle[note.kind]}</Heading>
-          {note.state === "approved" || note.state === "published" ? null : draft}
-          <p>{note.text[locale]}</p>
-          <References references={note.references} />
-        </section>
-      ) : null}
       <section className={styles.explanation} aria-labelledby={id}>
         <Heading id={id}>{t.quiz.explanationTitle}</Heading>
         {explanation ? (
@@ -69,6 +62,14 @@ export function AnswerExplanation({ question, chosen, explanation, note, officia
           </p>
         )}
       </section>
+      {note ? (
+        <section className={styles.lawNote} aria-labelledby={`note-${question.id}`}>
+          <Heading id={`note-${question.id}`}><TriangleAlert size={18} aria-hidden />{t.quiz.noteTitle[note.kind]}</Heading>
+          {note.state === "approved" || note.state === "published" ? null : draft}
+          <p>{note.text[locale]}</p>
+          <References references={note.references} />
+        </section>
+      ) : null}
     </>
   );
 }

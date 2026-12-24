@@ -361,7 +361,7 @@ export const uk = {
     commonMistake: "Типова помилка",
     practicalExample: "Як це на дорозі",
     otherOptions: "Розбір решти варіантів",
-    noteTitle: { law_changed: "Закон змінився", key_disputed: "Відповідь під питанням", key_clarified: "Уточнення до відповіді" },
+    noteTitle: { law_changed: "Закон змінився", key_disputed: "Неточність у відповіді", key_clarified: "Уточнення до відповіді", real_life_differs: "Увага: у житті дійте інакше" },
     draftLabel: "Чернетка. Спеціаліст цей текст ще не перевірив.",
     publishedLabel: "Спеціаліст цей текст ще не перевірив.",
     explanationSource: "Джерело",

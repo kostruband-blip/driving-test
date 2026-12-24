@@ -362,7 +362,7 @@ export const ru: Messages = {
     commonMistake: "Типичная ошибка",
     practicalExample: "Как это на дороге",
     otherOptions: "Разбор остальных вариантов",
-    noteTitle: { law_changed: "Закон изменился", key_disputed: "Ответ под вопросом", key_clarified: "Уточнение к ответу" },
+    noteTitle: { law_changed: "Закон изменился", key_disputed: "Неточность в ответе", key_clarified: "Уточнение к ответу", real_life_differs: "Внимание: в жизни действуйте иначе" },
     draftLabel: "Черновик. Специалист этот текст ещё не проверил.",
     publishedLabel: "Специалист этот текст ещё не проверил.",
     explanationSource: "Источник",
