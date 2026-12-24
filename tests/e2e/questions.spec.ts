@@ -14,6 +14,14 @@ const next = (page: Page) => page.getByRole("button", { name: "Наступне"
 const previous = (page: Page) => page.getByRole("button", { name: "Попереднє" });
 const question = (page: Page, text: string) => page.getByRole("heading", { level: 2, name: text, exact: true });
 
+test("a question without a published explanation says so", async ({ page }) => {
+  // 18-2 stays a draft: its picture does not settle the lane of the car.
+  await visit(page, "/uk/ua/b/practice/topics/pdr-18#q-2");
+  await expect(options(page).first()).toBeVisible();
+  await options(page).first().click();
+  await expect(page.getByText("Пояснення до цього питання ще не підготовлено.")).toBeVisible();
+});
+
 test("a question is graded at once and the next one follows", async ({ page }) => {
   const [first, second, ...rest] = questionsOf("pdr-12");
   const total = rest.length + 2;
@@ -30,7 +38,7 @@ test("a question is graded at once and the next one follows", async ({ page }) =
   await wrong.click();
   await expect(wrong).toContainText("Ваша відповідь неправильна");
   await expect(right).toContainText("Правильна відповідь");
-  await expect(page.getByText("Пояснення до цього питання ще не підготовлено.")).toBeVisible();
+  await expect(page.getByRole("region", { name: "Пояснення відповіді" })).toContainText("Спеціаліст цей текст ще не перевірив.");
   await expect(page.getByRole("status").filter({ hasText: "Неправильно" })).toHaveText(
     `Неправильно. Правильна відповідь — варіант ${first!.answer}.`,
   );
