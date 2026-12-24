@@ -78,6 +78,14 @@
   grid-column: 1 / -1;
 }
 
+/* Two columns leave a long word such as «Тренировочный» no room beside the icon. */
+@media (max-width: 479px) {
+  .quickLink {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s-2);
+  }
+}
 @media (max-width: 359px) {
   .quick {
     grid-template-columns: minmax(0, 1fr);

@@ -170,3 +170,7 @@ main:focus {
     scroll-behavior: auto !important;
   }
 }
+/* Text lists inside a column that puts gaps between its children. */
+.stack-s > ul:not([class]) {
+  padding-left: 1.25rem;
+}

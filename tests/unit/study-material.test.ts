@@ -58,3 +58,20 @@ describe("road signs and markings", () => {
     }
   });
 });
+
+describe("translations of the questions", () => {
+  it("cover the whole bank in Russian and leave out no option", async () => {
+    const { translations } = await staticContent.getScopeContent(UA_B);
+    expect(translations).toEqual(["ru"]);
+    for (const { questions } of await staticContent.getQuestionSets(UA_B)) {
+      const translated = await staticContent.getQuestionTranslations(UA_B, "ru", questions.map((question) => question.id));
+      for (const { id, text, options } of questions) {
+        expect(translated[id]?.options.length, id).toBe(options.length);
+        // A distance or a limit is the same in both languages.
+        expect(translated[id]!.text.match(/\d+/g), id).toEqual(text.match(/\d+/g));
+        expect([translated[id]!.text, ...translated[id]!.options].join(" "), id).not.toMatch(/[іїєґ]/i);
+      }
+    }
+    expect(await staticContent.getQuestionTranslations(UA_B, "uk", ["ua:q:1-1"])).toEqual({});
+  });
+});

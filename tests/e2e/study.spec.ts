@@ -1,6 +1,7 @@
 /** Summaries of topics, the reference of signs and markings, and the plan for today. */
 import { readFileSync } from "node:fs";
 
+import type { QuestionLanguageVersion } from "../../src/domain/content/review-layers";
 import type { RoadElement } from "../../src/domain/content/road-element";
 import type { TopicSummary } from "../../src/domain/content/topic-summary";
 import { expect, expectAccessible, h1, test, visit } from "./fixtures";
@@ -73,4 +74,23 @@ test("the plan for today follows what was answered", async ({ page }) => {
   await visit(page, "/uk/ua/b/progress");
   await expect(page.getByRole("heading", { name: "Чи готовий я до іспиту?" })).toBeVisible();
   await expect(page.getByText("Поки невідомо")).toBeVisible();
+});
+
+test("a question can be read in Russian while the original stays in place", async ({ page }) => {
+  const { records } = read<{ records: QuestionLanguageVersion[] }>("question-languages.json");
+  const translated = records.find((record) => record.questionId === "ua:q:15-3")!;
+  await visit(page, "/ru/ua/b/practice/topics/pdr-15/#q-3");
+  const original = await page.getByRole("heading", { level: 2 }).first().textContent();
+  await expect(page.getByText(translated.translatedText)).toHaveCount(0);
+  await page.getByRole("button", { name: "Показать перевод" }).click();
+  await expect(page.getByText(translated.translatedText)).toBeVisible();
+  const options = page.getByRole("group", { name: "Варианты ответа" });
+  for (const option of translated.translatedOptions) await expect(options.getByText(option, { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2 }).first()).toHaveText(original!);
+  await expectAccessible(page);
+  await page.getByRole("button", { name: "Скрыть перевод" }).click();
+  await expect(page.getByText(translated.translatedText)).toHaveCount(0);
+  // The Ukrainian interface has nothing to translate.
+  await visit(page, "/uk/ua/b/practice/topics/pdr-15/#q-3");
+  await expect(page.getByRole("button", { name: /переклад/ })).toHaveCount(0);
 });

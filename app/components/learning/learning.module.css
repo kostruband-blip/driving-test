@@ -28,7 +28,14 @@
 }
 .action {
   margin-block: calc(-1 * var(--s-2));
-  margin-inline-end: calc(-1 * var(--s-2));
+  margin-inline: auto calc(-1 * var(--s-2));
+}
+/* The star stays beside the counter; the longer source line goes under both. */
+@media (max-width: 479px) {
+  .meta {
+    flex-basis: 100%;
+    order: 1;
+  }
 }
 .text {
   font-size: var(--fs-l);
