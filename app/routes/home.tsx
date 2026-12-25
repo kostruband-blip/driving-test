@@ -6,6 +6,7 @@ import { answeredCount, isTrainingFinished } from "@/domain/learning/training";
 import heroPhone from "~/assets/hero-phone.webp";
 import hero from "~/assets/hero.webp";
 import { CardsPicture, ExamPicture, TrainingPicture } from "~/components/home/Illustrations";
+import { InstallAppButton } from "~/components/home/InstallAppButton";
 import { APP_NAME } from "~/components/ui/PageHeader";
 import { EmptyState } from "~/components/ui/States";
 import { useI18n } from "~/i18n/context";
@@ -65,6 +66,7 @@ export default function Home() {
       <title>{`${t.home.title} · ${APP_NAME}`}</title>
 
       <section className={styles.hero} aria-labelledby="hero-title">
+        <InstallAppButton className={styles.install} />
         <picture>
           <source media="(min-width: 768px)" srcSet={hero} />
           <img src={heroPhone} alt="" width={889} height={600} fetchPriority="high" />

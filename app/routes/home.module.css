@@ -24,6 +24,15 @@
   mask-image: linear-gradient(to right, transparent, #000 38%), linear-gradient(transparent, #000 30%);
   mask-composite: intersect;
 }
+.install {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--header-h) + env(safe-area-inset-top) + var(--s-4));
+  right: var(--s-3);
+  bottom: auto;
+  max-width: calc(100% - var(--s-6));
+  white-space: nowrap;
+}
 .heroText {
   position: relative;
   max-width: 15.5rem;
@@ -212,6 +221,16 @@
   flex-direction: column;
 }
 
+@media (max-width: 767px) {
+  .install {
+    width: var(--tap);
+    padding-inline: 0;
+  }
+  .install > span {
+    display: none;
+  }
+}
+
 /* The cards stand side by side, each with a button of words. */
 @media (min-width: 768px) {
   .hero {
@@ -226,6 +245,11 @@
     object-fit: cover;
     object-position: 100% 78%;
     mask-image: none;
+  }
+  .install {
+    top: calc(var(--header-h) + var(--s-5));
+    right: max(var(--s-5), calc((100vw - var(--content-max)) / 2));
+    bottom: auto;
   }
   .heroText {
     max-width: 30rem;
