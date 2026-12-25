@@ -9,7 +9,7 @@ test("the home page explains how to install the app when no native prompt is ava
   await expect(dialog).toBeVisible();
   await expect(dialog).toContainText("iPhone");
   await expect(dialog).toContainText("Android");
-  await dialog.getByRole("button", { name: "Закрити", exact: true }).click();
+  await dialog.getByRole("button", { name: "Закрити", exact: true }).last().click();
   await expect(dialog).toBeHidden();
 });
 
