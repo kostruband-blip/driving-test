@@ -6,7 +6,7 @@ import { THEMES } from "@/domain/user/preferences";
 
 import { ChoiceGroup } from "~/components/learning/ChoiceGroup";
 import { OfflineCard } from "~/components/OfflineCard";
-import { CategorySelector, CountrySelector, JurisdictionSelector, LanguageSelector } from "~/components/shell/selectors";
+import { LanguageSelector } from "~/components/shell/selectors";
 import { Button } from "~/components/ui/Button";
 import { Card } from "~/components/ui/Card";
 import { Modal } from "~/components/ui/Dialog";
@@ -34,7 +34,7 @@ export default function Settings() {
     const url = URL.createObjectURL(new Blob([JSON.stringify(backup)], { type: "application/json" }));
     const link = document.createElement("a");
     link.href = url;
-    link.download = `global-driving-test-${backup.exportedAt.slice(0, 10)}.json`;
+    link.download = `megacatalog-${backup.exportedAt.slice(0, 10)}.json`;
     link.click();
     // The browser needs the address for a moment after the click.
     window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
@@ -69,14 +69,6 @@ export default function Settings() {
         title={t.settings.title}
         crumbs={[{ label: t.nav.home, to: contextPath(locale, current.scope) }, { label: t.settings.title }]}
       />
-      <Card id="study">
-        <h2 className={styles.heading}>{t.settings.study}</h2>
-        <div className={styles.fields}>
-          <CountrySelector current={current} variant="field" />
-          <JurisdictionSelector current={current} variant="field" />
-          <CategorySelector current={current} variant="field" />
-        </div>
-      </Card>
       <Card>
         <h2 className={styles.heading}>{t.context.language}</h2>
         <div className={styles.fields}>

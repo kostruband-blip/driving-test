@@ -12,9 +12,11 @@ export const examSessionSchema = z.object({
   categoryCode: z.string(),
   startedAt: z.iso.datetime(),
   deadlineAt: z.iso.datetime(),
+  /** The clock stands still, so the deadline does not count. */
+  pausedAt: z.iso.datetime().optional(),
   finishedAt: z.iso.datetime().optional(),
 });
 export type ExamSession = z.infer<typeof examSessionSchema>;
 
 export const isActiveExam = (session: ExamSession, now: Date): boolean =>
-  session.finishedAt === undefined && new Date(session.deadlineAt).getTime() > now.getTime();
+  session.finishedAt === undefined && (session.pausedAt !== undefined || new Date(session.deadlineAt).getTime() > now.getTime());

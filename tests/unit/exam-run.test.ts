@@ -1,7 +1,16 @@
 import { describe, expect, it } from "vitest";
 
-import { answerExamRun, createExamRun, finishExamRun, remainingExamSeconds, toggleExamReview } from "../../src/domain/exam/run.ts";
-import { flattenQuestionSets } from "../../src/domain/exam/run.ts";
+import {
+  answerExamRun,
+  createExamRun,
+  examDurationSeconds,
+  finishExamRun,
+  flattenQuestionSets,
+  nextUnanswered,
+  pauseExamRun,
+  remainingExamSeconds,
+  resumeExamRun,
+} from "../../src/domain/exam/run.ts";
 import { staticContent } from "../../src/data/static-content.ts";
 import type { Question } from "../../src/domain/content/schema.ts";
 
@@ -21,13 +30,32 @@ describe("practice exam engine", () => {
     expect(remainingExamSeconds(run, new Date("2026-12-22T10:00:30Z"))).toBe(1170);
   });
 
-  it("stores and toggles a review flag per question", () => {
-    const run = createExamRun(pool, { id: "run-review", jurisdictionId: "ua", categoryCode: "B", questionCount: 20, timeLimitSec: 1200, maxMistakes: 2, now, random: () => 0.5 });
-    const id = run.items[0]!.questionId;
-    expect(run.items[0]!.markedForReview).toBe(false);
-    const marked = toggleExamReview(run, id);
-    expect(marked.items[0]!.markedForReview).toBe(true);
-    expect(toggleExamReview(marked, id).items[0]!.markedForReview).toBe(false);
+  it("stops the clock during a pause and does not count it as exam time", () => {
+    const at = (time: string) => new Date(`2026-12-22T${time}Z`);
+    const run = createExamRun(pool, { id: "run-pause", jurisdictionId: "ua", categoryCode: "B", questionCount: 20, timeLimitSec: 1200, maxMistakes: 2, now, random: () => 0.5 });
+    const paused = pauseExamRun(run, at("10:05:00"));
+    // An hour later the same fifteen minutes are left, and nothing can be answered meanwhile.
+    expect(remainingExamSeconds(paused, at("11:05:00"))).toBe(900);
+    expect(answerExamRun(paused, pool.find(({ question }) => question.id === run.items[0]!.questionId)!.question, 1, at("11:05:00"))).toEqual(paused);
+    const resumed = resumeExamRun(paused, at("11:05:00"));
+    expect(resumed.pausedAt).toBeUndefined();
+    expect(remainingExamSeconds(resumed, at("11:06:00"))).toBe(840);
+    expect(examDurationSeconds(finishExamRun(resumed, at("11:06:00")))).toBe(360);
+    // Time that has run out cannot be stopped.
+    expect(pauseExamRun(run, at("10:30:00"))).toEqual(run);
+  });
+
+  it("leads from question to question and back to the skipped ones", () => {
+    let run = createExamRun(pool, { id: "run-skip", jurisdictionId: "ua", categoryCode: "B", questionCount: 3, timeLimitSec: 1200, maxMistakes: 2, now, random: () => 0.5 });
+    const answer = (index: number) => {
+      run = answerExamRun(run, pool.find(({ question }) => question.id === run.items[index]!.questionId)!.question, 1, now);
+    };
+    expect(nextUnanswered(run, 0)).toBe(1);
+    answer(1);
+    expect(nextUnanswered(run, 0)).toBe(2);
+    answer(2);
+    expect(nextUnanswered(run, 2)).toBe(0);
+    expect(nextUnanswered(run, 0)).toBeNull();
   });
 
   it("grades answers against the original key after display-order randomization", () => {

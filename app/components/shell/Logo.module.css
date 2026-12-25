@@ -1,11 +1,39 @@
 .mark {
   flex: none;
-  width: 32px;
+  width: 40px;
   height: 32px;
+}
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
 }
 .name {
   font-weight: 750;
-  font-size: var(--fs-s);
+  font-size: var(--fs-m);
   letter-spacing: -0.01em;
   white-space: nowrap;
+}
+.note {
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+}
+@media (min-width: 400px) {
+  .name {
+    font-size: var(--fs-l);
+  }
+  .note {
+    font-size: var(--fs-s);
+  }
+}
+/* 320 px: the flag, the home button and the menu must stay beside the name. */
+@media (max-width: 359.98px) {
+  .mark {
+    width: 32px;
+    height: 26px;
+  }
+  .name {
+    font-size: var(--fs-s);
+  }
 }

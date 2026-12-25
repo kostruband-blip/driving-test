@@ -14,7 +14,7 @@ import { PageHeader } from "~/components/ui/PageHeader";
 import { LoadingState } from "~/components/ui/States";
 import { useI18n } from "~/i18n/context";
 import { useBankTranslations, useQuestionBank } from "~/state/question-bank";
-import { findScope } from "~/state/scope";
+import { findPublicScope } from "~/state/scope";
 import { useScope, useScopeLinks } from "~/state/scope-context";
 import { useHydrated } from "~/state/use-hydrated";
 import type { Route } from "./+types/search";
@@ -22,7 +22,7 @@ import styles from "./search.module.css";
 
 /** Runs while the site is built: signs and markings, and what the summaries of the topics say. */
 export async function loader({ params }: Route.LoaderArgs) {
-  const found = findScope(params.jurisdiction, params.category);
+  const found = findPublicScope(params.jurisdiction, params.category);
   if (!found) return { elements: [], summaries: {} };
   const locale = params.locale === "ru" ? "ru" : "uk";
   const { topics } = await staticContent.getScopeContent(found.scope);

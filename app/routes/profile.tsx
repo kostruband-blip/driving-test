@@ -4,7 +4,6 @@ import {
   CircleUser,
   ClipboardCheck,
   Cloud,
-  Globe,
   History,
   Layers,
   Lightbulb,
@@ -38,7 +37,6 @@ export default function Profile() {
   const sections: { id: SectionId; icon: LucideIcon; to?: string; planned?: boolean }[] = [
     { id: "profile", icon: User, planned: true },
     { id: "settings", icon: Settings, to: settings },
-    { id: "study", icon: Globe, to: `${settings}#study` },
     { id: "history", icon: History, to: local("progress") },
     { id: "progress", icon: ChartColumn, to: local("progress") },
     { id: "exams", icon: ClipboardCheck, to: local("results") },

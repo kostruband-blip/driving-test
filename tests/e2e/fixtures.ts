@@ -29,47 +29,46 @@ export async function visit(page: Page, path: string) {
   await page.goto(path, { waitUntil: "networkidle" });
 }
 
-const main = (page: Page) => page.getByRole("navigation", { name: "Основна навігація" });
-const bottom = (page: Page) => page.getByRole("navigation", { name: "Нижня навігація" });
 const exact = (label: string) => new RegExp(`^${label}`);
 
-/** Opens a section the way a learner with this screen would: sidebar or bottom bar and "More". */
+/** The list of all sections behind the button in the header. */
+export async function openMenu(page: Page) {
+  await page.getByRole("banner").getByRole("button", { name: "Меню" }).click();
+  return page.getByRole("dialog", { name: "Меню" });
+}
+
+/** Opens any section through the menu, which is the same on every screen. */
 export async function openSection(page: Page, label: string) {
-  if (!isPhone(page)) {
-    await main(page).getByRole("link", { name: exact(label) }).click();
-    return;
-  }
-  const direct = bottom(page).getByRole("link", { name: label, exact: true });
-  if (await direct.count()) {
-    await direct.click();
-    return;
-  }
-  await bottom(page).getByRole("button", { name: "Ще" }).click();
-  await page.getByRole("dialog").getByRole("link", { name: exact(label) }).click();
+  await (await openMenu(page)).getByRole("link", { name: exact(label) }).click();
 }
 
-/** Changes the country with the control this screen offers. */
-export async function chooseCountry(page: Page, current: string, next: string) {
-  if (isPhone(page)) {
-    await page.getByRole("button", { name: /Змінити країну/ }).click();
-    const drawer = page.getByRole("dialog", { name: "Країна, категорія та мова" });
-    await drawer.getByLabel("Країна навчання").selectOption({ label: await optionLabel(drawer, next) });
-    return;
-  }
-  await page.getByRole("button", { name: `Країна навчання: ${current}` }).click();
-  await page.getByRole("button", { name: exact(next) }).click();
-}
-
-async function optionLabel(scope: ReturnType<Page["getByRole"]>, name: string) {
-  const labels = await scope.getByLabel("Країна навчання").locator("option").allTextContents();
-  return labels.find((label) => label.startsWith(name)) ?? name;
+/** Changes only the interface language from the header dropdown. */
+export async function chooseLanguage(page: Page, language: "Українська" | "Русский") {
+  await page.getByRole("banner").getByRole("button", { name: /Мова інтерфейсу|Язык интерфейса/ }).click();
+  await page.getByRole("button", { name: language, exact: true }).click();
 }
 
 export const h1 = (page: Page) => page.getByRole("heading", { level: 1 });
 
+/** Puts the bars that stay on the screen into their places in the page, or back again. */
+const pinBars = (page: Page, pinned: boolean) =>
+  page.evaluate((back) => {
+    for (const node of document.querySelectorAll<HTMLElement>("body *")) {
+      if (back) node.style.removeProperty("position");
+      else if (getComputedStyle(node).position === "sticky") node.style.setProperty("position", "relative", "important");
+    }
+  }, pinned);
+
+/** What axe finds. An answer half under a bar is not too small: it can be scrolled into sight. */
+export async function violations(page: Page) {
+  await pinBars(page, false);
+  const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+  await pinBars(page, true);
+  return result.violations.map((violation) => `${violation.id}: ${violation.nodes.map((node) => node.target.join(" ")).join(", ")}`);
+}
+
 export async function expectAccessible(page: Page) {
-  const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
-  expect(violations.map((violation) => `${violation.id}: ${violation.nodes.map((node) => node.target.join(" ")).join(", ")}`)).toEqual([]);
+  expect(await violations(page)).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
 }
 

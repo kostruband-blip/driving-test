@@ -1,103 +1,302 @@
+.page {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The picture starts under the header, which is see-through here. */
 .hero {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  min-height: calc(15.5rem + env(safe-area-inset-top));
+  margin-top: calc(-1 * (var(--header-h) + env(safe-area-inset-top)));
+  padding: calc(var(--header-h) + env(safe-area-inset-top) + var(--s-2)) var(--s-4) 0;
+  overflow: hidden;
+  background: linear-gradient(#cfe6fd, #eaf4ff 75%);
+}
+.hero img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: auto;
+  max-width: none;
+  height: 12.5rem;
+  mask-image: linear-gradient(to right, transparent, #000 38%), linear-gradient(transparent, #000 30%);
+  mask-composite: intersect;
+}
+.heroText {
+  position: relative;
+  max-width: 15.5rem;
+}
+.heroText h1 {
+  font-size: clamp(1.625rem, 7.6vw, 2.125rem);
+  font-weight: 800;
+  line-height: 1.12;
+  text-wrap: pretty;
+  /* Keeps the letters clear where the picture begins. */
+  text-shadow: 0 0 10px var(--c-halo), 0 0 4px var(--c-halo);
+}
+.heroText p {
+  max-width: 11.5rem;
+  margin-top: var(--s-2);
+  font-size: var(--fs-s);
+  line-height: 1.35;
+  text-shadow: 0 0 8px var(--c-halo), 0 0 3px var(--c-halo);
+}
+:global([data-theme="dark"]) .hero {
+  background: linear-gradient(#0f1522, #22304a 75%);
+}
+:global([data-theme="dark"]) .hero img {
+  filter: brightness(0.55) saturate(0.9);
+}
+
+.content {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--s-3);
-  padding: var(--s-6) var(--s-5);
-  border-radius: var(--r-l);
-  background:
-    radial-gradient(120% 140% at 100% 0%, rgb(242 169 0 / 22%), transparent 45%),
-    linear-gradient(135deg, var(--c-exam), var(--c-primary-fill-strong));
-  color: #fff;
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 var(--s-3) var(--s-4);
 }
-.hero :focus-visible {
-  outline-color: #fff;
-}
-.context {
-  font-size: var(--fs-s);
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  opacity: 0.85;
-}
-.hero h1 {
-  max-width: 34rem;
-}
-.lead {
-  max-width: 36rem;
-  opacity: 0.92;
-}
-.last {
-  font-size: var(--fs-s);
-  opacity: 0.85;
-}
-.quick {
+
+.modes {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--s-3);
+  gap: 10px;
+  margin-top: calc(-1 * var(--s-3));
   list-style: none;
 }
-.quickLink {
+.mode {
   display: flex;
   align-items: center;
   gap: var(--s-3);
   height: 100%;
-  min-height: 56px;
-  padding: var(--s-3);
+  min-height: 6.25rem;
+  padding: var(--s-2) var(--s-3) var(--s-2) var(--s-2);
   border: 1px solid var(--c-border);
-  border-radius: var(--r-m);
+  border-radius: 20px;
   background: var(--c-surface);
-  color: var(--c-text);
-  font-size: var(--fs-s);
-  font-weight: 650;
-  line-height: 1.3;
-  text-decoration: none;
   box-shadow: var(--shadow-1);
+  color: var(--c-text);
+  text-decoration: none;
 }
-.quickLink > span {
+.mode:hover {
+  border-color: var(--c-primary);
+}
+.mode:active {
+  background: var(--c-primary-soft);
+}
+.picture {
+  display: grid;
+  place-items: center;
+  flex: 0 0 27%;
+  align-self: stretch;
+  max-width: 8rem;
+  padding-inline-end: var(--s-2);
+  border-inline-end: 1px solid var(--c-border-strong);
+}
+.picture svg {
+  width: 100%;
+  max-height: 5rem;
+}
+.modeText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   min-width: 0;
-  overflow-wrap: anywhere;
+  color: var(--c-text-muted);
+  font-size: var(--fs-s);
+  line-height: 1.3;
 }
-.quickLink svg {
+.modeText strong {
+  color: var(--c-text);
+  font-size: 1.375rem;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+.waiting {
+  margin-top: 2px;
+  color: var(--c-primary);
+  font-weight: 650;
+}
+.go {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--c-primary-fill);
+  color: #fff;
+}
+.goText {
+  display: none;
+}
+
+.extra {
+  padding: var(--s-3) var(--s-1) var(--s-2);
+  border: 1px solid var(--c-border);
+  border-radius: 20px;
+  background: var(--c-primary-soft);
+}
+.extra h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  padding: 0 var(--s-3);
+  font-size: var(--fs-l);
+}
+.extra h2::before,
+.extra h2::after {
+  flex: 1;
+  height: 1px;
+  background: var(--c-border-strong);
+  content: "";
+}
+.extra ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+}
+.extra li + li {
+  border-inline-start: 1px solid var(--c-border-strong);
+}
+.extra li {
+  margin-top: var(--s-2);
+}
+.extra a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-height: 5rem;
+  padding: var(--s-1) 2px;
+  color: var(--c-text);
+  font-size: clamp(0.6875rem, 3.3vw, 0.875rem);
+  font-weight: 550;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: break-word;
+}
+.extra a:hover {
+  text-decoration: underline;
+}
+.extra svg {
   flex: none;
   color: var(--c-primary);
 }
-.quickStatus {
-  display: block;
-  color: var(--c-text-muted);
-  font-size: var(--fs-xs);
-  font-weight: 500;
+
+.strip {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 56px;
+  padding: var(--s-2) var(--s-4);
+  border: 1px solid var(--c-border);
+  border-radius: 20px;
+  background: var(--c-primary-soft);
+  color: var(--c-text);
+  font-size: var(--fs-s);
+  line-height: 1.35;
+  text-decoration: none;
 }
-.quickLink:hover {
-  border-color: var(--c-primary);
+.strip > svg {
+  flex: none;
+  color: var(--c-primary);
 }
-.progress {
-  display: grid;
-  gap: var(--s-4);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-}
-.progress > p {
-  grid-column: 1 / -1;
+.strip > span {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
 }
 
-/* Two columns leave a long word such as «Тренировочный» no room beside the icon. */
-@media (max-width: 479px) {
-  .quickLink {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--s-2);
-  }
-}
-@media (max-width: 359px) {
-  .quick {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-@media (min-width: 640px) {
-  .quick {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
+/* The cards stand side by side, each with a button of words. */
 @media (min-width: 768px) {
   .hero {
-    padding: var(--s-7) var(--s-6);
+    min-height: 25rem;
+    padding: calc(var(--header-h) + var(--s-6)) max(var(--s-5), calc((100vw - var(--content-max)) / 2)) 0;
+    background: #dceeff;
+  }
+  .hero img {
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 100% 78%;
+    mask-image: none;
+  }
+  .heroText {
+    max-width: 30rem;
+  }
+  .heroText h1 {
+    font-size: clamp(2.25rem, 4.2vw, 3.25rem);
+  }
+  .heroText p {
+    max-width: 20rem;
+    font-size: 1.25rem;
+  }
+  .content {
+    max-width: calc(var(--content-max) + 2 * var(--s-5));
+    gap: var(--s-5);
+    padding: 0 var(--s-5) var(--s-6);
+  }
+  .modes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-4);
+    margin-top: -4.5rem;
+  }
+  .mode {
+    flex-direction: column;
+    gap: var(--s-2);
+    padding: var(--s-5) var(--s-4);
+    text-align: center;
+  }
+  .picture {
+    flex: none;
+    align-self: center;
+    width: 9rem;
+    max-width: none;
+    padding: 0;
+    border: 0;
+  }
+  .picture svg {
+    max-height: 6.5rem;
+  }
+  .modeText {
+    align-items: center;
+    max-width: 15rem;
+    font-size: var(--fs-m);
+    text-wrap: balance;
+  }
+  .modeText strong {
+    font-size: 1.5rem;
+  }
+  .go {
+    display: flex;
+    gap: var(--s-2);
+    width: auto;
+    margin-top: var(--s-2);
+    padding: 0 var(--s-5);
+    border-radius: var(--r-pill);
+    font-weight: 650;
+  }
+  .goText {
+    display: inline;
+  }
+  .extra a {
+    font-size: var(--fs-s);
+  }
+  .strip {
+    align-self: center;
+    border-radius: var(--r-pill);
+  }
+  .strip > span {
+    flex-direction: row;
+    gap: var(--s-2);
+  }
+  .strip > span > span + span::before {
+    content: "• ";
   }
 }

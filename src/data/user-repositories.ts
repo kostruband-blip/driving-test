@@ -25,6 +25,7 @@ export const KEYS = {
   favorites: (scope: Scope) => `${STORAGE_PREFIX}v1/favorites/${scopeKey(scope)}`,
   training: (scope: Scope) => `${STORAGE_PREFIX}v1/training/${scopeKey(scope)}`,
   topicRuns: (scope: Scope) => `${STORAGE_PREFIX}v1/topic-runs/${scopeKey(scope)}`,
+  cardSitting: (scope: Scope) => `${STORAGE_PREFIX}v1/card-sitting/${scopeKey(scope)}`,
   cards: (scope: Scope) => `${STORAGE_PREFIX}v1/cards/${scopeKey(scope)}`,
   days: (scope: Scope) => `${STORAGE_PREFIX}v1/days/${scopeKey(scope)}`,
 };
@@ -104,6 +105,8 @@ export interface UserRepositories {
   examRuns: ExamRunRepository;
   favorites: FavoritesRepository;
   training: TrainingRepository;
+  /** The cards under way: the same record as a training. */
+  cardSitting: TrainingRepository;
   topicRuns: TopicRunRepository;
   cards: CardRepository;
   days: DayRepository;
@@ -171,6 +174,7 @@ export function createUserRepositories(store: KeyValueStore): UserRepositories {
           categoryCode: run.categoryCode,
           startedAt: run.startedAt,
           deadlineAt: run.deadlineAt,
+          ...(run.pausedAt ? { pausedAt: run.pausedAt } : {}),
           ...(run.finishedAt ? { finishedAt: run.finishedAt } : {}),
         } : null);
         if (run?.status === "completed") {
@@ -191,6 +195,10 @@ export function createUserRepositories(store: KeyValueStore): UserRepositories {
     training: {
       load: async (scope) => readRecord(store, KEYS.training(scope), trainingSessionSchema.nullable(), 1, () => null),
       save: async (scope, session) => writeRecord(store, KEYS.training(scope), 1, session),
+    },
+    cardSitting: {
+      load: async (scope) => readRecord(store, KEYS.cardSitting(scope), trainingSessionSchema.nullable(), 1, () => null),
+      save: async (scope, session) => writeRecord(store, KEYS.cardSitting(scope), 1, session),
     },
     topicRuns: {
       load: async (scope) => loadTopicRuns(scope),

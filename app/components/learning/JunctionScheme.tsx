@@ -14,7 +14,7 @@ const ANGLE: Record<Arm, number> = { south: 0, west: 90, north: 180, east: 270 }
 const CAR_COLORS = ["#c62828", "#8a5a00", "#6a1b9a", "#00695c"];
 
 export function vehicleColor(scene: JunctionScene, vehicle: Vehicle): string {
-  if (vehicle.you) return "#2346d6";
+  if (vehicle.you) return "#0b5fe0";
   if (vehicle.kind === "tram") return "#00695c";
   if (vehicle.kind === "siren") return "#b00020";
   return CAR_COLORS[scene.vehicles.filter((item) => item.kind === "car" && !item.you).indexOf(vehicle)] ?? ROAD;

@@ -4,12 +4,12 @@ import { Link, useNavigate } from "react-router";
 import { LogoMark } from "~/components/shell/Logo";
 import { APP_NAME } from "~/components/ui/PageHeader";
 import { LOCALES, MESSAGES } from "~/i18n/index";
-import { contextPath, startPath } from "~/navigation/paths";
+import { contextPath } from "~/navigation/paths";
 import { useAppState } from "~/state/app-state";
-import { preferredScope } from "~/state/scope";
+import { DEFAULT_SCOPE } from "~/state/scope";
 import styles from "./entry.module.css";
 
-/** "/": returns a learner to their home page, or offers the first-visit choice. */
+/** "/": the home page of what the learner studies; the current app offers Ukraine only. */
 export default function Entry() {
   const navigate = useNavigate();
   const { preferences } = useAppState();
@@ -17,8 +17,7 @@ export default function Entry() {
   useEffect(() => {
     if (!preferences) return;
     const locale = preferences.locale ?? (navigator.language.toLowerCase().startsWith("ru") ? "ru" : "uk");
-    const scope = preferredScope(preferences);
-    void navigate(scope ? contextPath(locale, scope) : startPath(locale), { replace: true });
+    void navigate(contextPath(locale, DEFAULT_SCOPE), { replace: true });
   }, [preferences, navigate]);
 
   return (
@@ -29,7 +28,7 @@ export default function Entry() {
       <ul className={styles.languages}>
         {LOCALES.map((locale) => (
           <li key={locale} lang={locale}>
-            <Link to={startPath(locale)}>
+            <Link to={contextPath(locale, DEFAULT_SCOPE)}>
               <strong>{MESSAGES[locale].languageName}</strong>
               <span>{MESSAGES[locale].entry.choose}</span>
             </Link>

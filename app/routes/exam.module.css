@@ -1,25 +1,97 @@
-.banner {
+/* The clock stays in sight while a long question is scrolled. */
+.top {
+  position: sticky;
+  z-index: 10;
+  top: calc(var(--header-h) + env(safe-area-inset-top));
   display: flex;
   align-items: center;
-  gap: var(--s-3);
-  padding: var(--s-4) var(--s-5);
-  border-radius: var(--r-m);
-  background: var(--c-exam);
-  color: #fff;
-  font-weight: 600;
+  gap: var(--s-2);
+  margin-block: calc(-1 * var(--s-2));
+  padding-block: var(--s-2);
+  background: var(--c-bg);
 }
-.banner svg {
+.badge {
+  margin-inline-end: auto;
+  padding: 6px var(--s-4);
+  border-radius: var(--r-pill);
+  background: var(--c-primary-soft);
+  color: var(--c-primary-strong);
+  font-size: var(--fs-s);
+  font-weight: 650;
+  white-space: nowrap;
+}
+@media (max-width: 359.98px) {
+  .badge {
+    padding-inline: var(--s-2);
+    font-size: var(--fs-xs);
+  }
+  .top [role="timer"] {
+    padding-inline: var(--s-2);
+  }
+}
+.pause {
   flex: none;
-  color: var(--c-accent);
-}
-.columns {
   display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  border: 1px solid var(--c-border);
+  border-radius: 50%;
+  background: var(--c-surface);
+  color: var(--c-primary);
+  cursor: pointer;
+}
+.paused {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   gap: var(--s-4);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  align-items: start;
+  padding-block: var(--s-7);
+  text-align: center;
+}
+.done {
+  border-color: var(--c-primary);
+  background: var(--c-primary-soft);
+}
+
+.start {
+  max-width: 44rem;
+  margin-inline: auto;
+  padding-bottom: var(--s-5);
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-2);
+  list-style: none;
+}
+.facts li {
+  padding: var(--s-3) var(--s-1);
+  border-radius: var(--r-m);
+  background: var(--c-primary-soft);
+  font-size: var(--fs-s);
+  line-height: 1.3;
+  text-align: center;
+}
+.facts strong {
+  display: block;
+  color: var(--c-primary);
+  font-size: var(--fs-2xl);
+  line-height: 1.2;
+}
+.go {
+  width: 100%;
+  min-height: 56px;
+  border-radius: 14px;
+}
+.conditions > summary {
+  width: fit-content;
+  padding-block: 10px;
+  color: var(--c-primary-strong);
+  font-weight: 650;
+  cursor: pointer;
 }
 .heading {
-  margin-bottom: var(--s-3);
   font-size: var(--fs-l);
 }
 .params {
@@ -32,9 +104,6 @@
   padding: var(--s-2) 0;
   border-bottom: 1px solid var(--c-border);
 }
-.params div:last-child {
-  border-bottom: 0;
-}
 .params dt {
   color: var(--c-text-muted);
 }
@@ -43,26 +112,6 @@
   font-weight: 650;
   text-align: right;
 }
-.composition {
-  margin-bottom: var(--s-2);
-  list-style: none;
-}
-.composition li {
-  display: flex;
-  align-items: baseline;
-  gap: var(--s-3);
-  padding: var(--s-1) 0;
-}
-.count {
-  min-width: 2ch;
-  color: var(--c-primary);
-  font-size: var(--fs-l);
-  font-weight: 750;
-  text-align: right;
-}
-.sourcesTitle {
-  margin: var(--s-4) 0 var(--s-2);
-}
 .sources {
   padding-left: var(--s-5);
   font-size: var(--fs-s);
@@ -70,338 +119,4 @@
 }
 .sources li + li {
   margin-top: var(--s-2);
-}
-.verification {
-  display: flex;
-  gap: var(--s-2);
-  padding: var(--s-3) var(--s-4);
-  border-radius: var(--r-m);
-  background: var(--c-warning-soft);
-  color: var(--c-warning);
-  font-size: var(--fs-s);
-}
-.verification svg {
-  flex: none;
-}
-.pictures {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--s-2);
-}
-/* The size is known before the file arrives, so a loading picture moves nothing. */
-.pictures > button {
-  width: min(100%, var(--w), calc(var(--picture-h) * var(--ratio)));
-}
-.pictures img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: var(--r-s);
-}
-.monitorStage {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: var(--s-5) var(--s-4) var(--s-2);
-  border-radius: var(--r-l);
-  background: var(--c-stage);
-}
-/*
- * One size for every question: it depends on the screen only, never on the content.
- * svh, not dvh: the monitor must not grow when a phone hides its address bar.
- */
-.monitorBezel {
-  --picture-h: clamp(12rem, calc(100svh - 30.75rem), 19rem);
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-  width: min(100%, 82rem);
-  height: clamp(30rem, calc(100svh - var(--header-h) - env(safe-area-inset-top) - var(--s-5)), 46rem);
-  scroll-margin-top: calc(var(--header-h) + env(safe-area-inset-top) + var(--s-2));
-  padding: 18px 18px 0;
-  border: 1px solid #0c0f14;
-  border-radius: 24px 24px 13px 13px;
-  background: linear-gradient(145deg, #323944, #171b21 40%, #242a33);
-  box-shadow: 0 18px 36px rgb(14 20 30 / 24%), inset 0 1px 0 rgb(255 255 255 / 15%);
-}
-.monitorCamera {
-  position: absolute;
-  top: 7px;
-  left: 50%;
-  width: 5px;
-  height: 5px;
-  border: 1px solid #4a515c;
-  border-radius: 50%;
-  background: #080a0d;
-  transform: translateX(-50%);
-}
-.monitorLowerBezel {
-  display: flex;
-  flex: none;
-  min-height: 24px;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  color: #b9c0cb;
-  font-size: 0.68rem;
-  font-weight: 650;
-  letter-spacing: 0.04em;
-}
-.monitorPower {
-  position: absolute;
-  right: 4px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #6ecb8b;
-  box-shadow: 0 0 5px rgb(110 203 139 / 60%);
-}
-.monitorStand {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  filter: drop-shadow(0 7px 5px rgb(17 24 39 / 15%));
-}
-.monitorNeck {
-  width: 74px;
-  height: 42px;
-  background: linear-gradient(90deg, #9ca3af, #d5d9e0 46%, #8c939e);
-  clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%);
-}
-.monitorFoot {
-  width: min(230px, 40vw);
-  height: 12px;
-  border-radius: 5px 5px 16px 16px;
-  background: linear-gradient(180deg, #d7dbe1, #818894);
-}
-
-.examConsole {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: var(--s-2);
-  min-height: 0;
-  padding: var(--s-2);
-  border: 1px solid var(--c-border);
-  border-radius: var(--r-l);
-}
-.examConsoleHeader {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s-4);
-  padding: var(--s-2) var(--s-4);
-  border-radius: var(--r-m);
-  background: var(--c-exam);
-  color: #fff;
-}
-.consoleEyebrow {
-  font-size: var(--fs-l);
-  font-weight: 750;
-}
-.unanswered {
-  color: #cdd5e6;
-  font-size: var(--fs-s);
-}
-.timer {
-  display: flex;
-  align-items: center;
-  gap: var(--s-2);
-  font-variant-numeric: tabular-nums;
-}
-.timer strong {
-  min-width: 5ch;
-  font-size: var(--fs-l);
-}
-.timerWarning {
-  color: #ffe08a;
-}
-.examLayout {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: var(--s-2);
-  min-height: 0;
-}
-.examQuestionPanel {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-width: 0;
-  min-height: 0;
-  padding: var(--s-3);
-  border: 1px solid var(--c-border);
-  border-radius: var(--r-m);
-  background: var(--c-surface);
-}
-/* A long question scrolls here; the buttons below stay where they are. */
-.examQuestionPanel > article {
-  flex: 1;
-  gap: var(--s-3);
-  max-width: none;
-  min-height: 0;
-  padding: 0 var(--s-1);
-  overflow-y: auto;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  scrollbar-gutter: stable;
-}
-/* Fades the cut edge, which tells that the question goes on. */
-.examQuestionPanel > article::after {
-  position: sticky;
-  bottom: 0;
-  flex: none;
-  height: var(--s-5);
-  background: linear-gradient(transparent, var(--c-surface));
-  content: "";
-  pointer-events: none;
-}
-.examQuestionPanel fieldset button {
-  min-height: var(--tap);
-  padding: var(--s-2) var(--s-3);
-}
-.examPaletteBottom {
-  display: grid;
-  flex: none;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 0 var(--s-4);
-  padding: var(--s-1) var(--s-3);
-  border: 1px solid var(--c-border);
-  border-radius: var(--r-m);
-  background: var(--c-surface);
-}
-.paletteTitle {
-  margin: 0;
-  font-size: var(--fs-s);
-  white-space: nowrap;
-}
-.questionNav {
-  display: flex;
-  min-width: 0;
-  gap: 5px;
-  overflow-x: auto;
-  padding: 4px;
-  scrollbar-width: thin;
-}
-.questionNumber {
-  flex: 1 0 32px;
-  max-width: 48px;
-  min-height: 36px;
-  border: 1px solid var(--c-border);
-  border-radius: var(--r-s);
-  background: var(--c-surface);
-  color: var(--c-text);
-  font-size: var(--fs-xs);
-  font-weight: 650;
-  cursor: pointer;
-}
-.questionNumber[aria-current="step"] {
-  outline: 3px solid var(--c-primary);
-  outline-offset: 1px;
-}
-.questionNumber.numberAnswered {
-  border-color: var(--c-success);
-  background: var(--c-success-soft);
-}
-.questionNumber.numberMarked {
-  border: 2px dashed var(--c-warning);
-  box-shadow: inset 0 -3px 0 var(--c-warning);
-}
-.legend {
-  display: none;
-  flex-wrap: wrap;
-  grid-column: 1 / -1;
-  gap: var(--s-2) var(--s-4);
-  margin: 0;
-  padding: 0;
-  color: var(--c-text-muted);
-  font-size: var(--fs-xs);
-  list-style: none;
-}
-.legend li {
-  display: flex;
-  align-items: center;
-  gap: var(--s-2);
-}
-.legend span {
-  width: 12px;
-  height: 12px;
-  border: 1px solid var(--c-border);
-  border-radius: 3px;
-}
-.legendAnswered { background: var(--c-success-soft); border-color: var(--c-success) !important; }
-.legendMarked { border: 2px dashed var(--c-warning) !important; }
-/* Equal cells: "Mark" and "Unmark" have different lengths and must not move their neighbours. */
-.examControls {
-  display: grid;
-  flex: none;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--s-2);
-  margin-top: var(--s-2);
-}
-.examControls > button {
-  min-height: 3.5rem;
-  padding-inline: var(--s-2);
-}
-@media (min-width: 900px) {
-  .withPicture > article {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: auto auto 1fr auto;
-    align-items: start;
-    column-gap: var(--s-4);
-  }
-  .withPicture > article > :is(div:first-child, h2),
-  .withPicture > article::after {
-    grid-column: 1 / -1;
-  }
-}
-/* Without its title the row of numbers fits all twenty on a small laptop or a tablet. */
-@media (max-width: 1179.98px) {
-  .examPaletteBottom { grid-template-columns: minmax(0, 1fr); }
-  .paletteTitle { display: none; }
-}
-@media (min-width: 900px) and (min-height: 860px) {
-  .legend { display: flex; padding-bottom: var(--s-1); }
-}
-@media (max-width: 899.98px) {
-  .examControls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 767.98px) {
-  .monitorStage { padding: var(--s-2) 0; background: transparent; }
-  .monitorBezel {
-    --picture-h: 11rem;
-    height: clamp(30rem, calc(100svh - var(--header-h) - var(--bottom-h) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - var(--s-4)), 46rem);
-    padding: 6px 6px 0;
-    border-width: 2px;
-    border-radius: 12px 12px 7px 7px;
-  }
-  .monitorCamera { top: 1px; width: 3px; height: 3px; }
-  .monitorLowerBezel { min-height: 18px; font-size: 0.58rem; }
-  .monitorStand { display: none; }
-  .examConsole { gap: var(--s-1); padding: var(--s-1); border-radius: var(--r-m); }
-  .examConsoleHeader { padding: var(--s-1) var(--s-3); }
-  .consoleEyebrow { white-space: nowrap; }
-  .timer { flex-direction: column; align-items: flex-end; gap: 0; }
-  .timer svg { display: none; }
-  .timer span { font-size: var(--fs-xs); white-space: nowrap; }
-  .timer strong { text-align: right; }
-  .examLayout { gap: var(--s-1); }
-  .examQuestionPanel { padding: var(--s-2); }
-  .examPaletteBottom { padding: 0 var(--s-1); }
-  .questionNumber { flex-basis: 36px; }
-  .examControls { gap: var(--s-1); }
-  .examControls > button { min-height: var(--tap); padding-block: var(--s-1); }
-}
-
-.start {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--s-2);
 }

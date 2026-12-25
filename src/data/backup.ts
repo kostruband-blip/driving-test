@@ -27,6 +27,7 @@ const SCHEMAS: Readonly<Record<string, z.ZodType>> = {
   "exam-history": z.array(examRunSchema).max(20),
   favorites: favoritesSchema,
   training: trainingSessionSchema.nullable(),
+  "card-sitting": trainingSessionSchema.nullable(),
   cards: cardDeckSchema,
   "topic-runs": topicRunsSchema,
   days: dayHistorySchema,

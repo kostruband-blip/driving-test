@@ -1,15 +1,4 @@
-.summary {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s-2) var(--s-4);
-  max-width: 44rem;
-  min-height: 44px;
-  font-weight: 600;
-}
 .list {
-  max-width: 44rem;
   padding: var(--s-3) var(--s-4);
   border: 1px solid var(--c-border);
   border-radius: var(--r-m);

@@ -39,7 +39,7 @@ export default function Favorites() {
         <>
           <div className="actions">
             <ButtonLink to={to("practice/training?preset=favorites")} icon={<Target size={18} aria-hidden />}>{t.favorites.train}</ButtonLink>
-            <ButtonLink variant="secondary" to={to("learn/cards")} icon={<Layers size={18} aria-hidden />}>{t.favorites.cards}</ButtonLink>
+            <ButtonLink variant="secondary" to={to("learn/cards?set=favorites")} icon={<Layers size={18} aria-hidden />}>{t.favorites.cards}</ButtonLink>
           </div>
           <ul className={styles.items}>
             {items.map(({ question, topicId }) => {

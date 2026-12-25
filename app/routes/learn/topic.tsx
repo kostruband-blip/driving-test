@@ -14,14 +14,14 @@ import { ExternalLink } from "~/components/ui/ExternalLink";
 import { PageHeader } from "~/components/ui/PageHeader";
 import { useI18n } from "~/i18n/context";
 import { useAppState } from "~/state/app-state";
-import { findScope } from "~/state/scope";
+import { findPublicScope } from "~/state/scope";
 import { useScope, useScopeLinks } from "~/state/scope-context";
 import type { Route } from "./+types/topic";
 import styles from "./topic.module.css";
 
 /** Runs while the site is built: the summary of the topic and the few questions that go with it. */
 export async function loader({ params }: Route.LoaderArgs) {
-  const found = findScope(params.jurisdiction, params.category);
+  const found = findPublicScope(params.jurisdiction, params.category);
   if (!found) return { summary: null, questions: [] };
   const topicId = `${found.scope.jurisdictionId}:t:${params.topic}`;
   const summary = await staticContent.getTopicSummary(found.scope, topicId);

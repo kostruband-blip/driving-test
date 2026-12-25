@@ -46,7 +46,7 @@ const hash = async (names) => {
 const media = files.filter((file) => file.startsWith("media/"));
 const rest = files.filter((file) => !file.startsWith("media/"));
 const caches = { app: `gdt-app-${await hash([...rest, "404.html"])}`, media: `gdt-media-${await hash(media)}` };
-const shell = rest.filter((file) => /^assets\/.*\.(js|css|woff2)$/.test(file) || /^[^/]+\.(svg|png|webmanifest)$/.test(file));
+const shell = rest.filter((file) => /^assets\/.*\.(js|css|woff2|webp)$/.test(file) || /^[^/]+\.(svg|png|webmanifest)$/.test(file));
 const template = await readFile(new URL("sw.template.js", import.meta.url), "utf8");
 await writeFile(new URL("sw.js", client), template
   .replace("__VERSION__", caches.app.slice("gdt-app-".length))

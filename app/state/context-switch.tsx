@@ -1,7 +1,7 @@
 import { type ReactNode, createContext, useCallback, useContext, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 
-import { findJurisdiction } from "@/data/registry";
+import { findJurisdiction } from "@/data/public-registry";
 import type { Scope } from "@/domain/jurisdiction/schema";
 import { Button } from "~/components/ui/Button";
 import { Modal } from "~/components/ui/Dialog";

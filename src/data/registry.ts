@@ -1,6 +1,7 @@
 import { type Jurisdiction, jurisdictionSchema } from "../domain/jurisdiction/schema.ts";
 
-/** The list of jurisdictions. Small and safe to ship to every page (unlike their content). */
+/** Build-time registry of all jurisdictions, including internal planned content.
+ * The browser uses public-registry.ts instead, so planned countries are not shipped. */
 const files = import.meta.glob<unknown>("../../content/*/jurisdiction.json", { eager: true, import: "default" });
 
 export const JURISDICTIONS: readonly Jurisdiction[] = Object.values(files)

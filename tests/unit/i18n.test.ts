@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { formatDate } from "~/i18n/index";
+import { LOCALES, PLANNED_LOCALES, formatDate } from "~/i18n/index";
 import { pluralForm } from "~/i18n/plural";
 import { ru } from "~/i18n/ru";
 import { uk } from "~/i18n/uk";
@@ -17,6 +17,11 @@ function shape(value: unknown, path = ""): string[] {
 }
 
 describe("dictionaries", () => {
+  it("offer Ukrainian and Russian, without Portuguese", () => {
+    expect(LOCALES).toEqual(["uk", "ru"]);
+    expect(PLANNED_LOCALES.map(({ code }) => code)).not.toContain("pt");
+  });
+
   it("have the same structure and no empty strings", () => {
     expect(shape(ru).sort()).toEqual(shape(uk).sort());
   });

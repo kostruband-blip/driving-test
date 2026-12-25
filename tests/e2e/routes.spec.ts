@@ -1,12 +1,12 @@
 import { prerenderPaths } from "../../scripts/prerender-paths";
-import { expect, h1, isPhone, test, visit } from "./fixtures";
+import { expect, h1, openMenu, openSection, test, visit } from "./fixtures";
 
 /** Every pre-rendered page answers, and every internal link and anchor on it works. */
 test("no page is missing and no internal link is broken", async ({ request }, info) => {
   test.skip(info.project.name !== "desktop", "the pages are the same for every screen");
   test.setTimeout(120_000);
 
-  // Brazil is reached through the country selector, so start from the full list of pages.
+  // Start from every prerendered page of the public Ukraine/B app.
   const expected = prerenderPaths().map((path) => path.replace(/\/?$/, "/"));
   const queue = [...expected];
   const pages = new Map<string, string>();
@@ -52,7 +52,7 @@ test("the site carries the licences of what it bundles", async ({ request }) => 
 test.describe("unknown addresses", () => {
   test.use({ allowNotFound: true });
 
-  for (const path of ["/uk/xx", "/uk/ua/c", "/uk/ua/b/learn/topics/nope", "/ru/ua/b/nothing", "/en/ua/b"]) {
+  for (const path of ["/uk/xx", "/uk/br/b", "/uk/ua/c", "/uk/ua/b/learn/topics/nope", "/ru/ua/b/nothing", "/en/ua/b"]) {
     test(`${path} says that there is no such page`, async ({ page }) => {
       const response = await page.goto(path, { waitUntil: "networkidle" });
       expect(response?.status()).toBe(404);
@@ -81,16 +81,16 @@ test("the filter of all functions narrows the list, by pointer and by arrow keys
   await expect(page.getByRole("tab", { name: "Візуальне навчання" })).toBeFocused();
 });
 
-test("every section of the navigation opens", async ({ page }) => {
-  test.skip(isPhone(page), "the sidebar lists every section");
+test("every section of the menu opens", async ({ page }) => {
   await visit(page, "/uk/ua/b");
-  const nav = page.getByRole("navigation", { name: "Основна навігація" });
-  const names = await nav.getByRole("link").locator("span:first-of-type").allTextContents();
-  expect(names).toHaveLength(16);
+  const names = await (await openMenu(page)).getByRole("listitem").getByRole("link").locator("span:first-of-type").allTextContents();
+  expect(names).toHaveLength(18);
+  await page.keyboard.press("Escape");
   for (const name of names) {
-    await nav.getByRole("link", { name: new RegExp(`^${name}`) }).click();
-    await expect(h1(page)).toBeVisible();
+    await openSection(page, name);
+    await expect(h1(page)).toHaveCount(1);
     await expect(page.getByText("Сторінку не знайдено")).toBeHidden();
-    await expect(nav.getByRole("link", { name: new RegExp(`^${name}`) })).toHaveAttribute("aria-current", "page");
+    await expect((await openMenu(page)).getByRole("link", { name: new RegExp(`^${name}`) })).toHaveAttribute("aria-current", "page");
+    await page.keyboard.press("Escape");
   }
 });

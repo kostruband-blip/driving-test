@@ -33,5 +33,8 @@ export interface Scope {
   categoryCode: string;
 }
 
+/** The single learning context published by the current Ukraine-only app. */
+export const PUBLIC_SCOPE = { jurisdictionId: "ua", categoryCode: "B" } as const;
+
 export const scopeKey = (scope: Scope): string => `${scope.jurisdictionId}-${scope.categoryCode}`;
 export const categoryId = (scope: Scope): string => `${scope.jurisdictionId}:${scope.categoryCode}`;

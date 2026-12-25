@@ -13,7 +13,7 @@ import type { TopicRuns } from "@/domain/progress/topic-runs";
 import type { QuestionProgress } from "@/domain/progress/questions";
 import { type Scope, scopeKey } from "@/domain/jurisdiction/schema";
 import type { Preferences } from "@/domain/user/preferences";
-import { DEFAULT_SCOPE, type ScopeInfo, findScope, preferredScope } from "./scope";
+import { DEFAULT_SCOPE, type ScopeInfo, findPublicScope } from "./scope";
 
 /** Everything the learner's browser remembers. A server can replace this later. */
 export const repositories = createUserRepositories(browserStore());
@@ -32,6 +32,7 @@ interface AppState {
   /** Saves an exam; the answers of a finished one also count for the progress and the mistakes, once. */
   saveExamRun: (scope: Scope, run: ExamRun, answers: readonly GradedAnswer[]) => Promise<void>;
   saveTraining: (scope: Scope, session: TrainingSession) => Promise<void>;
+  saveCardSitting: (scope: Scope, session: TrainingSession) => Promise<void>;
   toggleFavorite: (scope: Scope, questionId: string, topicId: string) => Promise<void>;
   rateCard: (scope: Scope, questionId: string, topicId: string, rating: CardRating) => Promise<void>;
   /** Grows with every change of the saved data, so that views read it again. */
@@ -126,6 +127,10 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     (scope: Scope, session: TrainingSession) => enqueue(() => repositories.training.save(scope, session)),
     [enqueue],
   );
+  const saveCardSitting = useCallback(
+    (scope: Scope, session: TrainingSession) => enqueue(() => repositories.cardSitting.save(scope, session)),
+    [enqueue],
+  );
   const toggleFavorite = useCallback(
     (scope: Scope, questionId: string, topicId: string) =>
       change(() => repositories.favorites.toggle(scope, questionId, topicId, new Date())),
@@ -154,7 +159,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   );
 
   const value = {
-    preferences, corrupted, savePreferences, recordTopicOpened, recordQuestionAnswer, recordTopicAnswer, restartTopic, saveExamRun, saveTraining,
+    preferences, corrupted, savePreferences, recordTopicOpened, recordQuestionAnswer, recordTopicAnswer, restartTopic, saveExamRun, saveTraining, saveCardSitting,
     toggleFavorite, rateCard, revision, clearData, exportBackup, restoreBackup,
   };
   return <AppStateContext value={value}>{children}</AppStateContext>;
@@ -195,9 +200,7 @@ export const useDayHistory = (scope: Scope): DayHistory | null => useSaved(scope
 /** The schedule of repetitions of every question met so far. */
 export const useCardDeck = (scope: Scope): CardDeck | null => useSaved(scope, cards.load);
 
-/** The study context for pages whose address has no country (profile, settings). */
+/** The fixed study context for pages whose address has no country (profile, settings). */
 export function useCurrentScope(): ScopeInfo {
-  const { preferences } = useAppState();
-  const scope = preferredScope(preferences) ?? DEFAULT_SCOPE;
-  return findScope(scope.jurisdictionId, scope.categoryCode) as ScopeInfo;
+  return findPublicScope(DEFAULT_SCOPE.jurisdictionId, DEFAULT_SCOPE.categoryCode) as ScopeInfo;
 }

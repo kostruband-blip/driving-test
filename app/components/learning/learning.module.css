@@ -2,10 +2,10 @@
   display: flex;
   flex-direction: column;
   gap: var(--s-4);
-  max-width: 44rem;
-  padding: var(--s-5);
+  max-width: 60rem;
+  padding: var(--s-3);
   border: 1px solid var(--c-border);
-  border-radius: var(--r-l);
+  border-radius: 20px;
   background: var(--c-surface);
   box-shadow: var(--shadow-1);
   scroll-margin-top: calc(var(--header-h) + var(--s-3));
@@ -26,15 +26,38 @@
   color: var(--c-text-muted);
   font-size: var(--fs-s);
 }
-.action {
-  margin-block: calc(-1 * var(--s-2));
-  margin-inline: auto calc(-1 * var(--s-2));
+.title {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
 }
-/* The star stays beside the counter; the longer source line goes under both. */
-@media (max-width: 479px) {
-  .meta {
-    flex-basis: 100%;
-    order: 1;
+.title > h2 {
+  flex: 1;
+  min-width: 0;
+}
+.title > button {
+  flex: none;
+  margin: -8px -6px -8px 0;
+}
+/* The question does not look chosen only because the reader was led to it. */
+.text:focus {
+  outline: none;
+}
+.withMedia {
+  display: grid;
+  gap: var(--s-3);
+}
+@media (min-width: 700px) {
+  .question {
+    padding: var(--s-5);
+  }
+  .pictures img {
+    max-height: 60svh;
+  }
+  .withMedia {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--s-5);
   }
 }
 .text {
@@ -139,20 +162,33 @@
 }
 .pictures img {
   display: block;
+  width: auto;
   max-width: 100%;
   height: auto;
+  /* The answers stay in sight under the picture. */
+  max-height: 34svh;
   border-radius: var(--r-s);
 }
 .explanation,
 .lawNote {
-  max-width: 44rem;
-  padding: var(--s-4);
-  border-inline-start: 4px solid var(--c-primary);
-  border-radius: var(--r-s);
-  background: var(--c-surface);
+  padding: var(--s-3);
+  border-radius: var(--r-m);
+  background: var(--c-primary-soft);
+}
+.explanation {
+  display: flex;
+  gap: var(--s-3);
+}
+.explanation > svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--c-primary);
+}
+.explanation > div {
+  flex: 1;
+  min-width: 0;
 }
 .lawNote {
-  border-color: var(--c-warning);
   background: var(--c-warning-soft);
 }
 :is(.explanation, .lawNote) :is(h3, h4) {
@@ -171,7 +207,10 @@
   padding-left: 1.25rem;
 }
 .explanation summary {
-  padding-block: var(--s-2);
+  width: fit-content;
+  padding-block: 10px;
+  color: var(--c-primary-strong);
+  font-weight: 650;
   cursor: pointer;
 }
 .explanation dl > div {
@@ -183,39 +222,14 @@
   margin: 0;
 }
 .draft {
-  width: fit-content;
-  padding: 0 var(--s-2);
-  border: 1px dashed var(--c-warning);
-  border-radius: var(--r-s);
   color: var(--c-warning);
+  font-size: var(--fs-s);
 }
 .starred {
   color: var(--c-warning);
 }
 .starred svg {
   fill: var(--c-accent);
-}
-.printed {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-2);
-  list-style: none;
-}
-.printed li {
-  display: flex;
-  align-items: center;
-  gap: var(--s-3);
-  padding: var(--s-2) var(--s-3);
-  border-inline-start: 3px solid var(--c-border);
-  line-height: 1.4;
-}
-.printed .printedRight {
-  border-color: var(--c-success);
-  border-radius: var(--r-s);
-  background: var(--c-success-soft);
-}
-.printedRight .verdict {
-  color: var(--c-success);
 }
 .translated {
   color: var(--c-text-muted);
@@ -236,13 +250,6 @@
   background: var(--c-surface);
   font: inherit;
   resize: vertical;
-}
-/* Inside the card of the question the text needs no second frame around it. */
-.question > :is(.explanation, .lawNote) {
-  max-width: none;
-}
-.question > .explanation {
-  background: var(--c-bg);
 }
 .keysHint {
   display: none;

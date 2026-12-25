@@ -1,6 +1,7 @@
 import { staticContent } from "@/data/static-content";
-import { JURISDICTIONS } from "@/data/registry";
+import { JURISDICTIONS } from "@/data/public-registry";
 import type { Source } from "@/domain/content/schema";
+import { PUBLIC_SCOPE } from "@/domain/jurisdiction/schema";
 import { ExternalLink } from "~/components/ui/ExternalLink";
 import { PageHeader } from "~/components/ui/PageHeader";
 import { useI18n } from "~/i18n/context";
@@ -10,9 +11,11 @@ import { useCurrentScope } from "~/state/app-state";
 import type { Route } from "./+types/sources";
 import styles from "./sources.module.css";
 
+const publicJurisdictions = JURISDICTIONS.filter((jurisdiction) => jurisdiction.id === PUBLIC_SCOPE.jurisdictionId);
+
 export async function loader() {
   const sources: Record<string, Source[]> = {};
-  for (const jurisdiction of JURISDICTIONS) sources[jurisdiction.id] = await staticContent.getSources(jurisdiction.id);
+  for (const jurisdiction of publicJurisdictions) sources[jurisdiction.id] = await staticContent.getSources(jurisdiction.id);
   return { sources };
 }
 
@@ -35,7 +38,7 @@ export default function Sources({ loaderData }: Route.ComponentProps) {
           <li key={line}>{line}</li>
         ))}
       </ul>
-      {JURISDICTIONS.map((jurisdiction) => (
+      {publicJurisdictions.map((jurisdiction) => (
         <section key={jurisdiction.id} aria-labelledby={`sources-${jurisdiction.id}`}>
           <div className="section-head">
             <h2 id={`sources-${jurisdiction.id}`}>{t.sources.listTitle(jurisdiction.countryName[locale])}</h2>

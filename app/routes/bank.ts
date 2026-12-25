@@ -1,5 +1,5 @@
 import { staticContent } from "@/data/static-content";
-import { JURISDICTIONS } from "@/data/registry";
+import { PUBLIC_SCOPE } from "@/domain/jurisdiction/schema";
 import type { LearnerNote, QuestionTranslation } from "@/data/content-repository";
 import { UI_LOCALES } from "@/domain/content/common";
 import type { LearnerExplanation } from "@/domain/content/explanation";
@@ -26,9 +26,7 @@ export type TranslationPayload = Record<string, QuestionTranslation>;
  * has its own files, fetched when a question of it is shown.
  */
 export async function loader({ params }: Route.LoaderArgs) {
-  const scopes = JURISDICTIONS.flatMap((jurisdiction) =>
-    jurisdiction.categories.map((category) => ({ jurisdictionId: jurisdiction.id, categoryCode: category.code })),
-  );
+  const scopes = [PUBLIC_SCOPE];
   for (const scope of scopes) {
     if (!params.file.startsWith(bankFile(scope).replace(/json$/, ""))) continue;
     const sets = await staticContent.getQuestionSets(scope);

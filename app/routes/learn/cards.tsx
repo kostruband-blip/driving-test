@@ -1,69 +1,173 @@
-import { Eye, Layers } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
+import { Layers, SlidersHorizontal } from "lucide-react";
+import { useEffect, useId, useState } from "react";
+import { useSearchParams } from "react-router";
 
-import { type CardRating, type CardSet, CARD_RATINGS, CARD_SETS, buildCardQueue } from "@/domain/learning/cards";
-import { AnswerExplanation } from "~/components/learning/AnswerExplanation";
+import { type CardSet, CARD_SETS, buildCardQueue } from "@/domain/learning/cards";
+import { type TrainingSession, isTrainingFinished } from "@/domain/learning/training";
 import { BankError } from "~/components/learning/BankError";
 import { ChoiceGroup } from "~/components/learning/ChoiceGroup";
-import { FavoriteButton } from "~/components/learning/FavoriteButton";
-import { KeysHint } from "~/components/learning/KeysHint";
-import { PrintedOptions } from "~/components/learning/PrintedOptions";
-import { QuestionCard } from "~/components/learning/QuestionCard";
-import { QuestionTranslation, useTranslation } from "~/components/learning/QuestionTranslation";
-import { ReportQuestion } from "~/components/learning/ReportQuestion";
-import { QuestionPictures } from "~/components/learning/QuestionPictures";
+import { Quiz } from "~/components/learning/Quiz";
+import { ResultCard } from "~/components/learning/ResultCard";
+import play from "~/components/learning/play.module.css";
 import styles from "~/components/learning/study.module.css";
+import { useFreshAddress } from "~/components/learning/use-fresh-address";
 import { Button, ButtonLink } from "~/components/ui/Button";
 import { Card } from "~/components/ui/Card";
-import { PageHeader } from "~/components/ui/PageHeader";
+import { APP_NAME, PageHeader } from "~/components/ui/PageHeader";
 import { EmptyState, LoadingState } from "~/components/ui/States";
 import { useI18n } from "~/i18n/context";
-import { useAppState, useCardDeck, useFavorites } from "~/state/app-state";
-import { useAnswerKeys } from "~/state/use-answer-keys";
-import { type QuestionBank, useQuestionBank, useTopicTexts } from "~/state/question-bank";
+import { repositories, useAppState, useCardDeck, useFavorites } from "~/state/app-state";
+import { useQuestionBank } from "~/state/question-bank";
 import { useScope, useScopeLinks } from "~/state/scope-context";
+import { useHydrated } from "~/state/use-hydrated";
 
-/** Recall the answer, look at it, say how it went: the card comes back sooner or later accordingly. */
+/**
+ * Cards start at once: those whose day has come, then new ones. An answer decides by itself when
+ * the card returns, so the learner is not asked how well they remember.
+ */
 export default function Cards() {
   const { t } = useI18n();
-  const { scope } = useScope();
+  const { scope, content, jurisdiction } = useScope();
   const { to, home } = useScopeLinks();
+  const { jurisdictionId, categoryCode } = scope;
+  const { recordQuestionAnswer, rateCard, saveCardSitting } = useAppState();
   const { bank, failed, retry } = useQuestionBank();
   const deck = useCardDeck(scope);
   const favorites = useFavorites(scope);
-  const [sitting, setSitting] = useState<{ id: number; ids: string[] } | null>(null);
+  const hydrated = useHydrated();
+  const [searchParams] = useSearchParams();
+  const { clearing, clear } = useFreshAddress();
+  const asked = CARD_SETS.find((set) => set === searchParams.get("set"));
+
+  /** undefined until the storage has been read. */
+  const [sitting, setSitting] = useState<TrainingSession | null | undefined>(undefined);
+  const [view, setView] = useState<"cards" | "result" | "setup">("cards");
+
+  useEffect(() => {
+    let active = true;
+    void repositories.cardSitting.load({ jurisdictionId, categoryCode }).then(({ value }) => {
+      if (active) setSitting(value && !isTrainingFinished(value) ? value : null);
+    });
+    return () => { active = false; };
+  }, [jurisdictionId, categoryCode]);
+
+  const save = async (next: TrainingSession) => {
+    setSitting(next);
+    await saveCardSitting(scope, next);
+  };
+  const queueFor = (set: CardSet, topicId: string | null) =>
+    buildCardQueue(bank!.pool, deck!, { set, topicId, favoriteIds: new Set(Object.keys(favorites!.questions)), now: new Date() });
+  const start = (questionIds: string[]) => {
+    setView("cards");
+    clear();
+    // Without storage the cards still work; what fails is said at the first answer.
+    save({
+      id: crypto.randomUUID(),
+      config: { topicIds: [], source: "all", order: "sequential", count: null },
+      questionIds,
+      answers: {},
+      startedAt: new Date().toISOString(),
+    }).catch(() => undefined);
+  };
+
+  const ready = hydrated && sitting !== undefined && bank !== null && bank.pool.length > 0 && deck !== null && favorites !== null;
+  const mustStart = ready && view === "cards" && (sitting === null || asked !== undefined);
+  useEffect(() => {
+    if (!mustStart) return;
+    const { ids } = queueFor(asked ?? "scheduled", null);
+    if (ids.length > 0) start(ids);
+    else setView("setup");
+    // Runs once for every time cards are wanted and there are none; what it reads is then ready.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mustStart]);
 
   if (failed) return <BankError title={t.cards.title} onRetry={retry} />;
-  return (
-    <div className="stack">
-      <PageHeader
-        title={t.cards.title}
-        lead={t.cards.lead}
-        crumbs={[home, { label: t.learn.title, to: to("learn") }, { label: t.cards.title }]}
-      />
-      {bank === null || deck === null || favorites === null ? (
-        <LoadingState label={t.common.loading} />
-      ) : bank.pool.length === 0 ? (
+  const title = <><title>{`${t.cards.title} · ${APP_NAME}`}</title><h1 className="visually-hidden">{t.cards.title}</h1></>;
+  if (bank?.pool.length === 0) {
+    return (
+      <div className="stack">
+        <PageHeader title={t.cards.title} crumbs={[home, { label: t.cards.title }]} />
         <EmptyState icon={Layers} title={t.cards.emptyTitle}><p>{t.learn.emptyText}</p></EmptyState>
-      ) : sitting ? (
-        <Sitting key={sitting.id} ids={sitting.ids} bank={bank} onEnd={() => setSitting(null)} />
-      ) : (
-        <Setup
-          queueFor={(set, topicId) => buildCardQueue(bank.pool, deck, { set, topicId, favoriteIds: new Set(Object.keys(favorites.questions)), now: new Date() })}
-          onStart={(ids) => setSitting({ id: Date.now(), ids })}
-        />
-      )}
-    </div>
+      </div>
+    );
+  }
+  if (!ready || clearing || (view !== "setup" && (!sitting || mustStart))) return <>{title}<LoadingState label={t.common.loading} /></>;
+
+  if (view === "setup" || !sitting) {
+    return (
+      <div className="stack">
+        <PageHeader title={t.cards.title} lead={t.cards.lead} crumbs={[home, { label: t.cards.title }]} />
+        <Setup queueFor={queueFor} initial={asked ?? "scheduled"} onStart={start} />
+      </div>
+    );
+  }
+
+  // A question can leave the bank between two visits.
+  const questions = sitting.questionIds.flatMap((id) => bank.byId.get(id)?.question ?? []);
+  const topics = new Map(content.topics.map((topic) => [topic.id, topic]));
+  const right = questions.filter((question) => sitting.answers[question.id] === question.answer).length;
+  if (view === "result") {
+    const again = questions.filter((question) => sitting.answers[question.id] !== question.answer);
+    return (
+      <>
+        {title}
+        <ResultCard title={t.cards.doneTitle} right={right} total={questions.length} advice={again.length > 0 ? t.play.adviceRepeat : t.play.adviceClean}>
+          <Button onClick={() => {
+            const { ids } = queueFor("scheduled", null);
+            if (ids.length > 0) start(ids);
+            else setView("setup");
+          }}>{t.cards.more}</Button>
+          {again.length > 0 ? <Button variant="secondary" onClick={() => start(again.map((question) => question.id))}>{t.training.repeatMissed(again.length)}</Button> : null}
+          <ButtonLink variant="secondary" to={to("practice/training")}>{t.cards.toTraining}</ButtonLink>
+        </ResultCard>
+      </>
+    );
+  }
+  return (
+    <>
+      {title}
+      <Quiz
+        key={sitting.id}
+        questions={questions}
+        language={jurisdiction.contentLanguage}
+        topicOf={(question) => topics.get(bank.byId.get(question.id)?.topicId ?? "")}
+        initialAnswers={sitting.answers}
+        initialRevealed={sitting.revealed}
+        finished={t.cards.finished}
+        note={t.cards.note}
+        onAnswer={async (questionId, choice, correct) => {
+          await Promise.all([
+            save({ ...sitting, answers: { ...sitting.answers, [questionId]: choice } }),
+            recordQuestionAnswer(scope, questionId, bank.byId.get(questionId)!.topicId, choice, correct),
+          ]);
+        }}
+        onReveal={async (questionId) => {
+          await Promise.all([
+            save({ ...sitting, revealed: [...(sitting.revealed ?? []), questionId] }),
+            // Read, not recalled: it comes back tomorrow.
+            rateCard(scope, questionId, bank.byId.get(questionId)!.topicId, "hard"),
+          ]);
+        }}
+        onRestart={() => { save({ ...sitting, answers: {}, revealed: [] }).catch(() => undefined); }}
+        onFinish={() => setView("result")}
+      />
+      <div className={play.more}>
+        <div className={play.pageActions}>
+          <Button variant="ghost" icon={<SlidersHorizontal size={18} aria-hidden />} onClick={() => setView("setup")}>{t.cards.settings}</Button>
+        </div>
+      </div>
+    </>
   );
 }
 
-function Setup({ queueFor, onStart }: {
+function Setup({ queueFor, initial, onStart }: {
   queueFor: (set: CardSet, topicId: string | null) => ReturnType<typeof buildCardQueue>;
+  initial: CardSet;
   onStart: (ids: string[]) => void;
 }) {
   const { locale, t } = useI18n();
   const { content } = useScope();
-  const [set, setSet] = useState<CardSet>("scheduled");
+  const [set, setSet] = useState<CardSet>(initial);
   const [topicId, setTopicId] = useState("");
   const topicSelect = useId();
   const queue = queueFor(set, topicId || null);
@@ -100,89 +204,5 @@ function Setup({ queueFor, onStart }: {
         <p className="muted small">{t.cards.how}</p>
       </form>
     </Card>
-  );
-}
-
-/** Enter shows the answer, 1–3 rate it: the same keys as the buttons in their order. */
-function CardKeys({ open, onOpen, onRate }: { open: boolean; onOpen: () => void; onRate: (rating: CardRating) => void }) {
-  const { t } = useI18n();
-  const keys = useAnswerKeys({
-    onNumber: open ? (number) => { const rating = CARD_RATINGS[number - 1]; if (rating) onRate(rating); } : undefined,
-    onEnter: open ? undefined : onOpen,
-  });
-  return keys ? <KeysHint>{t.cards.keysHint}</KeysHint> : null;
-}
-
-function Sitting({ ids, bank, onEnd }: { ids: string[]; bank: QuestionBank; onEnd: () => void }) {
-  const { t } = useI18n();
-  const { scope, content, jurisdiction } = useScope();
-  const { to } = useScopeLinks();
-  const { rateCard } = useAppState();
-  /** A forgotten card returns to the end of the same sitting. */
-  const [queue, setQueue] = useState(ids);
-  const [position, setPosition] = useState(0);
-  const [open, setOpen] = useState(false);
-  const [saveFailed, setSaveFailed] = useState(false);
-  const [counts, setCounts] = useState<Record<CardRating, number>>({ again: 0, hard: 0, good: 0 });
-  const heading = useRef<HTMLHeadingElement>(null);
-  const answer = useRef<HTMLParagraphElement>(null);
-
-  useEffect(() => heading.current?.focus({ preventScroll: position === 0 }), [position]);
-  useEffect(() => { if (open) answer.current?.focus(); }, [open]);
-
-  const item = bank.byId.get(queue[position] ?? "");
-  useTopicTexts(item?.topicId);
-  const translation = useTranslation(item?.question, item?.topicId);
-  if (!item) {
-    return (
-      <Card className="stack-s">
-        <h2 ref={heading} tabIndex={-1}>{t.cards.doneTitle}</h2>
-        <p>{t.cards.doneText(counts.good, counts.hard, counts.again)}</p>
-        {saveFailed ? <p role="alert" className="error-text">{t.cards.saveFailed}</p> : null}
-        <div className="actions">
-          <Button onClick={onEnd}>{t.cards.more}</Button>
-          <ButtonLink variant="secondary" to={to("practice/training")}>{t.cards.toTraining}</ButtonLink>
-        </div>
-      </Card>
-    );
-  }
-
-  const { question, topicId } = item;
-  const topic = content.topics.find((candidate) => candidate.id === topicId);
-  const rate = (rating: CardRating) => {
-    rateCard(scope, question.id, topicId, rating).then(() => setSaveFailed(false), () => setSaveFailed(true));
-    setCounts((current) => ({ ...current, [rating]: current[rating] + 1 }));
-    if (rating === "again") setQueue((current) => [...current, question.id]);
-    setOpen(false);
-    setPosition((current) => current + 1);
-  };
-
-  return (
-    <div className="stack-s">
-      <CardKeys open={open} onOpen={() => setOpen(true)} onRate={rate} />
-      <QuestionCard
-        counter={t.cards.counter(position + 1, queue.length)}
-        meta={t.quiz.reference(question.section, question.number)}
-        text={question.text}
-        textLang={jurisdiction.contentLanguage}
-        textRef={heading}
-        optionsLabel={t.quiz.options}
-        translation={<QuestionTranslation translation={translation} />}
-        media={<QuestionPictures question={question} />}
-        action={<FavoriteButton questionId={question.id} topicId={topicId} />}
-        after={open ? <AnswerExplanation question={question} topicId={topicId} officialRef={topic?.officialRef} /> : null}
-        footer={open ? CARD_RATINGS.map((rating) => (
-          <Button key={rating} variant={rating === "good" ? "primary" : "secondary"} onClick={() => rate(rating)}>{t.cards.ratings[rating]}</Button>
-        )) : <Button icon={<Eye size={18} aria-hidden />} onClick={() => setOpen(true)}>{t.cards.show}</Button>}
-      >
-        {open ? <p ref={answer} tabIndex={-1} className="muted small">{t.cards.rate}</p> : null}
-        <PrintedOptions question={question} language={jurisdiction.contentLanguage} showAnswer={open} translations={translation.shown?.options} />
-      </QuestionCard>
-      {saveFailed ? <p role="alert" className="error-text">{t.cards.saveFailed}</p> : null}
-      <div className="actions">
-        <Button variant="ghost" onClick={onEnd}>{t.cards.stop}</Button>
-        <ReportQuestion question={question} />
-      </div>
-    </div>
   );
 }

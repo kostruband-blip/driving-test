@@ -39,13 +39,16 @@ export const trainingSessionSchema = z.object({
   questionIds: z.array(z.string().min(1)).min(1),
   /** question id -> 1-based chosen option */
   answers: z.record(z.string(), z.number().int().positive()),
+  /** Cards whose answer was looked at without choosing one. */
+  revealed: z.array(z.string()).optional(),
   startedAt: z.iso.datetime(),
-}).strict().refine((session) => Object.keys(session.answers).every((id) => session.questionIds.includes(id)), {
+}).strict().refine((session) => [...Object.keys(session.answers), ...(session.revealed ?? [])].every((id) => session.questionIds.includes(id)), {
   message: "an answer belongs to a question outside this training",
 });
 export type TrainingSession = z.infer<typeof trainingSessionSchema>;
 
-export const answeredCount = (session: TrainingSession): number => Object.keys(session.answers).length;
+export const answeredCount = (session: TrainingSession): number =>
+  new Set([...Object.keys(session.answers), ...(session.revealed ?? [])]).size;
 export const isTrainingFinished = (session: TrainingSession): boolean => answeredCount(session) === session.questionIds.length;
 
 export interface PoolItem {

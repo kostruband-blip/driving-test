@@ -5,15 +5,13 @@ import { scopeKey } from "@/domain/jurisdiction/schema";
 import { Drawer } from "~/components/ui/Dialog";
 import { useToast } from "~/components/ui/Toast";
 import { useI18n } from "~/i18n/context";
-import { MORE_ITEMS, activeNav, navItem } from "~/navigation/nav";
+import { NAV_GROUPS, NAV_ITEMS, activeNav, isFocusPage } from "~/navigation/nav";
 import { globalPath, parsePath } from "~/navigation/paths";
 import { useAppState } from "~/state/app-state";
-import { DEFAULT_SCOPE, type ScopeInfo, findScope, preferredScope } from "~/state/scope";
+import { DEFAULT_SCOPE, type ScopeInfo, findPublicScope } from "~/state/scope";
 import { MobileBottomNavigation } from "./MobileBottomNavigation";
 import { NavigationBar } from "./NavigationBar";
 import { NavigationItem } from "./NavigationItem";
-import { CategorySelector, CountrySelector, JurisdictionSelector, LanguageSelector } from "./selectors";
-import { NavRail, Sidebar } from "./Sidebar";
 import { useProgressSummary } from "./use-progress-summary";
 import styles from "./AppShell.module.css";
 
@@ -24,18 +22,20 @@ export function AppShell() {
   const location = useLocation();
   const navigation = useNavigation();
   const toast = useToast();
-  const { preferences, corrupted } = useAppState();
-  const [drawer, setDrawer] = useState<"more" | "context" | null>(null);
+  const { corrupted } = useAppState();
+  const [drawer, setDrawer] = useState<"menu" | null>(null);
 
   const path = parsePath(location.pathname);
   const minimal = path.kind === "start" || path.kind === "country" || path.kind === "unknown";
-  // The address decides the study context; other pages use what was chosen last.
-  const fromUrl = path.kind === "context" ? findScope(path.jurisdictionId, path.categoryCode) : null;
-  const preferred = preferredScope(preferences) ?? DEFAULT_SCOPE;
-  const current = (fromUrl ?? findScope(preferred.jurisdictionId, preferred.categoryCode)) as ScopeInfo;
+  // The address decides the study context; other pages use the fixed Ukraine context.
+  const fromUrl = path.kind === "context" ? findPublicScope(path.jurisdictionId, path.categoryCode) : null;
+  const current = (fromUrl ?? findPublicScope(DEFAULT_SCOPE.jurisdictionId, DEFAULT_SCOPE.categoryCode)) as ScopeInfo;
   const active = activeNav(location.pathname);
   const progress = useProgressSummary(current.scope);
-  const section = active ? t.nav[active] : null;
+  /** The picture of the home page reaches up to the top of the screen. */
+  const overlay = active === "home";
+  const focus = isFocusPage(location.pathname);
+  const bottomBar = !minimal && !focus;
 
   const key = scopeKey(current.scope);
   useEffect(() => setDrawer(null), [location.pathname, locale, key]);
@@ -59,19 +59,20 @@ export function AppShell() {
       </a>
       {navigation.state !== "idle" ? <div className={styles.progress} role="progressbar" aria-label={t.common.loading} /> : null}
 
-      <NavigationBar current={current} section={section} minimal={minimal} onContext={() => setDrawer("context")} />
+      <NavigationBar
+        current={current}
+        active={active}
+        minimal={minimal}
+        overlay={overlay}
+        homeButton={focus}
+        onMenu={() => setDrawer("menu")}
+      />
 
-      <div className={styles.body}>
-        {minimal ? null : (
-          <>
-            <Sidebar scope={current.scope} active={active} progress={progress} />
-            <NavRail scope={current.scope} active={active} progress={progress} onMore={() => setDrawer("more")} />
-          </>
-        )}
-        <div className={`${styles.column} ${minimal ? "" : styles.withBottomBar}`}>
-          <main id="main" tabIndex={-1} className={styles.main}>
-            <Outlet />
-          </main>
+      <div className={`${styles.column} ${bottomBar ? styles.withBottomBar : ""}`}>
+        <main id="main" tabIndex={-1} className={`${styles.main} ${focus ? styles.focus : overlay ? styles.bare : ""}`}>
+          <Outlet />
+        </main>
+        {focus ? null : (
           <footer className={styles.footer}>
             <p>{t.common.notOfficial}</p>
             <ul>
@@ -82,39 +83,35 @@ export function AppShell() {
               ))}
             </ul>
           </footer>
-        </div>
+        )}
       </div>
 
       {minimal ? null : (
         <>
-          <MobileBottomNavigation scope={current.scope} active={active} onMore={() => setDrawer("more")} />
+          {bottomBar ? <MobileBottomNavigation scope={current.scope} active={active} /> : null}
 
-          <Drawer open={drawer === "more"} onClose={() => setDrawer(null)} title={t.nav.moreTitle}>
-            <nav aria-label={t.nav.moreTitle}>
-              <ul className={styles.tiles}>
-                {MORE_ITEMS.map((id) => (
-                  <li key={id}>
-                    <NavigationItem
-                      item={navItem(id)}
-                      scope={current.scope}
-                      variant="tile"
-                      active={active === id}
-                      meta={id === "progress" ? progress : undefined}
-                      onClick={() => setDrawer(null)}
-                    />
-                  </li>
-                ))}
-              </ul>
+          <Drawer open={drawer === "menu"} onClose={() => setDrawer(null)} title={t.nav.menu}>
+            <nav aria-label={t.nav.menu} className={styles.menu}>
+              {NAV_GROUPS.map((group) => (
+                <section key={group} aria-labelledby={`menu-${group}`}>
+                  <h3 id={`menu-${group}`}>{t.nav.groups[group]}</h3>
+                  <ul className={styles.tiles}>
+                    {NAV_ITEMS.filter((item) => item.group === group).map((item) => (
+                      <li key={item.id}>
+                        <NavigationItem
+                          item={item}
+                          scope={current.scope}
+                          variant="tile"
+                          active={active === item.id}
+                          meta={item.id === "progress" ? progress : undefined}
+                          onClick={() => setDrawer(null)}
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
             </nav>
-          </Drawer>
-
-          <Drawer open={drawer === "context"} onClose={() => setDrawer(null)} title={t.context.title}>
-            <div className={styles.fields}>
-              <CountrySelector current={current} variant="field" />
-              <JurisdictionSelector current={current} variant="field" />
-              <CategorySelector current={current} variant="field" />
-              <LanguageSelector current={current} variant="field" />
-            </div>
           </Drawer>
         </>
       )}

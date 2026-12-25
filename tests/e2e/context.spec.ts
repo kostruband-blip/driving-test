@@ -1,15 +1,8 @@
-import { KEYS } from "../../src/data/user-repositories";
-import { chooseCountry, expect, h1, isPhone, openSection, test, visit } from "./fixtures";
+import { chooseLanguage, expect, h1, isPhone, openMenu, openSection, test, visit } from "./fixtures";
 
 test("a new language keeps the same page", async ({ page }) => {
   await visit(page, "/uk/ua/b/learn/topics/pdr-16");
-  if (isPhone(page)) {
-    await page.getByRole("button", { name: /Змінити країну/ }).click();
-    await page.getByRole("dialog").getByLabel("Мова інтерфейсу").selectOption("ru");
-  } else {
-    await page.getByRole("button", { name: /^Мова інтерфейсу/ }).click();
-    await page.getByRole("button", { name: "Русский" }).click();
-  }
+  await chooseLanguage(page, "Русский");
   await expect(page).toHaveURL(/\/ru\/ua\/b\/learn\/topics\/pdr-16\/?$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "ru");
   await expect(h1(page)).toHaveText("Проезд перекрёстков");
@@ -17,47 +10,24 @@ test("a new language keeps the same page", async ({ page }) => {
   await expect(page.getByRole("status").filter({ hasText: "Язык интерфейса" })).toBeVisible();
 });
 
-test("planned languages cannot be chosen", async ({ page }) => {
+test("only the planned English option is unavailable, and Portuguese is not offered", async ({ page }) => {
   await visit(page, "/uk/settings");
   const language = page.getByRole("main").getByLabel("Мова інтерфейсу");
-  await expect(language.locator("option[disabled]")).toHaveText([/English/, /Português/]);
+  await expect(language.locator("option")).toHaveCount(3);
+  await expect(language.locator("option[disabled]")).toHaveText([/English/]);
+  await expect(language.locator("option").filter({ hasText: "Português" })).toHaveCount(0);
+
+  await page.getByRole("banner").getByRole("button", { name: /Мова інтерфейсу/ }).click();
+  await expect(page.getByRole("button", { name: /Português/ })).toHaveCount(0);
 });
 
-test("an unfinished exam asks before the country changes", async ({ page }) => {
-  await visit(page, "/uk/ua/b/learn");
-  // The exam engine is stage D; an unfinished session is written into storage directly.
-  await page.evaluate((key) => {
-    const now = Date.now();
-    const data = {
-      id: "e2e",
-      jurisdictionId: "ua",
-      categoryCode: "B",
-      startedAt: new Date(now).toISOString(),
-      deadlineAt: new Date(now + 20 * 60_000).toISOString(),
-    };
-    localStorage.setItem(key, JSON.stringify({ schema: 1, updatedAt: data.startedAt, data }));
-  }, KEYS.currentExam({ jurisdictionId: "ua", categoryCode: "B" }));
-  const warning = page.getByRole("dialog", { name: "Є незавершений іспит" });
-
-  await chooseCountry(page, "Україна", "Бразилія");
-  await expect(warning).toBeVisible();
-  await warning.getByRole("button", { name: "Залишитися" }).click();
-  await expect(page).toHaveURL(/\/uk\/ua\/b\/learn\/?$/);
-
-  if (isPhone(page)) await page.getByRole("dialog").getByRole("button", { name: "Закрити" }).click();
-  await chooseCountry(page, "Україна", "Бразилія");
-  await warning.getByRole("button", { name: "Перейти" }).click();
-  await expect(page).toHaveURL(/\/uk\/br\/b\/learn\/?$/);
-});
-
-test("progress is kept apart for each country and can be erased", async ({ page }) => {
+test("progress stays on this device and can be erased", async ({ page }) => {
   await visit(page, "/uk/ua/b/learn/topics/pdr-1");
   await openSection(page, "Мій прогрес");
   await expect(page.getByRole("main").getByText("1 з 41")).toBeVisible();
 
-  await chooseCountry(page, "Україна", "Бразилія");
-  await expect(page.getByRole("heading", { name: "Ви ще не відкривали тем" })).toBeVisible();
-  await chooseCountry(page, "Бразилія", "Україна");
+  await visit(page, "/uk/ua/b");
+  await openSection(page, "Мій прогрес");
   await expect(page.getByRole("main").getByText("1 з 41")).toBeVisible();
 
   await openSection(page, "Налаштування");
@@ -69,31 +39,40 @@ test("progress is kept apart for each country and can be erased", async ({ page 
 });
 
 test("the navigation shows real progress and follows it", async ({ page }) => {
-  test.skip(isPhone(page), "the phone shows it inside More");
   await visit(page, "/uk/ua/b");
-  const progress = page.getByRole("navigation", { name: "Основна навігація" }).getByRole("link", { name: /^Мій прогрес/ });
+  const progress = page.getByRole("dialog", { name: "Меню" }).getByRole("link", { name: /^Мій прогрес/ });
+  await openMenu(page);
   await expect(progress).toHaveAccessibleName("Мій прогрес . Відкрито тем: 0 з 41");
+  await page.keyboard.press("Escape");
   await openSection(page, "Навчання");
   await page.getByRole("main").getByRole("link", { name: /^Теми/ }).click();
   await page.getByRole("main").getByRole("link", { name: /Загальні положення/ }).click();
+  await expect(page).toHaveURL(/pdr-1\/?$/);
+  await openMenu(page);
   await expect(progress).toHaveAccessibleName("Мій прогрес . Відкрито тем: 1 з 41");
 });
 
 test("the current section is marked", async ({ page }) => {
   await visit(page, "/uk/ua/b/learn/signs/warning");
-  const nav = page.getByRole("navigation", { name: isPhone(page) ? "Нижня навігація" : "Основна навігація" });
-  if (isPhone(page)) await expect(nav.getByRole("button", { name: "Ще" })).toHaveClass(/moreActive/);
-  else await expect(nav.getByRole("link", { name: "Дорожні знаки" })).toHaveAttribute("aria-current", "true");
+  const menu = await openMenu(page);
+  await expect(menu.getByRole("link", { name: "Дорожні знаки" })).toHaveAttribute("aria-current", "true");
+  await page.keyboard.press("Escape");
+  await visit(page, "/uk/ua/b/progress");
+  const bar = page.getByRole("navigation", { name: isPhone(page) ? "Нижня навігація" : "Основна навігація" });
+  await expect(bar.getByRole("link")).toHaveText(["Головна", "Прогрес", "Налаштування", "Допомога"]);
+  await expect(bar.getByRole("link", { name: "Прогрес" })).toHaveAttribute("aria-current", "page");
 });
 
-test("the country, jurisdiction and category are always in sight", async ({ page }) => {
+test("country and category choices are not offered", async ({ page }) => {
   await visit(page, "/uk/ua/b/errors");
-  if (isPhone(page)) {
-    await expect(page.getByRole("button", { name: /Україна, Категорія B/ })).toContainText("UA · B");
-  } else {
-    const header = page.getByRole("banner");
-    await expect(header.getByRole("button", { name: "Країна навчання: Україна" })).toBeVisible();
-    await expect(header.getByText("Вся країна")).toBeVisible();
-    await expect(header.getByRole("button", { name: /^Категорія/ })).toContainText("Категорія B");
-  }
+  const banner = page.getByRole("banner");
+  await expect(banner.getByRole("button", { name: /Мова інтерфейсу/ })).toBeVisible();
+  await expect(banner.getByRole("button", { name: /Змінити країну/ })).toHaveCount(0);
+  await expect(banner.getByText("ПДР України")).toBeVisible();
+
+  await visit(page, "/uk/settings");
+  const main = page.getByRole("main");
+  await expect(main.getByLabel("Країна навчання")).toHaveCount(0);
+  await expect(main.getByLabel("Категорія", { exact: true })).toHaveCount(0);
+  await expect(main.getByLabel("Мова інтерфейсу")).toBeVisible();
 });

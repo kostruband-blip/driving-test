@@ -25,7 +25,7 @@ test("a downloaded site opens pages that were never visited", async ({ page, con
   await expect(page.getByRole("region", { name: "Пояснення відповіді" })).toContainText("Правильний варіант");
   // Moving inside the app and the whole bank work too.
   await page.goto("/uk/ua/b/exam");
-  await page.getByRole("button", { name: "Почати тренувальну симуляцію" }).click();
+  await page.getByRole("button", { name: "Почати іспит" }).click();
   await expect(page.getByRole("group", { name: "Варіанти відповіді" }).getByRole("button").first()).toBeVisible();
 
   await context.setOffline(false);

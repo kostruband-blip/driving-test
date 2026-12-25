@@ -34,11 +34,3 @@
   width: 100%;
   margin-bottom: calc(-1 * var(--s-1));
 }
-.staticChip {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s-1);
-  color: var(--c-text-muted);
-  font-size: var(--fs-s);
-  white-space: nowrap;
-}

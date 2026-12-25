@@ -6,7 +6,7 @@ import { KEYS, createUserRepositories } from "@/data/user-repositories";
 import type { Question } from "@/domain/content/schema";
 import { createExamRun, finishExamRun } from "@/domain/exam/run";
 import { buildCardQueue, emptyCardDeck, isCardDue, isMastered, openMistakes, rateCard, withAnswers } from "@/domain/learning/cards";
-import { type PoolItem, TRAINING_PRESETS, matchingQuestions, selectTraining } from "@/domain/learning/training";
+import { type PoolItem, TRAINING_PRESETS, answeredCount, isTrainingFinished, matchingQuestions, selectTraining } from "@/domain/learning/training";
 import { dayKey, daysBetween } from "@/domain/progress/days";
 import { emptyFavorites, favoriteIds, toggleFavorite } from "@/domain/progress/favorites";
 import { emptyQuestionProgress, recordQuestionAttempt } from "@/domain/progress/questions";
@@ -105,9 +105,9 @@ describe("cards", () => {
     expect(withAnswers(deck, progress)).toBe(deck);
   });
 
-  it("show due cards first and only a few new ones", () => {
+  it("show due cards first and fill the sitting with new ones", () => {
     const first = queue(emptyCardDeck(), at(1));
-    expect(first).toMatchObject({ due: 0, fresh: 10 });
+    expect(first).toMatchObject({ due: 0, fresh: 20 });
     expect(first.ids[0]).toBe("ua:q:1-1");
     const deck = rateCard(emptyCardDeck(), "ua:q:3-5", "ua:t:pdr-3", "good", at(1));
     expect(isCardDue(deck.cards["ua:q:3-5"]!, at(1, 5))).toBe(false);
@@ -125,6 +125,24 @@ describe("cards", () => {
 });
 
 describe("saved learning data", () => {
+  it("keeps a row of cards, where an answer can be read without choosing", async () => {
+    const { cardSitting, training } = createUserRepositories(memoryStore());
+    const session = {
+      id: "cards-1",
+      config: { topicIds: [], source: "all" as const, order: "sequential" as const, count: null },
+      questionIds: ["ua:q:1-1", "ua:q:1-2"],
+      answers: { "ua:q:1-1": 2 },
+      startedAt: at(1).toISOString(),
+    };
+    await cardSitting.save(UA, session);
+    const saved = (await cardSitting.load(UA)).value!;
+    expect(answeredCount(saved)).toBe(1);
+    expect(isTrainingFinished(saved)).toBe(false);
+    expect(isTrainingFinished({ ...saved, revealed: ["ua:q:1-2"] })).toBe(true);
+    // The training has a place of its own.
+    expect((await training.load(UA)).value).toBeNull();
+  });
+
   it("stars and unstars a question", async () => {
     const { favorites } = createUserRepositories(memoryStore());
     await favorites.toggle(UA, "ua:q:1-1", "ua:t:pdr-1", at(1));

@@ -1,6 +1,6 @@
-import { Play, RotateCcw, SlidersHorizontal } from "lucide-react";
+import { Play, SlidersHorizontal } from "lucide-react";
 import { useEffect, useId, useState } from "react";
-import { useLocation, useNavigate, useSearchParams } from "react-router";
+import { useSearchParams } from "react-router";
 
 import {
   TRAINING_COUNTS, TRAINING_PRESETS, TRAINING_SOURCES, type TrainingConfig, type TrainingPreset, type TrainingSession,
@@ -9,10 +9,13 @@ import {
 import { BankError } from "~/components/learning/BankError";
 import { ChoiceGroup } from "~/components/learning/ChoiceGroup";
 import { Quiz } from "~/components/learning/Quiz";
+import { ResultCard } from "~/components/learning/ResultCard";
+import play from "~/components/learning/play.module.css";
 import styles from "~/components/learning/study.module.css";
 import { Button, ButtonLink } from "~/components/ui/Button";
 import { Card } from "~/components/ui/Card";
-import { PageHeader } from "~/components/ui/PageHeader";
+import { useFreshAddress } from "~/components/learning/use-fresh-address";
+import { APP_NAME, PageHeader } from "~/components/ui/PageHeader";
 import { EmptyState, LoadingState } from "~/components/ui/States";
 import { useI18n } from "~/i18n/context";
 import { repositories, useAppState, useCardDeck, useFavorites, useQuestionProgress } from "~/state/app-state";
@@ -24,7 +27,10 @@ const DEFAULT_CONFIG: TrainingConfig = TRAINING_PRESETS.random;
 const presetOf = (name: string | null): TrainingConfig | null =>
   name !== null && Object.hasOwn(TRAINING_PRESETS, name) ? TRAINING_PRESETS[name as TrainingPreset] : null;
 
-/** Build a training from any topics and questions, then solve it; an unfinished one waits for the learner. */
+/**
+ * A training starts at once: the unfinished one, or twenty questions from the whole bank. The
+ * address may ask for another set ("?preset=errors") or for the settings ("?setup=1").
+ */
 export default function PracticeTraining() {
   const { t } = useI18n();
   const { scope, content, jurisdiction } = useScope();
@@ -34,66 +40,87 @@ export default function PracticeTraining() {
   const { bank, failed, retry } = useQuestionBank();
   const hydrated = useHydrated();
   const [searchParams] = useSearchParams();
-  const { pathname } = useLocation();
-  const navigate = useNavigate();
-  const preset = hydrated ? searchParams.get("preset") : null;
+  const { clearing, clear } = useFreshAddress();
+  const preset = presetOf(hydrated ? searchParams.get("preset") : null);
+  const progress = useQuestionProgress(scope);
+  const deck = useCardDeck(scope);
+  const favorites = useFavorites(scope);
 
   /** undefined until the storage has been read. */
   const [session, setSession] = useState<TrainingSession | null | undefined>(undefined);
-  const [running, setRunning] = useState(false);
+  const [view, setView] = useState<"quiz" | "result" | "setup">("quiz");
   const [saveFailed, setSaveFailed] = useState(false);
 
   useEffect(() => {
     let active = true;
     void repositories.training.load({ jurisdictionId, categoryCode }).then(({ value }) => {
       if (!active) return;
-      setSession(value);
-      setRunning(value !== null && !isTrainingFinished(value));
+      setSession(value && !isTrainingFinished(value) ? value : null);
     });
     return () => { active = false; };
   }, [jurisdictionId, categoryCode]);
-
-  const header = (
-    <PageHeader
-      title={t.training.title}
-      lead={t.training.lead}
-      crumbs={[home, { label: t.practice.title, to: to("practice") }, { label: t.training.title }]}
-    />
-  );
-  if (failed) return <BankError title={t.training.title} onRetry={retry} />;
-  if (bank === null || session === undefined || !hydrated) return <div className="stack">{header}<LoadingState label={t.common.loading} /></div>;
-  if (bank.pool.length === 0) {
-    return <div className="stack">{header}<EmptyState icon={SlidersHorizontal} title={t.practiceTopics.emptyTitle} /></div>;
-  }
 
   const save = async (next: TrainingSession) => {
     setSession(next);
     await saveTraining(scope, next);
   };
   const start = (config: TrainingConfig, questionIds: string[]) => {
-    setRunning(true);
-    // A new training starts at its first question, whatever the address said before.
-    void navigate({ pathname, search: "", hash: "" }, { replace: true, preventScrollReset: true });
+    setView("quiz");
+    clear();
     save({ id: crypto.randomUUID(), config, questionIds, answers: {}, startedAt: new Date().toISOString() }).then(
       () => setSaveFailed(false),
       () => setSaveFailed(true),
     );
   };
+  const startWith = (config: TrainingConfig) => {
+    const ids = selectTraining(bank!.pool, config, { progress: progress!, deck: deck!, favorites: favorites! });
+    // The settings say why there is nothing to ask.
+    if (ids.length > 0) start(config, ids);
+    else setView("setup");
+  };
+
+  const ready = hydrated && session !== undefined && bank !== null && bank.pool.length > 0 && progress !== null && deck !== null && favorites !== null;
+  const wantsSetup = view === "setup" || (hydrated && searchParams.has("setup"));
+  /** Another training is asked for while one with answers is not finished. */
+  const conflict = preset !== null && session != null && answeredCount(session) > 0;
+  const mustStart = ready && !wantsSetup && view === "quiz" && !conflict && (session === null || preset !== null);
+  useEffect(() => {
+    if (mustStart) startWith(preset ?? DEFAULT_CONFIG);
+    // Runs once for every time a training is wanted and there is none; what it reads is then ready.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mustStart]);
+
+  if (failed) return <BankError title={t.training.title} onRetry={retry} />;
+  const crumbs = [home, { label: t.practice.title, to: to("practice") }, { label: t.training.title }];
+  if (bank?.pool.length === 0) {
+    return <div className="stack"><PageHeader title={t.training.title} crumbs={crumbs} /><EmptyState icon={SlidersHorizontal} title={t.practiceTopics.emptyTitle} /></div>;
+  }
+  const title = <><title>{`${t.training.title} · ${APP_NAME}`}</title><h1 className="visually-hidden">{t.training.title}</h1></>;
+  if (!ready || clearing || mustStart) return <>{title}<LoadingState label={t.common.loading} /></>;
 
   // A question can leave the bank between two visits.
   const questions = (session?.questionIds ?? []).flatMap((id) => bank.byId.get(id)?.question ?? []);
   const topics = new Map(content.topics.map((topic) => [topic.id, topic]));
 
-  if (session && running && preset === null && questions.length > 0) {
-    const missed = questions.filter((question) => session.answers[question.id] !== undefined && session.answers[question.id] !== question.answer);
-    const finished = questions.every((question) => session.answers[question.id] !== undefined);
+  if (session && !wantsSetup && !conflict && questions.length > 0) {
+    if (view === "result") {
+      const missed = questions.filter((question) => session.answers[question.id] !== question.answer);
+      return (
+        <>
+          {title}
+          <ResultCard title={t.training.doneTitle} right={questions.length - missed.length} total={questions.length} advice={missed.length > 0 ? t.play.adviceRepeat : t.play.adviceClean}>
+            <Button onClick={() => startWith(DEFAULT_CONFIG)}>{t.training.another}</Button>
+            {missed.length > 0 ? (
+              <Button variant="secondary" onClick={() => start(session.config, missed.map((question) => question.id))}>{t.training.repeatMissed(missed.length)}</Button>
+            ) : null}
+            <ButtonLink variant="secondary" to={to("exam")}>{t.readiness.toExam}</ButtonLink>
+          </ResultCard>
+        </>
+      );
+    }
     return (
-      <div className="stack">
-        <PageHeader
-          title={t.training.title}
-          lead={t.training.summary(t.training.sources[session.config.source].label, questions.length)}
-          crumbs={[home, { label: t.practice.title, to: to("practice") }, { label: t.training.title }]}
-        />
+      <>
+        {title}
         {saveFailed ? <p role="alert" className="error-text">{t.training.saveFailed}</p> : null}
         <Quiz
           key={session.id}
@@ -111,25 +138,20 @@ export default function PracticeTraining() {
             ]);
           }}
           onRestart={() => { save({ ...session, answers: {} }).catch(() => setSaveFailed(true)); }}
+          onFinish={() => setView("result")}
         />
-        <div className="actions">
-          {finished && missed.length > 0 ? (
-            <Button icon={<RotateCcw size={18} aria-hidden />} onClick={() => start(session.config, missed.map((question) => question.id))}>
-              {t.training.repeatMissed(missed.length)}
-            </Button>
-          ) : null}
-          <Button variant="secondary" icon={<SlidersHorizontal size={18} aria-hidden />} onClick={() => setRunning(false)}>
-            {t.training.another}
-          </Button>
-          <ButtonLink variant="ghost" to={to("practice")}>{t.training.toPractice}</ButtonLink>
+        <div className={play.more}>
+          <div className={play.pageActions}>
+            <Button variant="ghost" icon={<SlidersHorizontal size={18} aria-hidden />} onClick={() => setView("setup")}>{t.training.settings}</Button>
+          </div>
         </div>
-      </div>
+      </>
     );
   }
 
   return (
     <div className="stack">
-      {header}
+      <PageHeader title={t.training.setupTitle} lead={t.training.lead} crumbs={crumbs} />
       {session && !isTrainingFinished(session) && questions.length > 0 ? (
         <Card className="stack-s">
           <h2>{t.training.unfinishedTitle}</h2>
@@ -137,8 +159,8 @@ export default function PracticeTraining() {
           <div className="actions">
             <Button
               onClick={() => {
-                setRunning(true);
-                void navigate({ pathname, search: "", hash: "" }, { replace: true });
+                setView("quiz");
+                clear();
               }}
             >
               {t.training.resume}
@@ -146,7 +168,7 @@ export default function PracticeTraining() {
           </div>
         </Card>
       ) : null}
-      <Builder key={preset ?? "custom"} bank={bank} initial={presetOf(preset) ?? session?.config ?? DEFAULT_CONFIG} onStart={start} />
+      <Builder bank={bank} initial={preset ?? DEFAULT_CONFIG} onStart={start} />
     </div>
   );
 }

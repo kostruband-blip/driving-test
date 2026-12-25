@@ -15,7 +15,7 @@ export default function Practice() {
   const { content } = useScope();
   const isTarget = useHashTarget();
   const pages: Partial<Record<(typeof PRACTICE_MODES)[number], string>> = {
-    custom: to("practice/training"),
+    custom: to("practice/training?setup=1"),
     random: to("practice/training?preset=random"),
     hard: to("practice/training?preset=hard"),
     intensive: to("practice/training?preset=intensive"),
@@ -48,7 +48,7 @@ export default function Practice() {
         </ul>
       </section>
       <div className="actions">
-        <ButtonLink to={to("practice/training")} icon={<SlidersHorizontal size={18} aria-hidden />}>
+        <ButtonLink to={to("practice/training?setup=1")} icon={<SlidersHorizontal size={18} aria-hidden />}>
           {t.practice.trainingLink}
         </ButtonLink>
         <ButtonLink variant="secondary" to={to("practice/topics")} icon={<ListChecks size={18} aria-hidden />}>

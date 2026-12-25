@@ -6,7 +6,7 @@ import { useI18n } from "~/i18n/context";
 import { Breadcrumbs, type Crumb } from "./Breadcrumbs";
 import styles from "./PageHeader.module.css";
 
-export const APP_NAME = "Global Driving Test";
+export const APP_NAME = "MegaCatalog";
 
 /**
  * Title of a screen with its breadcrumbs, a predictable "back to parent" link

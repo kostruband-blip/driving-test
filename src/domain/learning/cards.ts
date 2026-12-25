@@ -109,7 +109,6 @@ export type CardSet = (typeof CARD_SETS)[number];
 
 /** A sitting stays short on purpose; the rest waits for the next one. */
 export const CARDS_PER_SITTING = 20;
-export const NEW_CARDS_PER_SITTING = 10;
 
 export interface CardQueue {
   /** Question ids in the order to show them. */
@@ -119,7 +118,7 @@ export interface CardQueue {
 }
 
 /**
- * "scheduled": cards whose time has come (oldest first), then a few new ones.
+ * "scheduled": cards whose time has come (oldest first), then new ones up to a full sitting.
  * "difficult" and "favorites": those cards at any time, regardless of the schedule.
  */
 export function buildCardQueue(
@@ -140,6 +139,6 @@ export function buildCardQueue(
   const due = known.filter((id) => isCardDue(deck.cards[id]!, options.now)).slice(0, CARDS_PER_SITTING);
   const fresh = ids
     .filter((id) => deck.cards[id] === undefined)
-    .slice(0, Math.min(NEW_CARDS_PER_SITTING, CARDS_PER_SITTING - due.length));
+    .slice(0, CARDS_PER_SITTING - due.length);
   return { ids: [...due, ...fresh], due: due.length, fresh: fresh.length };
 }

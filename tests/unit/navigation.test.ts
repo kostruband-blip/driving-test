@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { CONTEXT_SECTIONS, GLOBAL_SECTIONS } from "@/domain/navigation/sections";
 import { uk } from "~/i18n/uk";
 import { FEATURES, FEATURE_GROUPS, PRACTICE_MODES, SCENARIO_KINDS } from "~/navigation/features";
-import { BOTTOM_ITEMS, MORE_ITEMS, NAV_ITEMS, RAIL_ITEMS, activeNav, bottomSlot, navHref } from "~/navigation/nav";
+import { BOTTOM_ITEMS, NAV_GROUPS, NAV_ITEMS, activeNav, isFocusPage, navHref } from "~/navigation/nav";
 
 const SCOPE = { jurisdictionId: "ua", categoryCode: "B" };
 const REQUIRED = [
@@ -38,10 +38,15 @@ describe("navigation", () => {
     }
   });
 
-  it("lets a phone reach everything through the bottom bar and More", () => {
-    const reachable = new Set<string>([...BOTTOM_ITEMS, ...MORE_ITEMS]);
-    for (const item of NAV_ITEMS) expect(reachable.has(item.id)).toBe(true);
-    for (const id of RAIL_ITEMS) expect(NAV_ITEMS.some((item) => item.id === id)).toBe(true);
+  it("puts every page into a group of the menu and four into the bar", () => {
+    for (const item of NAV_ITEMS) expect(NAV_GROUPS).toContain(item.group);
+    expect(NAV_ITEMS.filter((item) => item.group === "main").map((item) => item.id)).toEqual(["home", "cards", "training", "exam"]);
+    expect(BOTTOM_ITEMS).toEqual(["home", "progress", "settings", "help"]);
+  });
+
+  it("leaves only the question on the three pages of questions", () => {
+    for (const section of ["learn/cards", "practice/training", "exam"]) expect(isFocusPage(`/uk/ua/b/${section}/`)).toBe(true);
+    for (const path of ["/uk", "/uk/ua/b", "/uk/ua/b/learn", "/uk/ua/b/results", "/uk/settings"]) expect(isFocusPage(path)).toBe(false);
   });
 
   it("marks the section of the current page", () => {
@@ -53,9 +58,8 @@ describe("navigation", () => {
     expect(activeNav("/uk/sources")).toBe("help");
     expect(activeNav("/uk/profile")).toBe("profile");
     expect(activeNav("/uk")).toBeNull();
-    expect(bottomSlot("rules")).toBe("learn");
-    expect(bottomSlot("errors")).toBe("practice");
-    expect(bottomSlot("signs")).toBe("more");
+    expect(activeNav("/uk/ua/b/learn/cards")).toBe("cards");
+    expect(activeNav("/uk/ua/b/practice/training")).toBe("training");
   });
 });
 
