@@ -13,14 +13,14 @@ import { PageHeader } from "~/components/ui/PageHeader";
 import { useI18n } from "~/i18n/context";
 import { globalPath } from "~/navigation/paths";
 import { useAppState, useCardDeck, useTopicRuns } from "~/state/app-state";
-import { findScope } from "~/state/scope";
+import { findPublicScope } from "~/state/scope";
 import { useScope, useScopeLinks } from "~/state/scope-context";
 import type { Route } from "./+types/practice-topic";
 import styles from "./practice-topic.module.css";
 
 /** Runs while the site is built: each page gets only the questions of its topic. */
 export async function loader({ params }: Route.LoaderArgs) {
-  const found = findScope(params.jurisdiction, params.category);
+  const found = findPublicScope(params.jurisdiction, params.category);
   const set = found
     ? await staticContent.getQuestions(found.scope, `${found.scope.jurisdictionId}:t:${params.topic}`)
     : null;

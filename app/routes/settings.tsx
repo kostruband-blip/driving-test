@@ -6,7 +6,7 @@ import { THEMES } from "@/domain/user/preferences";
 
 import { ChoiceGroup } from "~/components/learning/ChoiceGroup";
 import { OfflineCard } from "~/components/OfflineCard";
-import { CategorySelector, CountrySelector, JurisdictionSelector, LanguageSelector } from "~/components/shell/selectors";
+import { LanguageSelector } from "~/components/shell/selectors";
 import { Button } from "~/components/ui/Button";
 import { Card } from "~/components/ui/Card";
 import { Modal } from "~/components/ui/Dialog";
@@ -69,14 +69,6 @@ export default function Settings() {
         title={t.settings.title}
         crumbs={[{ label: t.nav.home, to: contextPath(locale, current.scope) }, { label: t.settings.title }]}
       />
-      <Card id="study">
-        <h2 className={styles.heading}>{t.settings.study}</h2>
-        <div className={styles.fields}>
-          <CountrySelector current={current} />
-          <JurisdictionSelector current={current} />
-          <CategorySelector current={current} />
-        </div>
-      </Card>
       <Card>
         <h2 className={styles.heading}>{t.context.language}</h2>
         <div className={styles.fields}>

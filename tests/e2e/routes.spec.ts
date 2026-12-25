@@ -6,7 +6,7 @@ test("no page is missing and no internal link is broken", async ({ request }, in
   test.skip(info.project.name !== "desktop", "the pages are the same for every screen");
   test.setTimeout(120_000);
 
-  // Brazil is reached through the country selector, so start from the full list of pages.
+  // Start from every prerendered page of the public Ukraine/B app.
   const expected = prerenderPaths().map((path) => path.replace(/\/?$/, "/"));
   const queue = [...expected];
   const pages = new Map<string, string>();
@@ -52,7 +52,7 @@ test("the site carries the licences of what it bundles", async ({ request }) => 
 test.describe("unknown addresses", () => {
   test.use({ allowNotFound: true });
 
-  for (const path of ["/uk/xx", "/uk/ua/c", "/uk/ua/b/learn/topics/nope", "/ru/ua/b/nothing", "/en/ua/b"]) {
+  for (const path of ["/uk/xx", "/uk/br/b", "/uk/ua/c", "/uk/ua/b/learn/topics/nope", "/ru/ua/b/nothing", "/en/ua/b"]) {
     test(`${path} says that there is no such page`, async ({ page }) => {
       const response = await page.goto(path, { waitUntil: "networkidle" });
       expect(response?.status()).toBe(404);

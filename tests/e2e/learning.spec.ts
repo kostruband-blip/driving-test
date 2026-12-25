@@ -286,10 +286,3 @@ test("an answer the browser cannot store is not reported as saved", async ({ pag
   await page.getByRole("button", { name: "Додати питання в обране" }).click();
   await expect(page.getByText("Не вдалося зберегти. Перевірте, чи працює локальне сховище браузера.")).toBeVisible();
 });
-
-test("a country without questions stays empty", async ({ page }) => {
-  await visit(page, "/uk/br/b/practice/training");
-  await expect(page.getByRole("heading", { name: "Тем для практики ще немає" })).toBeVisible();
-  await visit(page, "/uk/br/b/learn/cards");
-  await expect(page.getByRole("heading", { name: "Карток ще немає" })).toBeVisible();
-});

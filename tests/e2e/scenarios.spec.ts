@@ -2,22 +2,21 @@
  * The nine user scenarios of the design brief (section 22), played on a desktop
  * and on a phone with the navigation each of them really has.
  */
-import { chooseCountry, expect, h1, openSection, test, visit } from "./fixtures";
+import { chooseLanguage, expect, h1, openSection, test, visit } from "./fixtures";
 
 const HOME = "Підготовка до";
 
-test("A: a first visit lands on the home page of Ukraine, and the country is remembered", async ({ page }) => {
+test("A: a first visit opens Ukraine without country or category choices", async ({ page }) => {
   await visit(page, "/");
   await expect(page).toHaveURL(/\/uk\/ua\/b\/?$/);
   await expect(h1(page)).toContainText(HOME);
-  await page.getByRole("link", { name: /Для України та інших країн/ }).click();
-  await expect(h1(page)).toHaveText("Що ви вивчаєте?");
-  await expect(page.getByRole("radio", { name: /Україна/ })).toBeChecked();
-  await page.getByRole("radio", { name: /Бразилія/ }).check();
-  await page.getByRole("button", { name: "Почати навчання" }).click();
-  await expect(page).toHaveURL(/\/uk\/br\/b\/?$/);
+  await page.getByRole("link", { name: /Для України/ }).click();
+  await expect(h1(page)).toHaveText("Підготовка до іспиту з ПДР України");
+  await expect(page.getByRole("radio")).toHaveCount(0);
+  await page.getByRole("link", { name: "Почати навчання" }).click();
+  await expect(page).toHaveURL(/\/uk\/ua\/b\/?$/);
   await visit(page, "/");
-  await expect(page).toHaveURL(/\/uk\/br\/b\/?$/);
+  await expect(page).toHaveURL(/\/uk\/ua\/b\/?$/);
 });
 
 test("B: from road signs to practising them", async ({ page }) => {
@@ -70,15 +69,16 @@ test("E: switching between learning and the exam keeps the context, Back and For
   await expect(page).toHaveURL(/\/uk\/ua\/b\/learn\/?$/);
 });
 
-test("F: changing the country shows its own content and keeps the progress", async ({ page }) => {
+test("F: changing the interface language keeps the Ukrainian context", async ({ page }) => {
   await visit(page, "/uk/ua/b/learn/topics/pdr-16");
-  await chooseCountry(page, "Бразилія");
-  await expect(page).toHaveURL(/\/uk\/br\/b\/learn\/topics\/?$/);
-  await expect(page.getByRole("status").filter({ hasText: "Країна навчання: Бразилія" })).toBeVisible();
-  await expect(page.getByRole("main")).not.toContainText("Проїзд перехресть");
+  await chooseLanguage(page, "Русский");
+  await expect(page).toHaveURL(/\/ru\/ua\/b\/learn\/topics\/pdr-16\/?$/);
+  await expect(h1(page)).toHaveText("Проезд перекрёстков");
 
-  await chooseCountry(page, "Україна");
-  await expect(page).toHaveURL(/\/uk\/ua\/b\/learn\/topics\/?$/);
+  await chooseLanguage(page, "Українська");
+  await expect(page).toHaveURL(/\/uk\/ua\/b\/learn\/topics\/pdr-16\/?$/);
+  await expect(h1(page)).toHaveText("Проїзд перехресть");
+  await visit(page, "/uk/ua/b/learn/topics");
   await expect(page.getByRole("link", { name: /Проїзд перехресть.*відкрито/ })).toBeVisible();
 });
 

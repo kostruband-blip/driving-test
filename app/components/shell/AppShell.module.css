@@ -92,12 +92,6 @@
 .tiles li > * {
   flex: 1;
 }
-.fields {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-4);
-}
-
 @media (max-width: 767.98px) {
   /* Content and footer must never hide behind the fixed bottom bar. */
   .withBottomBar {

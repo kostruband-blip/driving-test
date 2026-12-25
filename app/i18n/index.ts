@@ -11,7 +11,6 @@ export const DEFAULT_LOCALE: Locale = "uk";
 /** Announced for the future; shown as unavailable in the language selector. */
 export const PLANNED_LOCALES = [
   { code: "en", name: "English" },
-  { code: "pt", name: "Português" },
 ] as const;
 
 export const MESSAGES: Record<Locale, Messages> = { uk, ru };

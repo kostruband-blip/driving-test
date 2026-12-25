@@ -31,7 +31,6 @@ const PAGES = [
   "/uk/settings",
   "/uk/help",
   "/ru/sources",
-  "/uk/br/b",
 ];
 
 for (const theme of ["light", "dark"] as const) test(`pages have no accessibility violations that axe can detect: ${theme}`, async ({ page }) => {
@@ -53,7 +52,7 @@ test("open menus and dialogs have no detectable violations", async ({ page }) =>
   await openMenu(page);
   expect(await violations(page)).toEqual([]);
   await page.keyboard.press("Escape");
-  await page.getByRole("button", { name: /Змінити країну/ }).click();
+  await page.getByRole("banner").getByRole("button", { name: /Мова інтерфейсу/ }).click();
   expect(await violations(page)).toEqual([]);
 });
 

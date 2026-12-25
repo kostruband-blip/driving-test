@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 
 import { UI_LOCALES, slugOf } from "../src/domain/content/common.ts";
+import { PUBLIC_SCOPE } from "../src/domain/jurisdiction/schema.ts";
 import { CONTEXT_SECTIONS, GLOBAL_SECTIONS, bankFile, textsFile, translationFile } from "../src/domain/navigation/sections.ts";
 
 interface Item {
@@ -30,9 +31,9 @@ const questionSets = (jurisdictionId: string): { categoryId: string; topicId: st
 
 /** Every page that exists, so that each one is written to static HTML. */
 export function prerenderPaths(): string[] {
-  const jurisdictions = readdirSync(contentDir).map((id) =>
-    readJson<{ id: string; categories: { code: string }[] }>(`${id}/jurisdiction.json`, { id, categories: [] }),
-  );
+  const jurisdictions = readdirSync(contentDir)
+    .filter((id) => id === PUBLIC_SCOPE.jurisdictionId)
+    .map((id) => readJson<{ id: string; categories: { code: string }[] }>(`${id}/jurisdiction.json`, { id, categories: [] }));
 
   const paths = ["/"];
   for (const locale of UI_LOCALES) {
@@ -45,7 +46,7 @@ export function prerenderPaths(): string[] {
       const directions = readJson<(Item & { topicIds: string[] })[]>(`${jurisdiction.id}/directions.json`, []);
       const groups = readJson<Item[]>(`${jurisdiction.id}/groups.json`, []);
 
-      for (const category of jurisdiction.categories) {
+      for (const category of jurisdiction.categories.filter(({ code }) => code === PUBLIC_SCOPE.categoryCode)) {
         const base = `/${locale}/${jurisdiction.id}/${category.code.toLowerCase()}`;
         for (const section of CONTEXT_SECTIONS) paths.push(section ? `${base}/${section}` : base);
 
@@ -73,12 +74,15 @@ export function prerenderPaths(): string[] {
  * its explanations and its translations. Not pages.
  */
 export function questionBankPaths(): string[] {
-  return readdirSync(contentDir).flatMap((id) => {
+  return readdirSync(contentDir)
+    .filter((id) => id === PUBLIC_SCOPE.jurisdictionId)
+    .flatMap((id) => {
     const { categories } = readJson<{ categories: { code: string }[] }>(`${id}/jurisdiction.json`, { categories: [] });
     const sets = questionSets(id);
     const { records } = readJson<{ records: { language: string }[] }>(`${id}/question-languages.json`, { records: [] });
     const languages = [...new Set(records.map((record) => record.language))];
     return categories
+      .filter(({ code }) => code === PUBLIC_SCOPE.categoryCode)
       .flatMap(({ code }) => {
         const scope = { jurisdictionId: id, categoryCode: code };
         const topicIds = sets.filter((set) => set.categoryId === `${id}:${code}`).map((set) => set.topicId);

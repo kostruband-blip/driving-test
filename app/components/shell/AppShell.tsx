@@ -8,11 +8,10 @@ import { useI18n } from "~/i18n/context";
 import { NAV_GROUPS, NAV_ITEMS, activeNav, isFocusPage } from "~/navigation/nav";
 import { globalPath, parsePath } from "~/navigation/paths";
 import { useAppState } from "~/state/app-state";
-import { DEFAULT_SCOPE, type ScopeInfo, findScope, preferredScope } from "~/state/scope";
+import { DEFAULT_SCOPE, type ScopeInfo, findPublicScope } from "~/state/scope";
 import { MobileBottomNavigation } from "./MobileBottomNavigation";
 import { NavigationBar } from "./NavigationBar";
 import { NavigationItem } from "./NavigationItem";
-import { CategorySelector, CountrySelector, JurisdictionSelector, LanguageSelector } from "./selectors";
 import { useProgressSummary } from "./use-progress-summary";
 import styles from "./AppShell.module.css";
 
@@ -23,15 +22,14 @@ export function AppShell() {
   const location = useLocation();
   const navigation = useNavigation();
   const toast = useToast();
-  const { preferences, corrupted } = useAppState();
-  const [drawer, setDrawer] = useState<"menu" | "context" | null>(null);
+  const { corrupted } = useAppState();
+  const [drawer, setDrawer] = useState<"menu" | null>(null);
 
   const path = parsePath(location.pathname);
   const minimal = path.kind === "start" || path.kind === "country" || path.kind === "unknown";
-  // The address decides the study context; other pages use what was chosen last.
-  const fromUrl = path.kind === "context" ? findScope(path.jurisdictionId, path.categoryCode) : null;
-  const preferred = preferredScope(preferences) ?? DEFAULT_SCOPE;
-  const current = (fromUrl ?? findScope(preferred.jurisdictionId, preferred.categoryCode)) as ScopeInfo;
+  // The address decides the study context; other pages use the fixed Ukraine context.
+  const fromUrl = path.kind === "context" ? findPublicScope(path.jurisdictionId, path.categoryCode) : null;
+  const current = (fromUrl ?? findPublicScope(DEFAULT_SCOPE.jurisdictionId, DEFAULT_SCOPE.categoryCode)) as ScopeInfo;
   const active = activeNav(location.pathname);
   const progress = useProgressSummary(current.scope);
   /** The picture of the home page reaches up to the top of the screen. */
@@ -67,7 +65,6 @@ export function AppShell() {
         minimal={minimal}
         overlay={overlay}
         homeButton={focus}
-        onContext={() => setDrawer("context")}
         onMenu={() => setDrawer("menu")}
       />
 
@@ -115,15 +112,6 @@ export function AppShell() {
                 </section>
               ))}
             </nav>
-          </Drawer>
-
-          <Drawer open={drawer === "context"} onClose={() => setDrawer(null)} title={t.context.title}>
-            <div className={styles.fields}>
-              <CountrySelector current={current} />
-              <JurisdictionSelector current={current} />
-              <CategorySelector current={current} />
-              <LanguageSelector current={current} variant="field" />
-            </div>
           </Drawer>
         </>
       )}

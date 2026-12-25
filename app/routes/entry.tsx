@@ -6,10 +6,10 @@ import { APP_NAME } from "~/components/ui/PageHeader";
 import { LOCALES, MESSAGES } from "~/i18n/index";
 import { contextPath } from "~/navigation/paths";
 import { useAppState } from "~/state/app-state";
-import { DEFAULT_SCOPE, preferredScope } from "~/state/scope";
+import { DEFAULT_SCOPE } from "~/state/scope";
 import styles from "./entry.module.css";
 
-/** "/": the home page of what the learner studies; on a first visit that is Ukraine, and the header offers other countries. */
+/** "/": the home page of what the learner studies; the current app offers Ukraine only. */
 export default function Entry() {
   const navigate = useNavigate();
   const { preferences } = useAppState();
@@ -17,7 +17,7 @@ export default function Entry() {
   useEffect(() => {
     if (!preferences) return;
     const locale = preferences.locale ?? (navigator.language.toLowerCase().startsWith("ru") ? "ru" : "uk");
-    void navigate(contextPath(locale, preferredScope(preferences) ?? DEFAULT_SCOPE), { replace: true });
+    void navigate(contextPath(locale, DEFAULT_SCOPE), { replace: true });
   }, [preferences, navigate]);
 
   return (

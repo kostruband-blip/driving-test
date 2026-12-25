@@ -1,19 +1,19 @@
-import { ChevronDown, House, Menu } from "lucide-react";
+import { House, Menu } from "lucide-react";
 import { Link } from "react-router";
 
 import { useI18n } from "~/i18n/context";
 import { BOTTOM_ITEMS, type NavId, navItem } from "~/navigation/nav";
 import { contextPath, startPath } from "~/navigation/paths";
 import type { ScopeInfo } from "~/state/scope";
-import { Flag } from "./Flag";
 import { LogoMark, LogoName } from "./Logo";
 import { NavigationItem } from "./NavigationItem";
 import { LanguageSelector } from "./selectors";
 import styles from "./NavigationBar.module.css";
 
 /**
- * The top bar: the name, the country and the menu. Wide screens also show here what a phone
- * keeps at its bottom. `minimal` is the page where the country is chosen.
+ * The top bar: the name, interface language and menu. Wide screens also show here what a phone
+ * keeps at its bottom. `minimal` is the page where the learner starts.
+ * Country and category are fixed: there is no country/category selector in this app.
  */
 export function NavigationBar({
   current,
@@ -21,7 +21,6 @@ export function NavigationBar({
   minimal,
   overlay,
   homeButton,
-  onContext,
   onMenu,
 }: {
   current: ScopeInfo;
@@ -31,11 +30,10 @@ export function NavigationBar({
   overlay: boolean;
   /** A way home for a phone page without the bottom bar. */
   homeButton: boolean;
-  onContext: () => void;
   onMenu: () => void;
 }) {
   const { locale, t } = useI18n();
-  const { countryCode, countryName } = current.jurisdiction;
+  const { countryName } = current.jurisdiction;
   const home = contextPath(locale, current.scope);
   return (
     <header className={`${styles.bar} ${overlay ? styles.overlay : ""}`}>
@@ -54,18 +52,7 @@ export function NavigationBar({
             ))}
           </nav>
           <div className={styles.tools}>
-            <button
-              type="button"
-              className={styles.chip}
-              onClick={onContext}
-              aria-haspopup="dialog"
-              // Starts with the visible text so that voice control can use it (WCAG 2.5.3).
-              aria-label={`${countryCode}: ${t.context.change} (${countryName[locale]}, ${t.context.categoryName(current.category.code)}, ${t.languageName})`}
-            >
-              <Flag countryCode={countryCode} />
-              {countryCode}
-              <ChevronDown size={16} aria-hidden />
-            </button>
+            <LanguageSelector current={current} />
             {homeButton ? (
               <Link to={home} className={`${styles.icon} ${styles.homeButton}`} aria-label={t.common.home}>
                 <House size={24} aria-hidden />

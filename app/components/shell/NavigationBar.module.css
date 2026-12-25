@@ -35,19 +35,6 @@
   flex: none;
   align-items: center;
 }
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: var(--tap);
-  margin-inline-end: var(--s-1);
-  padding: 0 10px;
-  border: 1px solid var(--c-border);
-  border-radius: var(--r-m);
-  background: var(--c-surface);
-  font-weight: 600;
-  cursor: pointer;
-}
 .icon {
   display: grid;
   place-items: center;
@@ -62,16 +49,12 @@
 .homeButton {
   color: var(--c-primary);
 }
-.chip:hover,
 .icon:hover {
   background: var(--c-surface-2);
 }
 @media (max-width: 359.98px) {
   /* Beside the home button there is no room for the name. */
   .short > span:first-of-type {
-    display: none;
-  }
-  .chip svg:last-child {
     display: none;
   }
 }

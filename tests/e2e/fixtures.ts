@@ -42,16 +42,10 @@ export async function openSection(page: Page, label: string) {
   await (await openMenu(page)).getByRole("link", { name: exact(label) }).click();
 }
 
-/** Changes the country with the flag in the header. */
-export async function chooseCountry(page: Page, next: string) {
-  await page.getByRole("button", { name: /Змінити країну/ }).click();
-  const drawer = page.getByRole("dialog", { name: "Країна, категорія та мова" });
-  await drawer.getByLabel("Країна навчання").selectOption({ label: await optionLabel(drawer, next) });
-}
-
-async function optionLabel(scope: ReturnType<Page["getByRole"]>, name: string) {
-  const labels = await scope.getByLabel("Країна навчання").locator("option").allTextContents();
-  return labels.find((label) => label.startsWith(name)) ?? name;
+/** Changes only the interface language from the header dropdown. */
+export async function chooseLanguage(page: Page, language: "Українська" | "Русский") {
+  await page.getByRole("banner").getByRole("button", { name: /Мова інтерфейсу|Язык интерфейса/ }).click();
+  await page.getByRole("button", { name: language, exact: true }).click();
 }
 
 export const h1 = (page: Page) => page.getByRole("heading", { level: 1 });

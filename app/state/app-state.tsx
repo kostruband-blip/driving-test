@@ -13,7 +13,7 @@ import type { TopicRuns } from "@/domain/progress/topic-runs";
 import type { QuestionProgress } from "@/domain/progress/questions";
 import { type Scope, scopeKey } from "@/domain/jurisdiction/schema";
 import type { Preferences } from "@/domain/user/preferences";
-import { DEFAULT_SCOPE, type ScopeInfo, findScope, preferredScope } from "./scope";
+import { DEFAULT_SCOPE, type ScopeInfo, findPublicScope } from "./scope";
 
 /** Everything the learner's browser remembers. A server can replace this later. */
 export const repositories = createUserRepositories(browserStore());
@@ -200,9 +200,7 @@ export const useDayHistory = (scope: Scope): DayHistory | null => useSaved(scope
 /** The schedule of repetitions of every question met so far. */
 export const useCardDeck = (scope: Scope): CardDeck | null => useSaved(scope, cards.load);
 
-/** The study context for pages whose address has no country (profile, settings). */
+/** The fixed study context for pages whose address has no country (profile, settings). */
 export function useCurrentScope(): ScopeInfo {
-  const { preferences } = useAppState();
-  const scope = preferredScope(preferences) ?? DEFAULT_SCOPE;
-  return findScope(scope.jurisdictionId, scope.categoryCode) as ScopeInfo;
+  return findPublicScope(DEFAULT_SCOPE.jurisdictionId, DEFAULT_SCOPE.categoryCode) as ScopeInfo;
 }

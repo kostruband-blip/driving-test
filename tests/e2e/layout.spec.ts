@@ -32,7 +32,6 @@ const PAGES = [
   "/uk/settings",
   "/ru/help",
   "/ru/sources",
-  "/uk/br/b",
 ];
 /** Small phone, phone, small tablet, tablet, laptop, desktop. */
 const WIDTHS = [320, 360, 390, 768, 834, 1280, 1920];
